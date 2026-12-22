@@ -1,0 +1,64 @@
+# 03 · Logo
+
+> Una estrella grande, un punto oscuro detrás, una estrella chica y la palabra VORTA®. Una sola forma, igual en todos lados.
+
+[imagen: El logo definitivo de Vorta — archivos/logo/vorta-logo-color.svg]
+
+Este es el logo. Definitivo.
+
+Se usa idéntico, desde el archivo; nadie lo redibuja ni lo afina.
+
+**Lo que significa.** Es una estrella: el espacio, el futuro, lo increíble que falta por descubrir. Es también el lucero, la que sigue en el cielo cuando abres antes de que salga el sol. La estrella chica va a su lado, porque nadie llega lejos solo.
+
+[imagen: Logo a color — archivos/logo/vorta-logo-color.svg]
+
+**Principal** · Sobre blanco. Es el de siempre.
+
+[imagen: Logo negro — archivos/logo/vorta-logo-negro.svg]
+
+**Una tinta** · Sellos, facturas, grabado.
+
+[imagen: Logo blanco — archivos/logo/vorta-logo-blanco.svg]
+
+**Blanco** · Sobre tinta, olivo o foto oscura.
+
+[imagen: Estrella — archivos/logo/vorta-estrella-color.svg]
+
+**Estrella sola** · Ícono, avatar, bordado.
+
+[imagen: Estrella blanca sobre azul y morado — archivos/logo/vorta-estrella-blanco.svg]
+
+**Sobre aurora** · Sofía y una pieza de cada nueve en redes.
+
+[imagen: Estrella pintada al óleo — archivos/img/oleo-estrella-pintada.webp]
+
+**Pintada** · Solo en piezas de dosis alta.
+
+160 · 96 · 64 · 40 · 24 · 16 px
+
+La misma estrella, del espectacular al ícono de la app. No hay versión delgada ni gruesa.
+
+## Reglas
+
+- **Una sola forma.** La app, la landing y la gorra usan el mismo dibujo. Si se ve distinto en algún lado, ese lado está mal. El único recorte permitido es el Acercamiento del favicon (capítulo 4).
+- **Aire:** deja libre alrededor el alto de la estrella chica, por los cuatro lados.
+- **Tamaño mínimo:** logo con letras desde 110 px o 28 mm de ancho. Más chico, usa la estrella sola. Estrella sola: nunca menos de 16 px.
+- **Fondos:** blanco primero. Sobre color, usa la versión blanca. Sobre un óleo, solo en una zona lisa.
+- **VORTA nunca se teclea:** las letras son un dibujo. Usa el archivo.
+- **Commerce y Consulting** se escriben al lado, en Cormorant, después de una línea fina. No tienen logo propio.
+
+Archivos: `archivos/logo/` en SVG y PNG. Todos salen del mismo trazo.
+
+## Esto no
+
+Estirar
+
+Cambiar el azul
+
+Girar
+
+Sombras o brillos
+
+Encima de una zona cargada
+
+Redibujar la estrella

@@ -1,0 +1,10 @@
+<!-- Vorta UI · pieza «momento-pensando». Rutas de imagen relativas a ui/assets/. -->
+<div class="mt-mrow">
+  <figure class="uv" data-momento="pensando"><div class="uv-win mt-win"><div class="uv-main">
+    <div class="uv-head"><p class="uv-name">Productos</p></div>
+    <table class="uv-table"><tbody><tr><th>Producto</th><th>Existencia</th><th>Estado</th><th class="n">Precio</th></tr><tr class="low"><td><b>Rosca chica</b></td><td>3 piezas</td><td class="st">Por surtir</td><td class="n">$140.00</td></tr><tr class="low"><td><b>Cuernito</b></td><td>0 piezas</td><td class="st">Agotado</td><td class="n">$16.00</td></tr></tbody></table>
+    <p class="ax-think mt-think"><span class="sr sr-ring"><img src="pinceladas/aro.webp" alt=""></span>Sofía está armando tu pedido a Harinas del Centro…</p>
+  </div></div><figcaption>Sofía trabajando dentro de un módulo.</figcaption></figure>
+  <div class="mt-mtxt"><h4 class="serif">Pensando: el aro se pinta</h4><p>El aro se pinta, se desvanece y se vuelve a pintar, junto a una frase que dice qué está haciendo Sofía.</p>
+    <ul class="vp-caps mt-rules col"><li><b>Sí o sí</b>En la nota de Sofía, en «Tengo una idea», en su conversación y cuando llena un formulario por ti.</li><li><b>La frase</b>Dice qué está haciendo, con las palabras del negocio.</li><li><b>Nunca</b>Girando, con algo en medio, o cuando no hay espera.</li></ul></div>
+</div>

@@ -1,0 +1,11 @@
+<!-- Vorta UI · pieza «barras». Rutas de imagen relativas a ui/assets/. -->
+<div class="cp-spec">
+<div class="cp-sp"><span class="cp-b tabs" style="height:48px"><u>Existencias</u><em>Entradas</em><em>Salidas</em></span><p><b>48</b>Pestañas del módulo</p></div>
+<div class="cp-sp"><span class="cp-b row" style="height:56px">Harina de trigo 44 kg<em>120</em></span><p><b>56</b>Fila de tabla</p></div>
+<div class="cp-sp"><span class="cp-b side" style="height:40px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z M3 8l9 5 9-5 M12 13v8"></path></svg>Almacén</span><p><b>40</b>Fila del menú</p></div>
+<div class="cp-sp"><span class="cp-b btn36" style="height:36px">Confirmar</span><p><b>36</b>Botón y campo</p></div>
+<div class="cp-sp"><span class="cp-b float glass smoky" style="height:52px">3 seleccionados<em>Surtir</em></span><p><b>52</b>Barra flotante, en cristal</p></div>
+<div class="cp-sp"><span class="cp-thin"><i class="cp-g12"></i><i class="cp-g12 a"></i></span><p><b>12</b>Barra de gráfica</p></div>
+<div class="cp-sp"><span class="cp-thin"><i class="cp-p8"><i></i></i></span><p><b>8</b>Avance</p></div>
+<div class="cp-sp"><span class="cp-thin"><i class="cp-l1"></i></span><p><b>1</b>Línea que separa</p></div>
+</div>

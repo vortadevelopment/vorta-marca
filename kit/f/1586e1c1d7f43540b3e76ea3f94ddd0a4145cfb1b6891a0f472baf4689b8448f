@@ -1,0 +1,13 @@
+<!-- Vorta UI · pieza «oleos-de-modulo». Rutas de imagen relativas a ui/assets/. -->
+<div class="mt-gal">
+    <figure><img src="img/modulo/productos.webp" alt="Óleo: frascos y paquetes en una repisa" width="720" height="708" loading="eager"><figcaption>Productos</figcaption></figure>
+    <figure><img src="img/modulo/inventario.webp" alt="Óleo: cajas de madera apiladas" width="696" height="720" loading="eager"><figcaption>Inventario</figcaption></figure>
+    <figure><img src="img/modulo/clientes.webp" alt="Óleo: una libreta abierta y un café" width="720" height="627" loading="eager"><figcaption>Clientes</figcaption></figure>
+    <figure><img src="img/modulo/proveedores.webp" alt="Óleo: un diablito con costales en la banqueta" width="632" height="720" loading="eager"><figcaption>Proveedores</figcaption></figure>
+    <figure><img src="img/modulo/pedidos.webp" alt="Óleo: una bicicleta de reparto" width="707" height="720" loading="eager"><figcaption>Pedidos</figcaption></figure>
+    <figure><img src="img/modulo/prospectos.webp" alt="Óleo: tres macetas, del brote a la flor" width="720" height="616" loading="eager"><figcaption>Prospectos</figcaption></figure>
+    <figure><img src="img/modulo/ventas.webp" alt="Óleo: una campana de mostrador y unas llaves" width="720" height="709" loading="eager"><figcaption>Ventas</figcaption></figure>
+    <figure><img src="img/modulo/finanzas.webp" alt="Óleo: una caja de monedas y un libro de cuentas" width="720" height="627" loading="eager"><figcaption>Finanzas</figcaption></figure>
+    <figure><img src="img/modulo/agenda.webp" alt="Óleo: un reloj de pared sobre una repisa" width="591" height="720" loading="eager"><figcaption>Agenda</figcaption></figure>
+    <figure><img src="img/modulo/equipo.webp" alt="Óleo: tres mandiles colgados" width="570" height="720" loading="eager"><figcaption>Equipo</figcaption></figure>
+  </div>

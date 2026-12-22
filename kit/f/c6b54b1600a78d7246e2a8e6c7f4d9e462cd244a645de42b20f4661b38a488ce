@@ -1,0 +1,96 @@
+{
+  "base": {
+    "blanco": "#FFFFFF",
+    "tinta": "#0A0A0A",
+    "azulVorta": "#4F8EF7",
+    "moradoVorta": "#7C5CFC",
+    "grisTexto": "#5B6370",
+    "lineaDeCampo": "#868E9B",
+    "linea": "#E5E7EB",
+    "niebla": "#F7F8FA"
+  },
+  "aurora": {
+    "desde": "#4F8EF7",
+    "hasta": "#7C5CFC",
+    "angulo": 135,
+    "css": "linear-gradient(135deg, #4F8EF7, #7C5CFC)",
+    "uso": "Contornos y acentos. El morado nunca va solo."
+  },
+  "luz": {
+    "lino": "#FBF7F0",
+    "crema": "#F3EBDD",
+    "ambar": "#E69D65",
+    "durazno": "#DF927C",
+    "naranjaDeMercado": "#BD611F",
+    "cafeDelLogo": "#231917"
+  },
+  "pintura": {
+    "olivo": "#393E30",
+    "verdeHondo": "#26352D",
+    "arena": "#C7B084",
+    "teja": "#A47B5C",
+    "madera": "#573C27",
+    "cobalto": "#0D3983"
+  },
+  "estados": {
+    "listo": {
+      "texto": "#0A0A0A",
+      "fondo": "#F7F8FA",
+      "nota": "Palabra en tinta; pincelada solo en lo que cuenta."
+    },
+    "aviso": {
+      "texto": "#0A0A0A",
+      "fondo": "#FBF7F0"
+    },
+    "noSePudo": {
+      "texto": "#0A0A0A",
+      "fondo": "#FBF7F0",
+      "boton": "Intentar ahora (vidrio gris)"
+    },
+    "cargando": {
+      "bloques": "#FBF7F0"
+    },
+    "prohibidos": [
+      "rojo",
+      "amarillo",
+      "cuadros verdes"
+    ]
+  },
+  "temporadas": {
+    "anoNuevo": "#C9A24B",
+    "sanValentin": "#C2584A",
+    "diaDeLasMadres": "#D97B8F",
+    "fiestasPatrias": [
+      "#2F6B4A",
+      "#B5382C"
+    ],
+    "diaDeMuertos": [
+      "#E8932B",
+      "#7A3E8E"
+    ],
+    "buenFin": "#D7352B",
+    "navidad": [
+      "#A8322A",
+      "#26352D"
+    ]
+  },
+  "temaOscuroWorkspace": {
+    "fondo": "#050508",
+    "texto": "#FAFAFA",
+    "acento": "#4F8EF7"
+  },
+  "oscuro": {
+    "noche": "#0B1020",
+    "textoSobreVidrio": "#263348"
+  },
+  "forma": {
+    "radios": [
+      6,
+      10,
+      16,
+      20,
+      "píldora"
+    ],
+    "toque": 44
+  }
+}

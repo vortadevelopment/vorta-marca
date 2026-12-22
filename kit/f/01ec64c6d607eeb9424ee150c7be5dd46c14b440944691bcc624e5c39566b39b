@@ -1,0 +1,92 @@
+/* La hoja de un documento de Vorta. Sale de las reglas .dp del brand book (capítulo Documentos), a tamaño carta:
+   25 mm de margen en los cuatro lados (del texto y del pie a la orilla), texto de 10.5 pt, título en Cormorant, todo lo demás en Geist. No se edita por documento:
+   servidor/documento.js la llena. Las letras se incrustan al armar. */
+:root { --tinta: #0A0A0A; --gris: #5B6370; --line: #CDD2DA;   /* la línea fina, un tono más firme que en pantalla: en PDF y en papel la de pantalla se pierde */ --acento: #5f74f9; --sans: 'Geist', 'Helvetica Neue', Arial, sans-serif; --serif: 'Vorta Editorial', 'Cormorant Garamond', Georgia, 'Times New Roman', serif; }
+@page { size: Letter; margin: 0; }
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { font-family: var(--sans); color: #1b1e24; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; }
+.serif { font-family: var(--serif); font-weight: 500; }
+
+/* la hoja */
+.dp { width: 8.5in; min-height: 11in; background: #fff; position: relative; overflow: hidden; display: flex; break-after: page; }
+.dp:last-of-type { break-after: auto; }
+.dp-in { flex: 1; min-width: 0; min-height: 11in; font-size: 10.53pt; line-height: 1.55; padding: 25mm; display: flex; flex-direction: column; color: #1b1e24; position: relative; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.dp-in p { margin: 0 0 .85em; }
+.dp-in b { font-weight: 600; color: var(--tinta); }
+
+/* arriba de cada hoja (de la segunda en adelante) y al pie de todas */
+.dp-run { display: flex; justify-content: space-between; align-items: center; font-size: .76em; color: var(--gris); padding-bottom: .9em; border-bottom: 1px solid var(--line); margin-bottom: 3.4em !important; }
+.dp-det { display: block; width: auto; height: 1.9em; margin: -.6em 0 -.3em; }
+.dp-det-cliente { height: 1.5em; margin: 0; } .dp-det-legal { height: .75em; margin: 0; } .dp-det-financiero, .dp-det-inversionistas { height: 2.4em; margin: -1em 0 -.4em; }
+.dp-foot { margin: auto 0 0 !important; padding-top: .9em; border-top: 1px solid var(--line); display: flex; align-items: center; gap: .7em; font-size: .74em; color: var(--gris); }
+.dp-foot img { width: 1.15em; height: 1.15em; } .dp-foot b { margin-left: auto; color: var(--tinta); font-weight: 600; }
+.dp-fin { margin-top: auto; } .dp-fin + .dp-foot { margin-top: 1.6em !important; }
+
+/* letras */
+.dp-title { font-size: 2.3em; line-height: 1.08; color: var(--tinta); }
+.dp-lead { font-size: 2em; line-height: 1.12; color: var(--tinta); margin-bottom: .6em !important; }
+.dp-h { font: 600 1.7em/1.2 var(--sans); letter-spacing: -.012em; color: var(--tinta); margin-bottom: 1em !important; }
+.dp-h2 { font-weight: 600; color: var(--tinta); margin: 1.5em 0 .5em !important; }
+.dp-h + .dp-h2, .dp-lead + .dp-h2 { margin-top: .6em !important; }
+.dp-note { font-size: .76em; color: var(--gris); }
+.dp-sub { margin: .7em 0 2.6em !important; }
+.dp .a { color: var(--acento); }
+
+/* listas, cifras y tablas */
+.dp-list { margin: 0 0 .9em; }
+.dp-list p { display: grid; grid-template-columns: 1.6em 1fr; padding: .7em 0; margin: 0; border-top: 1px solid var(--line); }
+.dp-list p:last-child { border-bottom: 1px solid var(--line); }
+.dp-list i { font-style: normal; font-weight: 600; font-size: .8em; padding-top: .2em; color: var(--acento); }
+.dp-list.sin p { grid-template-columns: 1fr; }
+.dp-figs { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: .4em 0 1.8em; }
+.dp-figs p { margin: 0; padding: 1.1em 0 1.1em 1.1em; border-left: 1px solid var(--line); display: grid; gap: .2em; }
+.dp-figs p:first-child { border-left: 0; padding-left: 0; }
+.dp-figs b { font: 600 2.5em/1.05 var(--sans); letter-spacing: -.025em; color: var(--tinta); width: fit-content; } .dp-figs b.a { color: var(--acento); }
+.dp-figs span { font-size: .76em; color: var(--gris); }
+.dp-t { width: 100%; border-collapse: collapse; font-size: .92em; font-variant-numeric: tabular-nums; margin-bottom: .9em; }
+.dp-t th { text-align: left; font-weight: 500; font-size: .82em; color: var(--gris); padding: 0 .8em .6em 0; border-bottom: 1px solid var(--line); vertical-align: bottom; }
+.dp-t td { padding: .62em .8em .62em 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.dp-t th:last-child, .dp-t td:last-child { padding-right: 0; }
+.dp-t .r { text-align: right; }
+.dp-t .tot td { font-weight: 600; color: var(--tinta); border-top: 1px solid var(--tinta); border-bottom: 0; }
+
+/* la decisión y la firma */
+.dp-ask { margin-top: 1.6em; padding-left: 1.2em; position: relative; }
+.dp-ask::before { content: ''; position: absolute; left: 0; top: .2em; bottom: .9em; width: 2px; border-radius: 2px; background: var(--acento); }
+.dp-ask .dp-h2 { margin-top: 0 !important; }
+.dp-signed { margin-top: 2.2em !important; display: grid; } .dp-signed span { font-size: .76em; color: var(--gris); }
+.dp-sign { display: grid; grid-template-columns: 1fr 1fr; gap: 3em; margin-top: 4.2em; padding-bottom: 1.2em; }
+.dp-sign p { border-top: 1px solid var(--tinta); padding-top: .6em; margin: 0; font-size: .76em; color: var(--gris); display: grid; } .dp-sign b { font-size: 1.2em; }
+
+/* la primera hoja, según la familia */
+.dp-hrow { display: flex; align-items: center; gap: 1em; margin: 0 0 1.2em !important; }   /* interno: la mancha chica junto al título */
+.dp-st-dab { width: 3.6em; height: auto; flex: none; }
+.dp-meta3 { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 2.6em; padding: .9em 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: .9em; margin-bottom: 2em !important; }
+.dp-meta3 span { display: grid; } .dp-meta3 i { font-style: normal; font-size: .82em; color: var(--gris); }
+.dp-st-line { display: block; width: 46%; height: auto; margin: 0 0 1.6em; }   /* legal: una línea fina sobre el título */
+.dp-legal p { font-size: .93em; text-align: justify; hyphens: auto; margin-bottom: 1em; }
+.dp-legal .dp-h2 { font-size: 1em; text-align: left; }
+.dp-legal .dp-list p, .dp-legal .dp-t td, .dp-legal .dp-note { text-align: left; }
+.dp-legal .dp-inc { display: grid; grid-template-columns: 1.7em 1fr; margin: 0 0 .45em 1.2em; text-align: left; } .dp-legal .dp-inc i { font-style: normal; color: var(--gris); } .dp-legal .dp-inc + p:not(.dp-inc) { margin-top: 1em; }
+.dp-legal .dp-sign p { font-size: .76em; text-align: left; margin: 0; }
+
+/* la portada: la mancha grande, el título a media hoja y el logo abajo a la izquierda, una sola vez */
+.dp-cov { padding: 0; }
+.dp-cov-st { position: absolute; height: auto; max-width: none; }
+.dp-cov-txt { position: absolute; left: 25mm; right: 25mm; top: 47%; display: grid; gap: .5em; }
+.dp-cov-t { font-size: 3.2em; line-height: 1.05; color: var(--tinta); margin: 0 !important; }
+.dp-cov-logo { position: absolute; left: 25mm; bottom: 25mm; width: 26%; height: auto; }
+.f-cliente .dp-cov-st { left: 7%; top: 13%; width: 74%; }
+.f-financiero .dp-cov-st { right: 9%; top: 9%; width: 15%; } .f-financiero .dp-cov-txt { right: 30%; }
+.f-inversionistas .dp-cov-st { right: 6%; top: 4%; width: 44%; } .f-inversionistas .dp-cov-txt { right: 28%; }
+.f-personas .dp-cov-st { left: 9%; top: 10%; width: 36%; }
+.f-producto .dp-cov-st { left: 8%; top: 12%; width: 30%; }
+.f-marca .dp-cov-st { left: 0; top: 0; width: 100%; } .f-marca .dp-cov-txt { top: 52%; }
+
+/* en pantalla, las hojas se ven como hojas; al imprimir o guardar como PDF, salen limpias */
+@media screen {
+  body { background: #F3F4F7; padding: 28px 0 40px; }
+  .dp { margin: 0 auto 28px; box-shadow: 0 0 0 1px rgba(16, 24, 40, .05), 0 1px 2px rgba(16, 24, 40, .06), 0 30px 60px -30px rgba(30, 30, 90, .28); }
+}

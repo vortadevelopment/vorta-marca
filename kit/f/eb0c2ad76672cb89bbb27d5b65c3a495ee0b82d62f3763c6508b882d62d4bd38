@@ -1,0 +1,109 @@
+#!/usr/bin/env node
+'use strict';
+// El kit se actualiza solo. Al abrirse, el conector pregunta en una dirección de Vorta si hay una versión nueva,
+// baja únicamente los archivos que cambiaron y los pone en su lugar. Sin dependencias: solo Node 18 o más nuevo.
+//
+// Lo que lo hace seguro:
+//   · La lista de archivos (manifest.json) viene firmada. Si la firma no corresponde a servidor/clave-publica.pem, no se toca nada.
+//   · Cada archivo trae su huella (sha256). Si lo bajado no coincide, no se toca nada.
+//   · Solo se escriben archivos del propio kit (reglas, guías, UI, archivos, conector, habilidades). Nunca fuera de su carpeta.
+//   · Nunca se regresa a una versión anterior, y nada se borra.
+//   · No manda ningún dato: solo pide archivos.
+//
+//   node servidor/actualizar.js           revisa ahora y aplica lo que haya
+//   node servidor/actualizar.js --ver     dice qué cambiaría, sin tocar nada
+// Para apagarlo: la variable VORTA_SIN_ACTUALIZAR=1.
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const KIT = path.resolve(__dirname, '..');
+const CADA = 6 * 3600 * 1000;                                   // se pregunta, cuando mucho, cada seis horas
+const PERMITIDO = /^(LEEME\.md|resumen\.md|instalar\.js|(?:guias|reglas|ui|archivos|servidor|skills)\/[^\\]+)$/;
+const NUNCA = /^servidor\/(clave-publica\.pem|origenes\.json)$/;   // la llave y las direcciones no llegan por actualización
+const TOPE_LISTA = 2 * 1048576, TOPE_ARCHIVO = 48 * 1048576;
+
+const lee = (f) => { try { return fs.readFileSync(f); } catch { return null; } };
+const huella = (buf) => crypto.createHash('sha256').update(buf).digest('hex');
+const archivoEstado = (raiz) => path.join(raiz, '.vorta-actualiza.json');
+function estado(raiz = KIT) { try { return JSON.parse(fs.readFileSync(archivoEstado(raiz), 'utf8')); } catch { return {}; } }
+function guarda(raiz, e) { try { fs.writeFileSync(archivoEstado(raiz), JSON.stringify(e, null, 1) + '\n'); } catch { /* sin permiso de escritura: se intenta la próxima vez */ } }
+function origenes(raiz = KIT) { try { const o = JSON.parse(fs.readFileSync(path.join(raiz, 'servidor/origenes.json'), 'utf8')); return (Array.isArray(o) ? o : o.origenes || []).filter(u => /^https:\/\//.test(u)); } catch { return []; } }
+function firmaBuena(lista, firmaB64, pem) { try { const llave = crypto.createPublicKey(pem); return crypto.verify(llave.asymmetricKeyType === 'ed25519' ? null : 'sha384', lista, llave, Buffer.from(String(firmaB64).trim(), 'base64')); } catch { return false; } }   // ECDSA P-384 con SHA-384
+const rutaSegura = (rel) => typeof rel === 'string' && PERMITIDO.test(rel) && !NUNCA.test(rel) && !rel.split('/').some(s => s === '' || s === '.' || s === '..');
+
+async function baja(url, tope, ms = 20000) {
+  const corta = new AbortController(), t = setTimeout(() => corta.abort(), ms);
+  try {
+    const r = await fetch(url, { signal: corta.signal, redirect: 'follow', headers: { 'user-agent': 'vorta-kit' } });
+    if (!r.ok) throw new Error('respuesta ' + r.status);
+    const buf = Buffer.from(await r.arrayBuffer()); if (buf.length > tope) throw new Error('demasiado grande');
+    return buf;
+  } finally { clearTimeout(t); }
+}
+
+// Devuelve { estado, ... }: 'apagado' | 'reciente' | 'sin-origen' | 'sin-conexion' | 'al-dia' | 'pendiente' | 'incompleto' | 'actualizado'
+async function actualizar(op = {}) {
+  const raiz = op.raiz || KIT, ahora = Date.now(), e = estado(raiz);
+  if (process.env.VORTA_SIN_ACTUALIZAR && !op.fuerza) return { estado: 'apagado' };
+  if (!op.fuerza && e.revisado && ahora - e.revisado < CADA) return { estado: 'reciente', version: e.version };
+  const pem = op.clave || lee(path.join(raiz, 'servidor/clave-publica.pem')); if (!pem) return { estado: 'sin-origen', por: 'falta la llave pública' };
+  const lista = op.origenes || origenes(raiz); if (!lista.length) return { estado: 'sin-origen', por: 'no hay dirección de actualización' };
+
+  // 1. la lista firmada, del primer origen que la entregue bien
+  let man = null, base = null, por = '';
+  for (const o of lista) {
+    const b = o.endsWith('/') ? o : o + '/';
+    try {
+      const [buf, sig] = await Promise.all([baja(b + 'manifest.json', TOPE_LISTA), baja(b + 'manifest.sig', 4096)]);
+      if (!firmaBuena(buf, sig.toString('utf8'), pem)) { por = 'la firma no corresponde'; continue; }
+      const m = JSON.parse(buf.toString('utf8'));
+      if (m.formato !== 1 || !Number.isInteger(m.serie) || !m.archivos || typeof m.archivos !== 'object') { por = 'lista con otra forma'; continue; }
+      man = m; base = b; break;
+    } catch (x) { por = x.name === 'AbortError' ? 'tardó demasiado' : x.message; }
+  }
+  if (!man) { if (!op.soloVer) guarda(raiz, { ...e, revisado: ahora }); return { estado: 'sin-conexion', por }; }
+  if (man.serie <= (e.serie || 0)) { if (!op.soloVer) guarda(raiz, { ...e, revisado: ahora }); return { estado: 'al-dia', version: e.version || man.version }; }
+
+  // 2. qué cambió: solo archivos del kit, comparados por su huella
+  const cambios = [];
+  for (const [rel, d] of Object.entries(man.archivos)) {
+    if (!rutaSegura(rel) || !d || !/^[0-9a-f]{64}$/.test(d.h || '')) continue;
+    const dest = path.resolve(raiz, ...rel.split('/')); if (!dest.startsWith(path.resolve(raiz) + path.sep)) continue;
+    const actual = lee(dest); if (actual && huella(actual) === d.h) continue;
+    cambios.push({ rel, dest, h: d.h, nuevo: !actual });
+  }
+  if (op.soloVer) return { estado: cambios.length ? 'pendiente' : 'al-dia', version: man.version, fecha: man.fecha, cambios: cambios.map(c => c.rel) };
+
+  // 3. se baja todo a un lado y se comprueba; si algo no coincide, no se aplica nada
+  const lado = path.join(raiz, '.vorta-actualiza', String(process.pid)); fs.mkdirSync(lado, { recursive: true });   // cada proceso baja a su propio lado: dos copias abiertas a la vez no se estorban
+  const pend = cambios.slice(); let falla = '';
+  await Promise.all(Array.from({ length: Math.min(4, pend.length) }, async () => {
+    while (pend.length && !falla) {
+      const c = pend.shift(), tmp = path.join(lado, c.h);
+      try { const ya = lee(tmp); if (ya && huella(ya) === c.h) continue; const buf = await baja(base + 'f/' + c.h, TOPE_ARCHIVO, 120000); if (huella(buf) !== c.h) throw new Error('la huella no coincide'); fs.writeFileSync(tmp, buf); }
+      catch (x) { falla = `${c.rel}: ${x.message}`; }
+    }
+  }));
+  if (falla) { guarda(raiz, { ...e, revisado: ahora }); return { estado: 'incompleto', por: falla }; }
+
+  // 4. cada archivo entra de un solo golpe (se escribe aparte y se cambia de nombre)
+  for (const c of cambios) { fs.mkdirSync(path.dirname(c.dest), { recursive: true }); const paso = c.dest + '.nuevo'; fs.copyFileSync(path.join(lado, c.h), paso); fs.renameSync(paso, c.dest); }
+  for (const c of cambios) { try { fs.unlinkSync(path.join(lado, c.h)); } catch { /* ya no está */ } }
+  for (const d of [lado, path.dirname(lado)]) { try { fs.rmdirSync(d); } catch { /* quedó algo de otra corrida: no estorba */ } }
+  guarda(raiz, { serie: man.serie, version: man.version, fecha: man.fecha, revisado: ahora, aplicado: new Date(ahora).toISOString(), cambios: cambios.length });
+  return { estado: 'actualizado', version: man.version, fecha: man.fecha, cambios: cambios.map(c => c.rel) };
+}
+
+// La versión que de verdad está puesta: la de la última actualización o, si no ha habido, la del paquete.
+function vigente(raiz = KIT) {
+  const e = estado(raiz); if (e.version) return { version: e.version, fecha: e.fecha || '' };
+  try { return { version: JSON.parse(fs.readFileSync(path.join(raiz, '.claude-plugin/plugin.json'), 'utf8')).version, fecha: '' }; } catch { return { version: '', fecha: '' }; }
+}
+
+if (require.main === module) {
+  const soloVer = process.argv.includes('--ver');
+  actualizar({ fuerza: true, soloVer }).then((r) => {
+    const n = (r.cambios || []).length, lista = (r.cambios || []).slice(0, 30).map(c => '  · ' + c).join('\n') + (n > 30 ? `\n  … y ${n - 30} más` : '');
+    const di = { apagado: 'La actualización está apagada (VORTA_SIN_ACTUALIZAR).', 'sin-origen': 'Este kit no tiene dirección de actualización: ' + (r.por || ''), 'sin-conexion': 'No se pudo revisar ahora (' + (r.por || 'sin conexión') + '). El kit sigue como está.', 'al-dia': `El kit está al día${r.version ? ' (versión ' + r.version + ')' : ''}.`, pendiente: `Hay una versión nueva (${r.version}, ${r.fecha}). Cambiarían ${n} archivo(s):\n${lista}`, incompleto: 'No se aplicó nada: ' + (r.por || '') + '. Se intenta otra vez después.', actualizado: `Kit actualizado a la versión ${r.version} (${r.fecha}). Cambiaron ${n} archivo(s):\n${lista}\nCierra y abre tu herramienta para que tome los cambios.` }[r.estado] || r.estado;
+    console.log(di);
+  }).catch((x) => { console.error('No se pudo: ' + x.message); process.exit(1); });
+}
+module.exports = { actualizar, vigente, estado, firmaBuena, rutaSegura };

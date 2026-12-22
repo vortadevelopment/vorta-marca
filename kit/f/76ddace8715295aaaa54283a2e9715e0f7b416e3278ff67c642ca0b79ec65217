@@ -1,0 +1,81 @@
+# 16 · Banners
+
+> Limpios y grandes: una frase, un botón y siempre un detalle de pincelada. El texto va en limpio; la pintura, a un lado.
+
+> **Ejemplo en pantalla:** Termina de preparar tu negocio. · Te faltan dos pasos para empezar a vender. · Continuar · Ahora no · Sofía tiene tres ideas para tu semana. · Verlas · Feliz Navidad, Lupita. · Gracias por abrir todos los días. · Ver mi año · Hay una actualización lista. Se instala al cerrar la app. · Entendido
+
+Textos, nombres y funciones de muestra.
+
+## Cuatro tipos
+
+- **Blanco con arco:** el de todos los días. Invita a dar el siguiente paso.
+- **Lino con subrayado:** lo que viene de Sofía.
+- **Cielo pintado:** solo fechas y momentos especiales, con botón de vidrio.
+- **Delgado:** un aviso de una línea, con una mancha chica.
+
+## Reglas
+
+- Uno por pantalla, arriba del contenido.
+- Una frase en serif, una línea de apoyo y un solo botón, de vidrio gris. La tinta sólida se queda para el botón principal de la pantalla.
+- La pincelada nunca queda debajo del texto ni del botón.
+- Esquinas de 20 px, como todo panel; sin sombra dura; se puede cerrar.
+- Sin rojo ni amarillo, tampoco para urgencias.
+- En celular la pincelada se hace más chica; no desaparece.
+
+## Anuncio de lanzamiento
+
+Para lo grande: un producto nuevo o un cambio que la persona debe conocer. Se abre solo, una vez, y se va con un toque.
+
+[imagen: Óleo: una terminal de cobro, un lector de tarjetas y una impresora de tickets sobre un mostrador, al amanecer — archivos/img/oleo-lanzamiento-hardware.webp]
+
+**En computadora** · Se abre al centro, sobre la pantalla atenuada.
+
+[imagen: Óleo: una terminal de cobro, un lector de tarjetas y una impresora de tickets sobre un mostrador, al amanecer — archivos/img/oleo-lanzamiento-hardware.webp]
+
+**En celular** · Sube desde abajo y ocupa casi toda la pantalla.
+
+El hardware es un ejemplo para mostrar el formato; no es un producto anunciado.
+
+## La regla: todo lo nuevo llega con este aviso
+
+Empieza en Consulting, con la vista nueva.
+
+> **Ejemplo en pantalla:** Nuevo · Bienvenido a Vorta. · Cambiamos la vista de tu plataforma por ti. Tus datos y tus módulos siguen en su lugar. · Un menú más claro · Tus módulos, a la izquierda. · Sofía · Pregúntale desde cualquier pantalla. · Vorta Store · Mejoras que puedes pedir para tu sistema. · Ver lo nuevo · Ahora no
+
+1. **Lanzamos.** · La vista nueva se activa para el cliente; no tiene que hacer nada.
+2. **Cada persona lo ve al entrar.** · En su siguiente sesión, a cada usuario le sale «Bienvenido a Vorta», una sola vez.
+3. **De ahí en adelante, igual.** · Cada vez que lanzamos algo, sale este mismo aviso: misma forma, otra pintura y otra frase.
+4. **Después vive en Avisos.** · Quien lo cerró lo puede volver a abrir ahí.
+
+El texto de bienvenida es una propuesta; los tres renglones se ajustan a lo que de verdad cambie para cada cliente.
+
+## El mismo anuncio, para más momentos
+
+Cambia la pintura, la etiqueta y la frase. La forma no cambia.
+
+> **Ejemplo en pantalla:** Nuevo · Sofía aprendió algo nuevo. · Ahora te avisa antes de que se te acabe un producto. · Ver cómo · Ahora no
+
+> **Ejemplo en pantalla:** Temporada · Ya viene el Buen Fin. · Deja listos tus precios y tu tienda en un solo lugar. · Prepararme · Ahora no
+
+> **Ejemplo en pantalla:** Evento · Te invitamos a Vorta en vivo. · Una mañana para conocer lo que viene y a otros negocios como el tuyo. · Apartar mi lugar · Ahora no
+
+> **Ejemplo en pantalla:** Este mes · Lo nuevo de diciembre. · Tres mejoras chicas que te ahorran pasos al cobrar. · Ver las tres · Ahora no
+
+Ejemplos del formato: no anuncian fechas, eventos ni funciones reales.
+
+## Cómo está hecho
+
+- **Arriba, el óleo:** lo que se lanza, pintado en su lugar de trabajo. La pintura se deshace hacia abajo y la tarjeta sigue en blanco.
+- **Una sola etiqueta** con un punto aurora: «Nuevo», «Temporada», «Evento» o «Este mes».
+- **Una frase en serif** de seis palabras o menos, y una línea que la explica.
+- **Qué salió:** hasta tres renglones, cada uno con ícono, nombre y una frase.
+- **Un botón principal** («Ver más») y una salida en texto («Ahora no»).
+
+## Reglas
+
+- Todo lanzamiento lleva su aviso. Si salen varios el mismo mes, se juntan en uno: «Lo nuevo de…».
+- Aparece una vez por usuario, en su siguiente sesión; nunca a mitad de un cobro o de un formulario.
+- Se cierra con la equis, con «Ahora no» o tocando afuera. Después vive en Avisos.
+- Un lanzamiento cuenta como campaña: por eso aquí sí va una escena pintada.
+- Se abre en 0.35 s: la tarjeta sube y la pintura se pinta. Sin rebotes.
+- Ancho de 460 px en computadora; esquinas de 20 px.

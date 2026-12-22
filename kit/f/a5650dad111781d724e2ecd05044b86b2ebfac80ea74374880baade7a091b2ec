@@ -1,0 +1,34 @@
+# 07 · Tipografía
+
+> La serif es la voz de una persona. La sans es para trabajar. Las dos viven en la landing y en el sistema.
+
+Hecho con cuidado.
+
+## Cormorant Garamond
+
+Cuando Vorta habla como persona: titulares, frases de creencia, el saludo del sistema, los estados vacíos, el cierre de un video. Titulares desde 28 px; dentro del sistema y en documentos, desde 20 px. Nunca menor a 20 px: abajo de eso, Geist. Cursiva para una sola palabra. Nunca en botones, tablas ni párrafos largos.
+
+Nueva venta
+
+## Geist
+
+Cuando hay algo que hacer o que leer con calma: párrafos, botones, menús, tablas, formularios. Pesos 400, 500 y 600. Callada y pareja: deja que la serif sea la única con carácter.
+
+## Dos letras
+
+**Cormorant Garamond es la voz; Geist es el trabajo.** Cormorant en titulares desde 28 px y, dentro del sistema, desde 20 px; nunca más chica. Geist en todo lo demás: sistema, landing, redes y documentos.
+
+| Uso | Fuente | Tamaño / interlínea | Muestra |
+| --- | --- | --- | --- |
+| Titular grande | Cormorant 500 | 64 / 68 | Más lejos |
+| Titular | Cormorant 600 | 40 / 46 | Más lejos |
+| Saludo y momentos | Cormorant 600 | 30 / 36 | Buenos días, Lupita. |
+| Título de pantalla | Geist 600 | 24 / 32 | Pedidos de hoy |
+| Texto | Geist 400 | 16 / 26 | Ventas, inventario y equipo. |
+| Etiqueta | Geist 500 | 13 / 18 | Por surtir |
+| Folios y cifras técnicas | JetBrains Mono | 13 / 18 | VTA-001042 |
+
+- Máximo dos fuentes por pieza.
+- Nada en mayúsculas completas, salvo el logo.
+- Renglones de 65 caracteres o menos.
+- Si no tienes las fuentes: Georgia y Arial como respaldo, nunca otra decorativa.

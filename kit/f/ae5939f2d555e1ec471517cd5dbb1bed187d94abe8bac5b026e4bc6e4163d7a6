@@ -1,0 +1,49 @@
+# 15 · Iconos
+
+> Una sola familia, de línea fina y puntas redondas, dibujada con la misma mano que la estrella.
+
+> **Ejemplo en pantalla:** Inicio · Ventas · Pedidos · Productos · Inventario · Clientes · Dinero · Tienda · Calendario · Mensajes · Avisos · Ajustes · Buscar · Agregar · Listo · Sofía
+
+## Cómo se usan
+
+Normal · tinta o gris
+
+En ficha · fondo niebla
+
+Cálido · fondo lino
+
+Activo · contorno aurora
+
+Sofía · la estrella
+
+16 · 20 · 24 · 32 · 48 px
+
+|   |   |
+| --- | --- |
+| Cuadrícula | 24 × 24, con 2 px de aire |
+| Trazo | 1.5 px, puntas y esquinas redondas |
+| Relleno | Ninguno. Solo la estrella de Sofía va rellena. |
+| Tamaños | 16 en texto · 20 en botones · 24 en menús · 32 o 48 en estados vacíos |
+| Color | Tinta o gris. Azul solo si es un enlace. |
+| Lo que falte | Se toma de Lucide con el mismo trazo. |
+
+- En el menú, el ícono siempre va con su palabra.
+- Nunca emojis como iconos, ni iconos rellenos mezclados con los de línea.
+- El ícono de Sofía es la estrella. Nunca un robot, una cara ni un personaje.
+
+Archivos: `archivos/iconos/` en SVG. El que falte se toma de Lucide, con trazo 1.5.
+
+## Qué ícono lleva cada lugar del menú
+
+| Lugar del menú | Ícono |
+| --- | --- |
+| Sofía | La estrella sobre aurora |
+| Inicio | Inicio |
+| Ventas | Ventas |
+| Punto de venta | Tienda |
+| Abastecimiento | Inventario |
+| Trabajo | Calendario |
+| Finanzas | Dinero |
+| Canales | Mensajes |
+| Supervisión | Buscar |
+| Configuración | Ajustes |

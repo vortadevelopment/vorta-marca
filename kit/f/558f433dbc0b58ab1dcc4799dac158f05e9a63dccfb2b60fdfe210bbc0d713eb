@@ -1,0 +1,7 @@
+<!-- Vorta UI · pieza «bordes». Rutas de imagen relativas a ui/assets/. -->
+<div class="edges">
+    <figure><div class="e e-line">Tarjeta</div><figcaption><b>Línea</b><code>1 px · #E5E7EB</code>Tarjetas, campos, divisiones. El borde de todos los días.</figcaption></figure>
+    <figure><div class="e e-aurora">Seleccionado</div><figcaption><b>Aurora</b><code>1.5 px · azul → morado</code>Lo seleccionado y lo de Sofía.</figcaption></figure>
+    <figure><div class="e e-focus">Con foco</div><figcaption><b>Foco</b><code>2 px + 2 px de aire</code>Lo que tiene el teclado. Siempre visible.</figcaption></figure>
+    <figure><div class="e-glass-wrap"><div class="glass e">Vidrio</div></div><figcaption><b>Vidrio</b><code>1 px · blanco al 44 %</code>Solo en piezas de vidrio, con su brillo interior.</figcaption></figure>
+  </div>

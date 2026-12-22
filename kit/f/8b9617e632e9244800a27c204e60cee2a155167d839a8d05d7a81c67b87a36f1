@@ -1,0 +1,22 @@
+---
+name: marca
+description: Usar para cualquier trabajo con la marca Vorta que no sea una pantalla, un video, un documento, una publicación, una imagen o un texto: poner el logo, elegir la versión correcta (color, blanco, una tinta, con apellido Consulting o Commerce), el favicon, el ícono de la app, los colores, las letras, las temporadas, el merch y la papelería. También cuando alguien pregunta «¿cómo es la marca de Vorta?» o «¿dónde está el logo?».
+---
+
+# Usar la marca Vorta
+
+Guía de esta tarea: `${CLAUDE_PLUGIN_ROOT}/guias/marca.md`
+
+Los archivos están en `${CLAUDE_PLUGIN_ROOT}/archivos/`: `logo/` (logo, estrella, Vorta | Consulting, Vorta | Commerce), `favicon/`, `app-icon/`, `temporadas/`, `fonts/`, `pinceladas/`, `img/`, `iconos/`, `paleta.json`.
+
+## Cómo se trabaja
+
+1. Lee completo `${CLAUDE_PLUGIN_ROOT}/resumen.md`: son las reglas que no se negocian.
+2. Lee completa la guía de esta tarea y síguela en orden. Lee también los capítulos de `${CLAUDE_PLUGIN_ROOT}/reglas/` que la guía pide.
+3. Las rutas que la guía nombra (`reglas/`, `ui/`, `archivos/`, `guias/`) están dentro de `${CLAUDE_PLUGIN_ROOT}/`.
+4. El logo y el panel salen de los archivos del kit. Nunca se redibujan ni se generan.
+5. Antes de entregar, la revisión es obligatoria: corre `node ${CLAUDE_PLUGIN_ROOT}/servidor/revisar.js <carpeta o archivo>` y contesta las diecisiete preguntas de `${CLAUDE_PLUGIN_ROOT}/guias/revisar.md`. Reporta qué marcó y cómo se arregló.
+
+Esta habilidad y el conector de Vorta dan lo mismo: si ya estás aquí, no llames a `vorta_empezar` ni a `vorta_guia`. Lo que mide el revisor está en la guía de revisar; no hace falta leer su código.
+
+Si falta un dato que solo la persona tiene, pregúntalo en un solo mensaje. Lo que no existe no se inventa: sin precios, clientes, cifras ni funciones de ejemplo presentadas como reales.

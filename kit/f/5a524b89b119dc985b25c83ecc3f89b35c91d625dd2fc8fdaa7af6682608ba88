@@ -1,0 +1,34 @@
+# 13 · Vidrio líquido
+
+> El material de lo que se toca. Deja ver lo que hay detrás: el óleo, la foto o el blanco. Aquí es donde lo moderno se pone encima de lo cálido sin taparlo.
+
+> **Ejemplo en pantalla:** Pregunta a Sofía sobre tu negocio… · Buenos días, Lupita. · Abrir caja · Sofía · Te quedan 3 kg de café. ¿Pido más para el viernes? · Pedir
+
+Vidrio claro sobre un óleo: la caja para escribir, botón, botones de ícono y una nota de Sofía. Nombres y datos de muestra.
+
+> **Ejemplo en pantalla:** Nueva venta · Sobre blanco: el mismo material, ahumado, con texto oscuro.
+
+## Cómo está hecho — cinco capas, en este orden
+
+1. **Fondo borroso** · `blur 12 px · saturación 1.45`
+2. **Relleno** · `blanco 23 % → 5.5 % → 12 %, a 145°`
+3. **Borde** · `1 px, blanco al 44 %`
+4. **Brillos** · `luz arriba al 75 %, reflejo abajo al 22 %`
+5. **Sombra** · `0 · 8 · 26 px, tinta al 15 %`
+
+Sobre blanco se oscurece el fondo (`brillo 0.58`) y el texto pasa a `#263348`. Es el mismo vidrio que ya usa el producto en `glass-button.css`.
+
+## Sí
+
+- La caja para escribirle a Sofía y los controles que flotan sobre un óleo, una foto o un video.
+- Las notas de Sofía cuando van encima de una imagen.
+- Forma de píldora o círculo. Radio 20 px si es un panel.
+- Texto blanco sobre imagen; texto oscuro sobre blanco.
+
+## No
+
+- Vidrio sobre vidrio.
+- Tarjetas de datos, tablas o formularios de vidrio: esos son blancos con línea fina.
+- Más de tres piezas de vidrio en una vista. Las muestras de este capítulo juntan más solo para enseñarlas.
+- Vidrio de colores, con arcoíris o con brillos que se mueven solos.
+- Texto largo encima del vidrio.

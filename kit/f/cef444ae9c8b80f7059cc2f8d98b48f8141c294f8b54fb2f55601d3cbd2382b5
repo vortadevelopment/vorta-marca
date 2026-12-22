@@ -1,0 +1,72 @@
+# 06 · Color
+
+> El blanco es el día. El azul y el morado son el cielo. Lo cálido es la luz del negocio.
+
+De cada pieza: 70 % blanco, 14 % tinta, 8 % azul y morado, 8 % luz cálida y pintura.
+
+## Base
+
+**Blanco** · `#FFFFFF` · Fondo de todo
+
+**Tinta** · `#0A0A0A` · Texto y letras del logo
+
+**Azul Vorta** · `#4F8EF7` · La estrella y, junto al morado, lo que se toca
+
+**Morado Vorta** · `#7C5CFC` · Siempre junto al azul
+
+**Gris texto** · `#5B6370` · Texto secundario
+
+**Línea** · `#E5E7EB` · Bordes finos. Niebla `#F7F8FA` para fondo suave.
+
+**Aurora** · `#4F8EF7 → #7C5CFC · 135°`
+
+## Azul y morado, juntos
+
+- **Contornos:** la tarjeta seleccionada y el foco del teclado.
+- **Acentos:** la estrella de Sofía, el número de un paso, una palabra subrayada.
+- **Relleno completo** solo en chico: el avatar de Sofía, el botón de enviar, una publicación de cada nueve.
+- **El azul solo** es la estrella. Los enlaces van en tinta, subrayados. **El morado nunca va solo.**
+
+> **Ejemplo en pantalla:** Guardar · Seleccionado · más lejos
+
+## Luz — lo cálido: sale de la luz de las pinturas
+
+**Lino** · `#FBF7F0` · Fondo cálido suave: notas de Sofía, avisos tranquilos, bloques de carga
+
+**Crema** · `#F3EBDD` · Tela, papel, una sección de la landing
+
+**Ámbar** · `#E69D65` · La luz de la ventana
+
+**Durazno** · `#DF927C` · El horizonte al amanecer
+
+**Naranja de mercado** · `#BD611F` · Fruta, acento fuerte
+
+**Café del logo** · `#231917` · El punto y la estrella chica
+
+## De la pintura — solo dentro de óleos, telas y fondos de pieza
+
+**Olivo** · `#393E30` · Merch, fondos oscuros
+
+**Verde hondo** · `#26352D` · Navidad, portadas
+
+**Arena** · `#C7B084` · Pared de la tienda
+
+**Teja** · `#A47B5C` · Barro, cuero
+
+**Madera** · `#573C27` · Mostrador
+
+**Cobalto** · `#0D3983` · El cielo más hondo del óleo
+
+## Estados del sistema — el error no se muestra: se evita
+
+> **Ejemplo en pantalla:** Precio · $0 · Escribe el precio para guardar. · Falta el precio · 1 · Antes de guardar · El botón espera y dice qué falta. Una frase corta bajo el campo dice qué falta. No hay mensaje de error porque no se alcanza a cometer. · ¿Guardamos el precio nuevo? · La concha de vainilla pasa de $18 a $20 en tu tienda. · Sí, guardar · Todavía no · 2 · Lo delicado se confirma · Precios, borrar y publicar preguntan una sola…
+
+**Sin rojo ni amarillo.** Nada de bordes rojos, triángulos ni signos de admiración. Primero se evita, después se confirma, y si algo falla se dice con calma. Datos de muestra.
+
+- Ni el azul ni el morado son fondo de una página completa.
+- Lo cálido no se usa en botones ni como color de texto dentro del sistema.
+- Rojo y amarillo no existen como colores de estado. Solo aparecen pintados, dentro de un óleo o de una temporada.
+- Texto siempre en tinta sobre blanco o lino, o blanco sobre tinta, olivo o verde hondo.
+- Texto azul o morado sobre blanco: solo en 24 px o más, o 19 px en negrita. Nunca en párrafos.
+
+Archivo: `paleta.json`

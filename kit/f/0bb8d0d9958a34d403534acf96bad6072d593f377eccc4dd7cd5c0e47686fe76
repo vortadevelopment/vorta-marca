@@ -1,0 +1,72 @@
+# Vorta en una página
+
+Lo que no se negocia. El detalle de cada punto está en `reglas/`, un archivo por capítulo del brand book.
+
+## La idea
+
+Toda la marca sale de una imagen: **un negocio que abre antes de que salga el sol.** Afuera, cielo azul y morado; adentro, luz cálida. De ahí salen lo moderno y lo cercano.
+
+Frase de cierre, siempre: **«El sistema operativo para PyMEs en Latinoamérica.»** La dirección: `vortacompany.com`.
+
+## Lo que significa
+
+- **El nombre.** Vorta viene de *vortere*: dar la vuelta, transformar. De ahí sale también «vórtice», la fuerza que jala todo hacia un mismo centro: juntamos todo el negocio en un solo lugar y le damos la vuelta.
+- **La estrella.** Es lo increíble que falta por descubrir: el espacio, el futuro, lo que está allá. Es también el lucero, la que sigue en el cielo cuando abres antes de que salga el sol. La estrella chica va a su lado, porque nadie llega lejos solo.
+- **El óleo.** Se siente hecho a mano. En un mundo cuadrado y frío le da a Vorta personalidad, vida, cercanía y emoción. Ninguna pincelada sale igual a otra, como ningún negocio.
+- **La voz.** Hablamos como el vecino que cree en ti: de frente, con cariño y con una idea por frase. Ser claros es nuestra forma de respetar.
+
+En qué creemos: **«El trabajo duro te trajo hasta aquí. Vorta te lleva más lejos.»**
+
+## Lo que nunca cambia
+
+1. **El logo es definitivo.** Sale del archivo (`archivos/logo/`). Nadie lo redibuja, lo estira, lo recolorea ni lo genera con IA. «VORTA» nunca se teclea: es un dibujo.
+2. **Una sola estrella**, la misma en todos lados.
+3. **Fondo blanco y aire.** De cada pieza: 70 % blanco, 14 % tinta, 8 % azul y morado, 8 % luz cálida y pintura.
+4. **Azul `#4F8EF7` y morado `#7C5CFC` siempre juntos** (aurora, 135°). Marcan lo seleccionado, el foco y a Sofía. El morado nunca va solo. Ninguno es fondo de una página completa.
+5. **Dos letras:** Cormorant Garamond es la voz (titulares, saludo, momentos; nunca menor a 20 px) y Geist es el trabajo (todo lo demás). Nada en mayúsculas completas.
+6. **El botón principal es de tinta sólida** (`#0A0A0A`), letra blanca, en píldora. Uno por pantalla.
+7. **Sin rojo ni amarillo.** No existen como colores de estado. El error se evita antes; lo que falla se dice en calma, en tinta, con lo que sigue.
+8. **El óleo es un detalle:** una pincelada por vista. Una escena completa solo en campañas, redes, portadas y fechas. Nunca detrás de un texto ni dentro de una tabla.
+9. **Los óleos son México de ciudad** (como la colonia Roma), a la hora de abrir. Nunca pueblo ni rancho, nunca caos ni escenas surreales.
+10. **Sofía no es un personaje.** Es la estrella sobre aurora y una luz. Sin robot, sin cara, sin mascota.
+11. **Grande y claro.** Sin recuadritos ni cajas dentro de cajas. Lo que se toca mide 44 px o más.
+12. **Hablamos de tú, en lenguaje llano, afirmando lo que creemos:** «En Vorta creemos en los que…». Nunca frases de lástima.
+13. **Nunca se dice «gratis».**
+14. **Solo lo que existe.** Sin precios, clientes, cifras ni funciones inventadas. Si es ejemplo, se dice que es ejemplo.
+15. **Todo video cierra en blanco**, con el logo y la frase. Sofía la dice: «Vorta. El sistema operativo para PyMEs en Latinoamérica.»
+16. **Un solo UI.** Todo sistema de Vorta, de Commerce o de Consulting, usa el mismo panel. Cambian los módulos y el apellido del logo.
+17. **«Powered by Vorta»** solo en lo que ve el cliente final (tienda, kiosco, QR, reservas). Nunca en pantallas internas.
+18. **Seis tipos de módulo:** lista, ficha, tablero, números, formulario y cobro. Todo módulo es uno de ellos, con su orden fijo, y lleva su óleo al final de la franja de cifras.
+19. **Tres momentos de pintura, sí o sí, en todo sistema:** listo (una pincelada bajo la palabra al cobrar, publicar o cerrar el día), pensando (el aro de Sofía se pinta) y cargando (una línea se pinta y bloques de lino, quietos). Nada rebota ni parpadea. Sin cuadros verdes.
+20. **En redes, una sola foto de perfil:** la estrella sobre blanco. La portada es blanca, con el logo al centro. En el feed, cada fila lleva una imagen, un color y un blanco.
+21. **Diez estándares de todo sistema, desde la demo:** se siente como una app en cualquier aparato; solo se mueve lo que debe; usa toda la pantalla; sin zoom por accidente; los errores en palabras de la persona, nunca un código; seguro desde el primer día; las doce pantallas de entrar; módulo de usuarios; se instala desde Entrar; todo de la misma casa, sin botones muertos ni pantallas a medias.
+
+## Los colores
+
+| Nombre | Valor | Para qué |
+| --- | --- | --- |
+| Blanco | `#FFFFFF` | Fondo de todo |
+| Tinta | `#0A0A0A` | Texto, botón principal, letras del logo |
+| Azul Vorta | `#4F8EF7` | La estrella; con el morado, lo que se toca |
+| Morado Vorta | `#7C5CFC` | Siempre junto al azul |
+| Gris texto | `#5B6370` | Texto secundario |
+| Línea | `#E5E7EB` | Bordes finos |
+| Niebla | `#F7F8FA` | Fondo suave |
+| Lino | `#FBF7F0` | Notas de Sofía, avisos tranquilos, bloques de carga |
+| Línea de campo | `#868E9B` | Borde de campos |
+
+En oscuro: fondo `#0E0E11`, marco `#1C1C1F`, línea `#28282B`, texto `#EBEBEB`. Mismo diseño; solo cambia el fondo.
+
+## Dónde está cada cosa
+
+| Necesito | Está en |
+| --- | --- |
+| Las reglas, por tema | `reglas/INDICE.md` |
+| Qué hacer según la tarea | `guias/` |
+| El panel listo para copiar | `ui/` |
+| Logo, letras, pinceladas, óleos, iconos | `archivos/` |
+| Foto de perfil y portadas de cada red | `archivos/redes/` |
+| Los seis tipos de módulo, listos para copiar | `ui/referencia/vistas/modulo-*.html` |
+| Revisar una pieza antes de entregarla | `guias/revisar.md` |
+
+El libro completo, con imágenes: https://claude.ai/artifact/CEHA7yKqGsERqbKuNXec8z

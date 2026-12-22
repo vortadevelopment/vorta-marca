@@ -1,0 +1,11 @@
+<!-- Vorta UI · pieza «momento-cargando». Rutas de imagen relativas a ui/assets/. -->
+<div class="mt-mrow">
+  <figure class="uv" data-momento="cargando"><div class="uv-win mt-win"><div class="uv-main">
+    <div class="uv-head"><p class="uv-name">Inventario</p><span class="uv-search"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"></circle><path d="m16 16 4.500 4.500"></path></svg>Buscar en inventario</span></div>
+    <span class="mo-bar mt-loadbar"><img src="pinceladas/linea.webp" alt=""></span>
+    <div class="mt-skband"><p><span class="sk"></span><span class="sk"></span></p><p><span class="sk"></span><span class="sk"></span></p><p><span class="sk"></span><span class="sk"></span></p></div>
+    <div class="mt-skrows"><p><span class="sk"></span><span class="sk"></span><span class="sk"></span></p><p><span class="sk"></span><span class="sk"></span><span class="sk"></span></p><p><span class="sk"></span><span class="sk"></span><span class="sk"></span></p></div>
+  </div></div><figcaption>Un módulo mientras abre.</figcaption></figure>
+  <div class="mt-mtxt"><h4 class="serif">Cargando: una línea que se pinta</h4><p>La línea se pinta bajo el nombre de la vista. Lo que viene se dibuja en bloques de lino, quietos.</p>
+    <ul class="vp-caps mt-rules col"><li><b>Sí o sí</b>Al abrir un módulo o una ficha, al cambiar de periodo y al buscar.</li><li><b>Los bloques</b>Con la forma de lo que viene: la franja de cifras y los renglones.</li><li><b>Nunca</b>Brillo que corre sobre los bloques. Nada rebota ni parpadea.</li></ul></div>
+</div>

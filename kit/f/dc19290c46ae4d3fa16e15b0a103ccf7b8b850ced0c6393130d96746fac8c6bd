@@ -1,0 +1,123 @@
+# 20 · Merch
+
+> Lo que regala una empresa de software e inteligencia artificial que además pinta al óleo: pocas piezas, originales y bien hechas.
+
+## La caja de bienvenida — lo que recibe un cliente nuevo
+
+[imagen del libro: Caja blanca abierta con pin, stickers, tecla, calcetines y una postal; una pincelada pintada dentro de la tapa]
+
+**Una caja, cinco detalles.** Pin, stickers, tecla, calcetines y una postal. Al abrirla, la pincelada.
+
+## Lo que solo Vorta puede dar — la estrella y la pintura
+
+[imagen del libro: Cuadro chico al óleo de un negocio de esquina al amanecer, colgado sobre el mostrador de una panadería]
+
+**Tu negocio, al óleo** Pintamos el negocio del cliente al amanecer y se lo regalamos enmarcado. Se queda colgado junto a la caja.
+
+[imagen del libro: Postales con óleos de negocios al amanecer y un sobre sellado con la estrella]
+
+**Postales de los óleos** Los amaneceres del libro, impresos. Para escribirle a un cliente a mano.
+
+[imagen del libro: Tapete blanco de escritorio con una pincelada de azul a ámbar y la estrella en la esquina]
+
+**Tapete de escritorio** Blanco, con la pincelada y la estrella chica en la esquina.
+
+[imagen del libro: Tecla blanca con la estrella en un teclado sin letras]
+
+**La tecla Vorta** Una tecla con la estrella para el teclado de quien programa o atiende.
+
+## Para el escritorio y el mostrador
+
+[imagen del libro: Funda de laptop de lona crema con la estrella bordada en la esquina]
+
+**Funda de laptop** Lona crema, estrella bordada de 40 mm.
+
+[imagen del libro: Base de carga blanca con base de madera y la estrella al frente]
+
+**Base de carga** Cerámica blanca y madera; un filo de luz aurora.
+
+[imagen del libro: Termo blanco mate con la estrella junto a una terminal de cobro]
+
+**Termo** Blanco mate, estrella de 40 mm.
+
+## Para la mochila
+
+[imagen del libro: Mochila olivo con parche, pin y llavero de la estrella]
+
+**Los tres detalles juntos.** Parche, pin y llavero. Chicos, bien hechos, y se quedan años en la mochila.
+
+[imagen del libro: Pin esmaltado redondo con la estrella, en la correa de una mochila]
+
+**Pin esmaltado** 25 mm, esmalte duro, filo plateado.
+
+[imagen del libro: Llavero de cuero con medalla esmaltada de la estrella]
+
+**Llavero** Cuero y medalla esmaltada de 30 mm.
+
+[imagen del libro: Parche bordado redondo con la estrella en una mochila azul]
+
+**Parche bordado** 60 mm, fondo crema, para coser o planchar.
+
+## Para ponerse
+
+[imagen del libro: Sudadera negra doblada con la estrella bordada en blanco]
+
+**Sudadera tinta** Algodón grueso, estrella bordada en blanco de 55 mm.
+
+[imagen del libro: Calcetines crema con estrellas azules y negros con estrellas blancas]
+
+**Calcetines** La estrella como patrón: crema con azul, tinta con blanco.
+
+[imagen del libro: Gorra olivo con la estrella bordada en blanco]
+
+**Gorra olivo** Bordado blanco.
+
+[imagen del libro: Gorra crema con la estrella bordada en azul]
+
+**Gorra crema** Estrella azul, punto café.
+
+## Stickers — siempre hay
+
+[imagen del libro: Tres stickers redondos blancos con la estrella, junto a un café]
+
+**Stickers** Redondos, blancos, de 60 mm.
+
+[imagen del libro: Sticker de la estrella en una laptop y en un termo]
+
+**Dónde terminan** En la laptop, el termo o la caja.
+
+## Tal vez, más adelante — solo si alguien las pide
+
+[imagen del libro: Taza de peltre blanca con filo azul y la estrella, junto a una concha]
+
+**Taza de peltre** Blanca con filo azul.
+
+[imagen del libro: Playera blanca con la estrella chica en el pecho]
+
+**Playera blanca** Estrella chica en el pecho.
+
+[imagen del libro: Playera negra doblada con la estrella bordada en blanco]
+
+**Playera tinta** Bordado en blanco.
+
+Fotos de referencia hechas con IA a partir del archivo de la estrella. Sirven para pedir muestras; la pieza real sale del archivo vectorial. El cuadro, la tecla y la base de carga son ideas por cotizar, no productos que ya existan.
+
+| Pieza | Logo | Tamaño |
+| --- | --- | --- |
+| Cuadro | Sin logo al frente; la estrella va al reverso. | 40 × 30 cm, marco de madera clara |
+| Postales | Óleo al frente; estrella en el sello. | 10 × 15 cm |
+| Tapete | Pincelada y estrella en la esquina. | Estrella de 35 mm |
+| Tecla | Estrella completa. | 12 mm |
+| Funda, termo | Estrella chica. | 40 mm |
+| Pin · Llavero · Parche | Estrella en círculo. | 25 · 30 · 60 mm |
+| Sudadera, gorra | Estrella bordada. | 55 mm |
+| Sticker | Estrella en círculo. | 60 mm |
+
+- **Tres ingredientes, nada más:** la estrella, la luz azul y morada, y la pincelada. Cada pieza usa uno o dos.
+- **Poco y bueno:** mejor una pieza que alguien presume que diez que se tiran.
+- **Bases:** blanco, crema, olivo o tinta.
+- **Sobre claro:** estrella azul, punto café oscuro. **Sobre oscuro:** todo en blanco.
+- **La estrella no se deforma:** en bordado, mínimo 50 mm (40 mm si es solo la estrella grande); en esmalte e impresión puede bajar a 12 mm.
+- Un solo logo por pieza. Sin frases grandes.
+
+Archivos: fotos en `img/merch-.webp`, plantillas planas anteriores en `merch/` y la estrella en `logo/vorta-estrella-.svg`. Las medidas son generales: confírmalas con el proveedor.

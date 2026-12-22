@@ -1,0 +1,256 @@
+#!/usr/bin/env node
+'use strict';
+// Arma un documento con la hoja de Vorta. El documento no se dibuja de memoria: se llena la hoja del kit.
+// Sin dependencias: solo Node. Escribe un HTML completo (letras, mancha y logo adentro) y, si la computadora
+// tiene Chrome, Edge o Brave, también el PDF.
+//   node servidor/documento.js <entrada.json> [--no-abrir]      (los mismos campos que la herramienta vorta_documento)
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync, spawn } = require('child_process');
+const { revisarTexto } = require('./revisar.js');
+const KIT = path.resolve(__dirname, '..');
+
+/* ---------- las ocho familias ---------- */
+const FAMILIAS = {
+  cliente: { nombre: 'Para el cliente', mancha: 'archivos/pinceladas/pincelada.webp', portada: true, sirve: 'propuesta, diagnóstico, cotización, reporte o carta para un cliente' },
+  interno: { nombre: 'Interno', mancha: 'archivos/pinceladas/chica.webp', portada: false, sirve: 'plan, minuta, guía o reporte de uso interno' },
+  legal: { nombre: 'Legal', mancha: 'archivos/pinceladas/linea.webp', portada: false, sirve: 'contrato, convenio, acuerdo de confidencialidad, aviso o carta legal' },
+  financiero: { nombre: 'Financiero', mancha: 'archivos/pinceladas/columna.webp', portada: true, sirve: 'cierre, estado de cuenta, presupuesto' },
+  inversionistas: { nombre: 'Inversionistas', mancha: 'archivos/pinceladas/arco.webp', portada: true, sirve: 'carta o reporte a inversionistas' },
+  personas: { nombre: 'Personas', mancha: 'archivos/pinceladas/aro.webp', portada: true, sirve: 'bienvenida, oferta de trabajo, política para el equipo' },
+  producto: { nombre: 'Producto y técnico', mancha: 'archivos/pinceladas/toques.webp', portada: true, sirve: 'guía de uso, manual, nota técnica' },
+  marca: { nombre: 'Marca y prensa', mancha: 'archivos/img/oleo-amanecer-calle.webp', portada: true, sirve: 'comunicado o material de prensa' },
+};
+const plano = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const PISTAS = [
+  ['legal', /contrato|convenio|confidencialidad|nda|acuerdo|legal|aviso de privacidad|terminos|clausula|poder|finiquito/],
+  ['financiero', /financier|cierre|estado de cuenta|presupuesto|finanzas/],
+  ['inversionistas', /inversion/],
+  ['personas', /personas|bienvenida|oferta de trabajo|recursos humanos|equipo/],
+  ['producto', /producto|tecnic|manual|guia de uso|conexion/],
+  ['marca', /marca|prensa|comunicado/],
+  ['interno', /intern|minuta|plan\b|acta/],
+  ['cliente', /cliente|propuesta|diagnostico|cotizacion|reporte|carta/],
+];
+function queFamilia(f, titulo) {
+  const x = plano(f); if (FAMILIAS[x]) return x;
+  for (const [k, re] of PISTAS) if (x && re.test(x)) return k;
+  const t = plano(titulo); for (const [k, re] of PISTAS) if (re.test(t)) return k;
+  return null;
+}
+
+/* ---------- del texto a los bloques ---------- */
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const enLinea = (s) => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');   // los guiones bajos se dejan: son espacios por llenar
+const limpio = (s) => String(s).replace(/\*\*/g, '');
+const sinRaya = (s) => String(s || '').replace(/_{2,}/g, ' ').replace(/\s*:\s*$/, '').replace(/\s+/g, ' ').trim();   // la raya de la firma ya la pone la hoja
+function bloques(md) {
+  const ls = String(md || '').replace(/\r/g, '').split('\n'), out = []; let par = [];
+  const cierra = () => { const t = par.join(' ').trim(); par = []; if (t) out.push(/^(fuente|nota)s?:/i.test(limpio(t)) ? { k: 'nota', t } : { k: 'p', t }); };
+  for (let i = 0; i < ls.length; i++) {
+    const x = ls[i].trim(); let m;
+    if (!x) { cierra(); continue; }
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(x)) { cierra(); out.push({ k: 'salto' }); continue; }
+    if ((m = x.match(/^#\s+(.+)$/))) { cierra(); out.push({ k: 'h', t: m[1] }); continue; }
+    if ((m = x.match(/^#{2,6}\s+(.+)$/))) { cierra(); out.push({ k: 'h2', t: m[1] }); continue; }
+    if (/^>/.test(x)) { cierra(); let t = x.replace(/^>\s?/, ''); while (i + 1 < ls.length && /^\s*>/.test(ls[i + 1])) t += ' ' + ls[++i].trim().replace(/^>\s?/, ''); out.push({ k: 'lead', t }); continue; }
+    if (/^\|.*\|$/.test(x)) {
+      cierra(); const filas = [];
+      while (i < ls.length && /^\s*\|.*\|\s*$/.test(ls[i])) { const c = ls[i].trim().slice(1, -1).split('|').map(s => s.trim()); if (!c.every(s => /^:?-{2,}:?$/.test(s))) filas.push(c); i++; }
+      i--; if (filas.length) out.push({ k: 'tabla', cab: filas[0], filas: filas.slice(1) }); continue;
+    }
+    if ((m = x.match(/^\[cifras\]\s*(.+)$/i))) { cierra(); out.push({ k: 'cifras', items: m[1].split('|').map(s => { const p = s.split('='); return [p[0].trim(), p.slice(1).join('=').trim()]; }).filter(c => c[0]).slice(0, 3) }); continue; }
+    if (/^(\d+[.)]|[-*•])\s+/.test(x)) {
+      cierra(); const ord = /^\d/.test(x), items = [];
+      while (i < ls.length && ls[i].trim()) { const y = ls[i].trim(), mm = y.match(/^(\d+[.)]|[-*•])\s+(.*)$/); if (mm) items.push(mm[2]); else if (/^\s{2,}/.test(ls[i]) && items.length) items[items.length - 1] += ' ' + y; else break; i++; }
+      i--; out.push({ k: 'lista', ord, items, desde: 1 }); continue;
+    }
+    par.push(x);
+  }
+  cierra(); return out;
+}
+
+/* ---------- cuánto ocupa cada bloque (en px de pantalla, a 96 por pulgada) ---------- */
+const R = 21.8;                                   // un renglón de texto: 10.53 pt × 1.55
+const reng = (t, cpl) => Math.max(1, Math.ceil(limpio(t).length / cpl));
+function alto(b, legal) {
+  switch (b.k) {
+    case 'h': return reng(b.t, 44) * 28.7 + 24;
+    case 'h2': return reng(b.t, 78) * R + 30;
+    case 'lead': return reng(b.t, 50) * 31.5 + 18;
+    case 'p': return legal ? reng(b.t, 99) * 20.3 + 13.2 : reng(b.t, 89) * R + 12;
+    case 'nota': return reng(b.t, 104) * 16.6 + 12;
+    case 'lista': return legal && b.ord ? b.items.reduce((a, t) => a + reng(t, 97) * 20.3 + 13.2, 0) : legal ? b.items.reduce((a, t) => a + reng(t, 90) * 20.3 + 7, 0) + 8 : b.items.reduce((a, t) => a + reng(t, 83) * R + 20, 0) + 15;
+    case 'tabla': {   // cada columna toma ancho según lo que trae, como lo reparte el navegador
+      const largo = b.cab.map((c, j) => Math.max(6, limpio(c).length, ...b.filas.map(f => limpio(f[j] || '').length))), suma = largo.reduce((a, x) => a + Math.min(x, 60), 0);
+      const cpl = largo.map(x => Math.max(8, Math.floor(88 * Math.min(x, 60) / suma)));
+      return 30 + b.filas.reduce((a, f) => a + Math.max(1, ...f.map((c, j) => reng(c, cpl[j] || 8))) * 20 + 17.5, 0) + 13;
+    }
+    case 'cifras': return 118;
+    case 'decision': return 62 + reng(b.t, 80) * R;
+    case 'firmas': return b.legal ? 124 : 44 + b.items.length * 46;
+    default: return 0;
+  }
+}
+const CAP = 806, RUN = 62;                        // lo que cabe entre el margen de arriba (25 mm) y el pie; lo que ocupa la línea de arriba
+function partir(b, cabe, legal) {                  // una lista o una tabla larga sigue en la hoja siguiente
+  if (b.k === 'lista' && b.items.length > 1) {
+    let n = 0, h = 15; while (n < b.items.length) { const x = alto({ ...b, items: [b.items[n]] }, legal) - (legal && b.ord ? 0 : 15); if (h + x > cabe) break; h += x; n++; }
+    if (n > 0 && n < b.items.length) return [{ ...b, items: b.items.slice(0, n) }, { ...b, items: b.items.slice(n), desde: b.desde + n }];
+  }
+  if (b.k === 'tabla' && b.filas.length > 1) {
+    let n = 0, h = 43; while (n < b.filas.length) { const x = alto({ ...b, filas: [b.filas[n]] }, legal) - 43; if (h + x > cabe) break; h += x; n++; }
+    if (n > 0 && n < b.filas.length) return [{ ...b, filas: b.filas.slice(0, n) }, { ...b, filas: b.filas.slice(n) }];
+  }
+  return null;
+}
+function paginar(bs, legal, ocupado) {
+  const pags = [[]]; let usado = ocupado;
+  const nueva = () => { pags.push([]); usado = RUN; };
+  const cola = bs.slice();
+  for (let i = 0; i < cola.length; i++) {
+    const b = cola[i], pag = () => pags[pags.length - 1];
+    if (b.k === 'salto') { if (pag().length) nueva(); continue; }
+    if (b.k === 'h' && pag().length) nueva();                                       // una idea por hoja
+    const h = alto(b, legal); let sig = 0;
+    if (/^(h|h2|lead)$/.test(b.k)) { const n = cola[i + 1]; if (n && !/^(salto|h)$/.test(n.k)) sig = Math.min(alto(n, legal), 110); }   // un título no se queda solo al pie
+    if (usado + h + sig > CAP) {
+      let dos = partir(b, CAP - usado, legal);
+      if (!dos && b.k === 'firmas' && pag().length > 1) { const ant = pag().pop(); nueva(); pag().push(ant); usado += alto(ant, legal); }   // la firma no se va sola a otra hoja: se lleva el último párrafo
+      else if (!dos && pag().length) { nueva(); dos = usado + h > CAP ? partir(b, CAP - usado, legal) : null; }   // no cabe aquí: a la hoja siguiente; si ni sola cabe, se parte
+      if (dos) { pag().push(dos[0]); cola.splice(i + 1, 0, dos[1]); nueva(); continue; }
+    }
+    pag().push(b); usado += h;
+  }
+  return pags;
+}
+
+/* ---------- de los bloques a la hoja ---------- */
+const numerico = (c) => /^[\s$€%+\-−–.,\d×x]+(?:\s?(?:MXN|USD|min|h|días?|kg|pzas?|%))?$/i.test(c) && /\d/.test(c);
+function pinta(b, legal) {
+  switch (b.k) {
+    case 'h': return `<p class="dp-h">${enLinea(b.t)}</p>`;
+    case 'h2': return `<p class="dp-h2">${enLinea(b.t)}</p>`;
+    case 'lead': return `<p class="serif dp-lead">${enLinea(b.t)}</p>`;
+    case 'p': return `<p>${enLinea(b.t)}</p>`;
+    case 'nota': return `<p class="dp-note">${enLinea(b.t)}</p>`;
+    case 'lista':
+      if (legal && !b.ord) return b.items.map((t, i) => `<p class="dp-inc"><i>${String.fromCharCode(97 + (i % 26))})</i><span>${enLinea(t)}</span></p>`).join('\n');   // incisos
+      if (legal && b.ord) return b.items.map((t, i) => { const m = t.match(/^\*\*(.+?)\*\*\s*(.*)$/); return `<p><b>${b.desde + i}. ${m ? esc(m[1]) : ''}</b>${m ? ' ' + enLinea(m[2]) : enLinea(t)}</p>`; }).join('\n');
+      return `<div class="dp-list${b.ord ? '' : ' sin'}">${b.items.map((t, i) => `<p>${b.ord ? `<i>${b.desde + i}</i>` : ''}<span>${enLinea(t)}</span></p>`).join('')}</div>`;
+    case 'tabla': {
+      const der = b.cab.map((_, j) => j > 0 && b.filas.length > 0 && b.filas.every(f => !f[j] || numerico(limpio(f[j]))));
+      const fila = (f, tag) => `<tr${tag === 'td' && /^total\b/i.test(limpio(f[0] || '')) ? ' class="tot"' : ''}>${b.cab.map((_, j) => `<${tag}${der[j] ? ' class="r"' : ''}>${enLinea(f[j] || '')}</${tag}>`).join('')}</tr>`;
+      return `<table class="dp-t">${fila(b.cab, 'th')}${b.filas.map(f => fila(f, 'td')).join('')}</table>`;
+    }
+    case 'cifras': return `<div class="dp-figs">${b.items.map(([n, t], i) => `<p><b${i === 0 ? ' class="a"' : ''}>${esc(n)}</b><span>${enLinea(t)}</span></p>`).join('')}</div>`;
+    case 'decision': return `<div class="dp-ask"><p class="dp-h2">La decisión</p><p>${enLinea(b.t)}</p></div>`;
+    case 'firmas': return b.legal
+      ? `<div class="dp-sign">${b.items.slice(0, 2).map(f => `<p><b>${esc(sinRaya(f.nombre))}</b>${esc(sinRaya(f.cargo))}</p>`).join('')}</div>`
+      : b.items.map(f => `<p class="dp-signed"><b>${esc(sinRaya(f.nombre))}</b><span>${esc(sinRaya(f.cargo))}</span></p>`).join('');
+    default: return '';
+  }
+}
+const MIME = { '.webp': 'image/webp', '.png': 'image/png', '.svg': 'image/svg+xml', '.woff2': 'font/woff2' };
+const dato = (rel) => `data:${MIME[path.extname(rel).toLowerCase()]};base64,${fs.readFileSync(path.join(KIT, rel)).toString('base64')}`;
+
+function armarHtml(op) {
+  const fam = queFamilia(op.familia, op.titulo); if (!fam) throw new Error('Falta la familia del documento: ' + Object.keys(FAMILIAS).join(', ') + '.');
+  const F = FAMILIAS[fam], legal = fam === 'legal', titulo = String(op.titulo || '').trim(); if (!titulo) throw new Error('Falta el título del documento.');
+  const apellido = /consult/i.test(op.apellido || '') ? 'consulting' : /commerce/i.test(op.apellido || '') ? 'commerce' : 'vorta';
+  const logo = dato(apellido === 'vorta' ? 'archivos/logo/vorta-logo-color.svg' : `archivos/logo/vorta-${apellido}-color.png`);
+  const estrella = dato('archivos/logo/vorta-estrella-color.svg'), mancha = dato(F.mancha);
+  const corto = titulo.length > 64 ? titulo.slice(0, 61).trim() + '…' : titulo;
+  const bs = bloques(op.contenido);
+  if (!bs.some(b => b.k !== 'salto')) throw new Error('Falta el contenido del documento.');
+  if (op.decision) bs.push({ k: 'decision', t: String(op.decision) });
+  const firmas = (Array.isArray(op.firmas) ? op.firmas : []).filter(f => f && (f.nombre || f.cargo));
+  if (firmas.length) bs.push({ k: 'firmas', items: firmas, legal });
+
+  // la primera hoja de las familias sin portada lleva el título; mide lo que ocupa
+  const sub = String(op.subtitulo || '').trim() || [op.para && (legal ? `Entre Vorta y ${op.para}` : `Para ${op.para}`), op.fecha].filter(Boolean).join(' · ');
+  let cabeza = '', ocupado = RUN;
+  if (legal) { cabeza = `<img class="dp-st-line" src="${mancha}" alt=""><p class="serif dp-title">${esc(titulo)}</p><p class="dp-note dp-sub">${esc(sub)}</p>`; ocupado = 70 + reng(titulo, 34) * 35 + 56; }
+  else if (!F.portada) {
+    const meta = [op.para && ['Para', op.para], op.fecha && ['Fecha', op.fecha], op.subtitulo && ['Tema', op.subtitulo]].filter(Boolean);
+    cabeza = `<p class="dp-hrow"><img class="dp-st-dab" src="${mancha}" alt=""><span class="serif dp-title">${esc(titulo)}</span></p>` + (meta.length ? `<p class="dp-meta3">${meta.map(([a, b]) => `<span><i>${esc(a)}</i>${esc(b)}</span>`).join('')}</p>` : '');
+    ocupado = 26 + reng(titulo, 30) * 35 + (meta.length ? 92 : 20);
+  }
+  const pags = paginar(bs, legal, ocupado + (F.portada ? 0 : 46));   // sin portada, la primera hoja también lleva el logo
+  const n0 = F.portada ? 2 : 1, hojas = [];
+  if (F.portada) hojas.push(`<div class="dp f-${fam}"><div class="dp-in dp-cov"><img class="dp-cov-st" src="${mancha}" alt=""><div class="dp-cov-txt"><p class="serif dp-cov-t">${esc(titulo)}</p><p class="dp-note">${esc(String(op.subtitulo || '').trim() || [op.para && `Preparado para ${op.para}`, op.fecha].filter(Boolean).join(' · ')).replace(' · ', '<br>')}</p></div><img class="dp-cov-logo" src="${logo}" alt="Vorta"></div></div>`);
+  pags.forEach((pag, i) => {
+    const primera = i === 0 && !F.portada;
+    const arriba = primera ? cabeza : `<p class="dp-run"><span>${esc(corto)}</span>${fam === 'marca' ? '' : `<img class="dp-det dp-det-${fam}" src="${mancha}" alt="">`}</p>`;
+    const cuerpo = pag.map(b => pinta(b, legal)).join('\n');
+    const abajo = primera ? `<img class="dp-logo1" src="${logo}" alt="Vorta">` : '';
+    hojas.push(`<div class="dp f-${fam}"><div class="dp-in">${arriba}\n${legal ? `<div class="dp-legal">${cuerpo}</div>` : cuerpo}\n${abajo}<p class="dp-foot"><img src="${estrella}" alt=""><span>${esc(corto)}</span><b>${i + n0}</b></p></div></div>`);
+  });
+  const css = fs.readFileSync(path.join(__dirname, 'documento.css'), 'utf8');
+  const letras = `@font-face { font-family: 'Vorta Editorial'; src: url('${dato('archivos/fonts/cormorant-garamond.woff2')}') format('woff2'); font-weight: 300 700; }\n@font-face { font-family: 'Geist'; src: url('${dato('archivos/fonts/geist.woff2')}') format('woff2'); font-weight: 400 700; }`;
+  const html = `<!doctype html>\n<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(titulo)}</title>\n<style>\n${letras}\n${css}\n.dp-logo1 { display: block; align-self: flex-start; height: 1.9em; width: auto; max-width: none; margin: auto 0 1.3em; } .dp-logo1 + .dp-foot { margin-top: 0 !important; }\n</style></head>\n<body>\n${hojas.join('\n')}\n</body></html>\n`;
+  return { html, familia: fam, hojas: hojas.length, titulo };
+}
+
+/* ---------- el PDF: con el navegador que ya tiene la computadora ---------- */
+function navegador() {
+  const env = process.env.VORTA_NAVEGADOR; if (env && fs.existsSync(env)) return env;
+  const pf = process.env['PROGRAMFILES'] || 'C:\\Program Files', pf86 = process.env['PROGRAMFILES(X86)'] || 'C:\\Program Files (x86)', local = process.env.LOCALAPPDATA || '';
+  const lista = process.platform === 'darwin' ? ['/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge', '/Applications/Brave Browser.app/Contents/MacOS/Brave Browser', '/Applications/Chromium.app/Contents/MacOS/Chromium', path.join(os.homedir(), 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome')]
+    : process.platform === 'win32' ? [path.join(pf, 'Google\\Chrome\\Application\\chrome.exe'), path.join(pf86, 'Google\\Chrome\\Application\\chrome.exe'), local && path.join(local, 'Google\\Chrome\\Application\\chrome.exe'), path.join(pf86, 'Microsoft\\Edge\\Application\\msedge.exe'), path.join(pf, 'Microsoft\\Edge\\Application\\msedge.exe'), path.join(pf, 'BraveSoftware\\Brave-Browser\\Application\\brave.exe')].filter(Boolean)
+      : ['/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser', '/usr/bin/microsoft-edge', '/snap/bin/chromium'];
+  return lista.find(p => fs.existsSync(p)) || null;
+}
+function aPdf(htmlPath, pdfPath) {
+  const exe = navegador(); if (!exe) return { ok: false, por: 'no hay Chrome, Edge ni Brave en esta computadora' };
+  const perfil = fs.mkdtempSync(path.join(os.tmpdir(), 'vorta-doc-'));   // un perfil aparte: no toca el navegador de la persona
+  try {
+    const r = spawnSync(exe, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', `--user-data-dir=${perfil}`, '--no-pdf-header-footer', '--virtual-time-budget=5000', `--print-to-pdf=${pdfPath}`, 'file://' + (process.platform === 'win32' ? '/' : '') + htmlPath.split(path.sep).map(encodeURIComponent).join('/')], { timeout: 60000, stdio: 'ignore' });
+    if (fs.existsSync(pdfPath) && fs.statSync(pdfPath).size > 1000) return { ok: true };
+    return { ok: false, por: r.error ? r.error.message : 'el navegador no entregó el PDF' };
+  } finally { try { fs.rmSync(perfil, { recursive: true, force: true }); } catch { /* el perfil temporal se queda; no estorba */ } }
+}
+
+/* ---------- armar y guardar ---------- */
+const nombreDe = (s) => plano(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60) || 'documento';
+// La carpeta la da quien llama y puede venir de un modelo: se acota a la carpeta de la persona (o a la temporal del sistema)
+// y no admite caracteres que una línea de comandos interpreta.
+const dentroDe = (hijo, padre) => { const r = path.relative(padre, hijo); return r === '' || (!r.startsWith('..') && !path.isAbsolute(r)); };
+function permitidas() { const t = os.tmpdir(); let real = t; try { real = fs.realpathSync(t); } catch { /* se queda la dada */ } return [os.homedir(), t, real]; }
+function carpetaDe(op) {
+  const intentos = op.carpeta ? [String(op.carpeta)] : [path.join(os.homedir(), 'Documents', 'Vorta'), path.join(os.homedir(), 'Vorta')];
+  for (const d0 of intentos) {
+    if (!path.isAbsolute(d0)) throw new Error('La carpeta debe ser una ruta absoluta.');
+    const d = path.resolve(d0);
+    if (/[\0\r\n]/.test(d) || (process.platform === 'win32' && /[&|<>^%!"]/.test(d))) throw new Error('La carpeta tiene caracteres no permitidos.');
+    if (!permitidas().some(p => dentroDe(d, p))) throw new Error('La carpeta debe estar dentro de la carpeta de la persona.');
+    try { fs.mkdirSync(d, { recursive: true }); fs.accessSync(d, fs.constants.W_OK); return d; } catch { /* prueba la siguiente */ }
+  }
+  throw new Error('No se pudo escribir en ' + intentos.join(' ni en ') + '.');
+}
+function armarDocumento(op = {}) {
+  const doc = armarHtml(op), dir = carpetaDe(op), base = nombreDe(op.nombre || doc.titulo);
+  let n = base, k = 1; while (!op.reemplazar && (fs.existsSync(path.join(dir, n + '.html')) || fs.existsSync(path.join(dir, n + '.pdf')))) n = `${base}-${++k}`;
+  const html = path.join(dir, n + '.html'), pdf = path.join(dir, n + '.pdf');
+  fs.writeFileSync(html, doc.html);
+  const r = op.pdf === false ? { ok: false, por: 'no se pidió' } : aPdf(html, pdf);
+  const hallazgos = revisarTexto([doc.titulo, op.subtitulo, op.contenido, op.decision].filter(Boolean).join('\n'), { tipo: 'texto' });
+  if (r.ok && op.abrir !== false && !process.env.VORTA_NO_ABRIR) { try { const [c, a] = process.platform === 'darwin' ? ['open', [pdf]] : process.platform === 'win32' ? ['explorer.exe', [pdf]] : ['xdg-open', [pdf]]; /* nunca por la línea de comandos: la ruta no se interpreta */ spawn(c, a, { detached: true, stdio: 'ignore' }).unref(); } catch { /* si no abre, la ruta va en la respuesta */ } }
+  return { ...doc, html, pdf: r.ok ? pdf : null, sinPdf: r.ok ? null : r.por, hallazgos };
+}
+function informeDocumento(d) {
+  const F = FAMILIAS[d.familia]; let s = `Documento armado con la hoja de Vorta · familia «${F.nombre}» · ${d.hojas} hoja(s).\n`;
+  s += d.pdf ? `PDF: ${d.pdf}\nHTML (el mismo documento, para abrirlo en el navegador): ${d.html}\n` : `HTML: ${d.html}\nNo se pudo hacer el PDF (${d.sinPdf}). Dile a la persona que abra ese archivo y use Imprimir → Guardar como PDF.\n`;
+  s += `\nDile a la persona dónde quedó, con la ruta completa. No vuelvas a dibujar el documento en el chat: ya está hecho.\n`;
+  if (d.familia === 'legal') s += `\nEs un documento legal: dile que lo revise un abogado antes de firmarlo o mandarlo. No lo presentes como definitivo.\n`;
+  const f = d.hallazgos.filter(h => h.nivel === 'falla'), a = d.hallazgos.filter(h => h.nivel === 'aviso');
+  if (f.length || a.length) s += `\nEl revisor encontró ${f.length} falla(s) y ${a.length} aviso(s) en el texto. Corrige y vuelve a armar (reemplazar: true):\n` + [...f, ...a].slice(0, 12).map(h => `- ${h.mensaje}`).join('\n') + '\n';
+  else s += `\nEl texto pasó el revisor automático. Falta lo que se mira con los ojos: las preguntas de la guía «revisar».\n`;
+  return s;
+}
+
+if (require.main === module) {
+  const args = process.argv.slice(2), f = args.find(a => !a.startsWith('--'));
+  if (!f) { console.error('Uso: node servidor/documento.js <entrada.json> [--no-abrir]\nCampos: familia, titulo, contenido, subtitulo, para, fecha, apellido, decision, firmas, carpeta, nombre, reemplazar.\nFamilias: ' + Object.entries(FAMILIAS).map(([k, v]) => `${k} (${v.sirve})`).join('; ')); process.exit(2); }
+  try { const op = JSON.parse(fs.readFileSync(f, 'utf8')); if (args.includes('--no-abrir')) op.abrir = false; process.stdout.write(informeDocumento(armarDocumento(op))); }
+  catch (e) { console.error('No se pudo: ' + e.message); process.exit(1); }
+}
+module.exports = { armarDocumento, armarHtml, informeDocumento, FAMILIAS, queFamilia, bloques, paginar };

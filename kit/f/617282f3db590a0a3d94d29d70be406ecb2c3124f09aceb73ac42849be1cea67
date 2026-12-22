@@ -1,0 +1,109 @@
+# Vorta · kit de marca
+
+La marca de Vorta, lista para usarse con Claude o con cualquier asistente. Trae las reglas del brand book, el panel (UI) para copiar, el logo y los archivos, una guía por tarea y un revisor automático.
+
+Sale del brand book y es idéntico a él: https://claude.ai/artifact/CEHA7yKqGsERqbKuNXec8z
+
+## Cómo se instala
+
+Elige tu caso. Es una sola vez.
+
+### Desarrollo · Claude Code, Cursor y Codex
+
+1. Guarda esta carpeta en tu carpeta de usuario, con el nombre `vorta-kit`.
+2. Abre la Terminal y pega:
+
+```
+node $HOME/vorta-kit/instalar.js
+```
+
+3. Cierra y abre tu herramienta. Listo.
+
+El instalador lo pone en lo que tengas: en Claude Code como plugin, y en Cursor y Codex como conector. No borra nada y guarda una copia de cada archivo de configuración antes de cambiarlo. Para ver qué haría sin tocar nada: `node $HOME/vorta-kit/instalar.js --ver`. Para uno solo: `node $HOME/vorta-kit/instalar.js cursor`.
+
+Necesitas Node 18 o más nuevo (`node -v`).
+
+A mano, si lo prefieres:
+
+| Herramienta | Qué se hace |
+| --- | --- |
+| Claude Code | `claude plugin marketplace add ~/vorta-kit` y luego `claude plugin install vorta@vorta-marca` |
+| Cursor | En `~/.cursor/mcp.json`, dentro de `mcpServers`: `"vorta": { "command": "node", "args": ["/ruta/a/vorta-kit/servidor/index.js"] }` |
+| Codex | `codex mcp add vorta -- node /ruta/a/vorta-kit/servidor/index.js` |
+
+### Mercadotecnia, ventas y dirección · Claude en la computadora
+
+1. Abre la app de Claude.
+2. Haz doble clic en `vorta.mcpb`.
+3. Clic en **Instalar**. Listo.
+
+### Otro asistente (Windsurf u otro con MCP)
+
+Agrega este conector en la configuración de MCP, con la ruta donde guardaste la carpeta:
+
+```json
+{ "mcpServers": { "vorta": { "command": "node", "args": ["/ruta/a/vorta-kit/servidor/index.js"] } } }
+```
+
+### Sin instalar nada
+
+Abre `resumen.md` y la guía que necesites en `guias/`. Los archivos están en `archivos/`.
+
+## Cómo se usa
+
+Pide las cosas como las dirías. El kit carga las reglas solo.
+
+| Dices | Pasa |
+| --- | --- |
+| «Ponle el UI de Vorta» (en el proyecto de un cliente) | Copia el panel oficial, arma cada módulo con uno de los seis tipos (lista, ficha, tablero, números, formulario o cobro), conecta los datos reales y revisa. |
+| «Quiero hacer un video» | Pregunta lo que falta, da el guion con el estilo de Vorta y el cierre con la frase. |
+| «Hazme una publicación de Navidad» | Usa el logo de la temporada, las medidas y la voz. |
+| «Arma el perfil de LinkedIn» | Te da la foto de perfil y la portada de esa red, a su medida. |
+| «Arma la propuesta para este cliente» | Arma el documento con la hoja de Vorta y entrega el PDF: la familia que toca, su mancha, su portada y su orden. |
+| «Hazme un acuerdo de confidencialidad» | Lo mismo, con la familia legal: la línea sobre el título, cláusulas y firmas. Avisa que lo revise un abogado. |
+| «¿Qué logo uso sobre fondo oscuro?» | Te dice cuál y te da el archivo. |
+| «Revisa si esto respeta la marca» | Corre el revisor y contesta las diecisiete preguntas. |
+
+En Claude Code también se pueden llamar por nombre: `/vorta:ui`, `/vorta:video`, `/vorta:documento`, `/vorta:redes`, `/vorta:imagen`, `/vorta:texto`, `/vorta:marca`, `/vorta:revisar`.
+
+## Cómo se asegura que salga como dice el libro
+
+1. **Las reglas llegan solas.** Cada petición carga primero lo que no se negocia y luego la guía de esa tarea.
+2. **El UI no se redibuja: se copia.** `ui/vorta-ui.css` sale del brand book y se comprueba contra él, pieza por pieza, cada vez que se genera.
+3. **El logo sale del archivo.** Nadie lo dibuja ni lo genera.
+4. **Nada se entrega sin revisión.** Un revisor automático marca lo que una máquina puede medir, y diecisiete preguntas cubren lo que se mira con los ojos.
+
+El revisor también se corre a mano:
+
+```
+node servidor/revisar.js <carpeta o archivo>
+node servidor/revisar.js --video <guion>
+```
+
+Marca como **falla**: rojo o amarillo, una letra que no es Cormorant Garamond ni Geist, la palabra que nunca decimos (está en `resumen.md`, punto 13), títulos de pregunta que empiezan con «Y si», emojis en una pantalla y un guion de video sin la frase de cierre. Marca como **aviso**: íconos de alarma, trazo de ícono distinto de 1.5, «usted», frases de lástima, palabras de consultor un sistema al que le falta alguno de los tres momentos de pintura (listo, pensando o cargando), un código técnico en un mensaje, un zoom bloqueado y lo que se puede buscar de los diez estándares de todo sistema (instalar, recuperar contraseña, manifiesto y áreas seguras).
+
+## Qué hay en la carpeta
+
+| Carpeta | Qué es |
+| --- | --- |
+| `resumen.md` | La marca en una página: lo que no se negocia. |
+| `guias/` | Qué hacer según la tarea: UI, video, documento, redes, imagen, texto, marca, revisar. |
+| `reglas/` | El brand book completo, un archivo por capítulo. |
+| `ui/` | El panel: `vorta-ui.css`, `assets/`, `tokens.css` y las pantallas de referencia, con los seis tipos de módulo en computadora y en celular. |
+| `archivos/` | Logo, estrella, logo con apellido, favicon, ícono de la app, temporadas, redes, letras, pinceladas, óleos, iconos. |
+| `servidor/` | El conector y el revisor. |
+| `skills/` | Las habilidades de Claude Code. |
+
+## Se actualiza solo
+
+Cuando el manual cambia, no hay que reinstalar nada. Al abrirse, el kit pregunta en una dirección de Vorta si hay versión nueva, baja solo los archivos que cambiaron y los pone en su lugar. Las reglas y las guías se toman al momento; lo demás, la siguiente vez que abras tu herramienta.
+
+- Solo acepta versiones firmadas por Vorta: si la firma o la huella de un archivo no coinciden, no se toca nada.
+- Solo escribe archivos del propio kit, dentro de su carpeta. No borra nada y nunca regresa a una versión anterior.
+- No manda ningún dato: solo pide archivos. Pregunta, cuando mucho, cada seis horas.
+- A mano: `node servidor/actualizar.js` revisa ahora; con `--ver` dice qué cambiaría sin tocar nada.
+- Para apagarlo: la variable `VORTA_SIN_ACTUALIZAR=1`.
+
+## Cuando el libro cambia (quien mantiene el kit)
+
+El kit se vuelve a generar del libro (`node tools/build.mjs`), se prueba (`node tools/probar.mjs`) y se publica: `node tools/publicar.mjs <carpeta>` deja la lista firmada y los archivos listos para subir a la dirección de actualización. La llave con que se firma vive fuera del repositorio, en `~/.vorta-kit-firma/`. `reglas/`, `ui/` y `archivos/` no se editan a mano: se regeneran.

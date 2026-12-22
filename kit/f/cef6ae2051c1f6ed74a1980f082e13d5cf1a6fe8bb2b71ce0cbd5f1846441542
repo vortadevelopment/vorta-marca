@@ -1,0 +1,96 @@
+# 17 · Reglas de UX
+
+> Nuestro trabajo es pensar por el cliente.
+
+1. **Una acción obvia por pantalla.** · Si hay dos botones para lo mismo, sobra uno.
+2. **No preguntes lo que puedes saber.** · Nombres, folios y teléfonos se buscan; no se piden.
+3. **Buenos valores por defecto.** · Menos opciones, mejor elegidas.
+4. **Lo importante a la vista.** · Nada de secciones escondidas para acciones de todos los días.
+5. **Los errores se evitan.** · El botón espera y dice qué falta; lo delicado pregunta una vez. Si algo falla afuera, se dice en tinta qué pasó y qué sigue. Sin rojo, sin amarillo, sin códigos ni culpas.
+6. **Grande y claro.** · Filas amplias, opciones como tarjetas, nada apretado.
+7. **Guarda solo.** · Y avisa cuando se guardó.
+8. **Dos públicos.** · El dueño que configura y su cliente que compra. Los dos deben salir contentos.
+9. **Lo delicado espera a una persona.** · Dinero, cancelaciones y promesas se aprueban.
+10. **Antes de entregar, revisa:** · celular, tema claro y oscuro, textos largos, teclado, cargando, vacío y error.
+
+## El estándar de una vista
+
+Doce reglas para que cualquier vista nueva se arme igual que las demás, y para que la dueña de una panadería la entienda sin que nadie se la explique.
+
+«La persona viene a ______ y lo primero que hace es ______.»
+
+Antes de dibujar, se llena esa frase. Si no cabe en un renglón, son dos vistas.
+
+|   | Regla | Por qué |
+| --- | --- | --- |
+| 1 | **Un nombre arriba.** Cada vista dice qué es en una a tres palabras, arriba a la izquierda. | Lo principal va hasta arriba; nadie tiene que buscar. |
+| 2 | **Un solo botón principal,** con verbo y cosa: «Agregar producto». Arriba a la derecha en computadora; abajo y fijo en celular. | Dos botones con el mismo peso obligan a decidir. |
+| 3 | **Lo de diario a la vista.** Hasta tres cifras, cinco filtros, seis columnas y una acción por renglón. Lo raro, a un toque. | Con menos opciones se decide más rápido. |
+| 4 | **En celular, la tabla se vuelve lista:** nombre, un dato y una cifra. Tocar abre la ficha. Nunca se desliza de lado. | En un teléfono caben dos columnas que se puedan leer. |
+| 5 | **Grande para el dedo:** 44 px lo que se toca, 56 px lo que se toca con prisa. Texto de 16 px; nada menor a 13 px. | Los errores de dedo vienen de blancos chicos. |
+| 6 | **Palabras de mostrador.** Botones de una a tres palabras, sin inglés ni nombres del sistema. La misma cosa se llama igual en todos lados. | Lo que se entiende a la primera no necesita explicación. |
+| 7 | **Formularios en una columna.** La etiqueta arriba, la ayuda de una línea abajo. Solo se pide lo que no se puede buscar. | En dos columnas la gente se salta campos. |
+| 8 | **Las cifras, siempre igual.** Lo que se cobra lleva centavos ($1,280.00); el resumen no ($4,820). A la derecha. Fechas con palabras: «hoy», «viernes», «12 de marzo». | Columnas parejas se comparan de un vistazo. |
+| 9 | **Cuatro estados dibujados:** cargando, vacío, sin resultados y no se pudo. Cada uno dice qué pasa y qué sigue. | Un espacio en blanco no dice si falta, falló o sigue cargando. |
+| 10 | **Deshacer antes que preguntar.** Lo que tiene regreso se hace y ofrece «Deshacer». Solo pregunta lo que no tiene regreso o toca dinero. | Si todo pregunta, nadie lee la pregunta. |
+| 11 | **Lo que falta se dice ahí mismo, con palabras,** debajo del campo y en tinta. El aviso pasajero es para lo que salió bien. | Un mensaje que se va solo deja a la persona sin saber qué pasó. |
+| 12 | **Encontrar es fácil.** Más de 20 renglones: búsqueda que perdona acentos y faltas. Más de 50: «Ver más» y el total («50 de 312»). | Quien escribe con faltas también tiene que encontrar. |
+
+## Lo que falla se dice en palabras de la persona
+
+Nunca se enseña un error técnico. Cada mensaje dice qué pasó y cómo se arregla.
+
+| Así no | Así sí |
+| --- | --- |
+| `hay_renglones_por_aceptar` | **Hay productos pendientes de aceptar.** |
+| `product_not_found` | **Este producto no existe en el catálogo.** |
+| `invalid_credentials` | **El correo o la contraseña son incorrectos.** |
+| `permission_denied` | **No tienes permisos para realizar esta acción.** |
+| `network_error` | **Revisa tu conexión a internet e inténtalo nuevamente.** |
+
+- **Cuatro avisos en todo módulo:** cargando, se logró, no se pudo y confirmar.
+- **Lo escrito se queda.** Si algo falla y tiene arreglo, la persona no vuelve a capturar nada.
+- **En calma.** En tinta, sin rojo ni amarillo y sin culpas.
+- **En todos los módulos.** También en los que se agreguen después.
+
+## La prueba de los cinco segundos
+
+1. Se enseña la vista en un celular a cinco personas que no son del equipo. A los cinco segundos se tapa.
+2. Tres preguntas: «¿Qué es esto?», «¿Qué harías primero?» y «¿Qué te dice este número?».
+3. Pasa si cuatro de cinco contestan bien las dos primeras, con sus palabras.
+4. Si no pasa, se cambia el nombre o el botón. No se agrega una explicación.
+
+## Cuando algo tarda
+
+- **Menos de 1 segundo:** no se muestra nada.
+- **De 1 a 3 segundos:** bloques en lino con la forma de lo que viene.
+- **A los 3 segundos:** una frase que dice qué está pasando.
+- **A los 10 segundos:** cuánto falta y un botón para cancelar o intentar de nuevo.
+
+Los números 44 px, una columna, etiqueta arriba, deshacer y los cuatro estados vienen de estudios publicados. Los topes de tres, cinco y seis, y los 20 y 50 renglones, son criterio de la casa: se ajustan con la prueba.
+
+## Por qué cada regla
+
+Nada en este libro está por gusto. Cada regla tiene una razón que se puede revisar.
+
+| Regla | Por qué | De dónde sale |
+| --- | --- | --- |
+| **Tinta sobre blanco o lino** | El contraste es de 18 a 1 o más: se lee con cualquier vista y cualquier luz. | WCAG 1.4.3 |
+| **Texto azul solo en letra grande** | El azul da 3.2 a 1 sobre blanco: alcanza para letra grande, no para la chica. | WCAG 1.4.3 |
+| **Campos con línea `#868E9B`** | Un campo tiene que distinguirse del fondo: 3 a 1 como mínimo. | WCAG 1.4.11 |
+| **Renglones de 65 letras o menos** | Entre 50 y 75 se lee sin perder el renglón. | Baymard · WCAG 1.4.8 |
+| **Cormorant nunca menor a 20 px** | Sus trazos son finos y sus letras bajas: necesita tamaño. | Legge y Bigelow, 2011 |
+| **Lo que se toca mide 44 px; lo del cobro, 56 px** | Una yema mide cerca de un centímetro. | WCAG 2.5.5 · NN/g |
+| **Un botón principal por pantalla** | Lo distinto es lo que se ve; si todo brilla, nada destaca. | Von Restorff, 1933 |
+| **Máximo tres: cifras, ideas, vidrios** | La cabeza sostiene tres o cuatro cosas a la vez. | Cowan, 2001 |
+| **Base blanca y mucho aire** | Lo simple se juzga más bonito en una fracción de segundo. | Tuch y otros, 2012 |
+| **Azul y morado siempre juntos** | Los colores vecinos se ven en armonía. | Schloss y Palmer, 2011 |
+| **Luz cálida contra cielo azul** | Una figura gusta más cuando contrasta con su fondo. | Schloss y Palmer, 2011 |
+| **Esquinas redondas** | El ojo prefiere las curvas a los picos. | Bar y Neta, 2006 |
+| **La etiqueta arriba del campo** | El ojo baja de la etiqueta al campo en un solo paso. | Penzo, 2006 |
+| **El ícono siempre con su palabra** | Un ícono solo se adivina; con palabra se entiende. | NN/g |
+| **Sin rojo ni amarillo: se dice con palabras** | El color solo no le avisa a todos; las palabras sí. | WCAG 1.4.1 |
+| **Bloques de espera quietos** | El movimiento durante la espera distrae. | NN/g |
+| **Bonito y fácil van juntos** | Lo que se ve cuidado se siente más fácil de usar. | Kurosu y Kashimura, 1995 |
+
+Reglas de la casa, sin estudio detrás: el reparto 70 / 14 / 8 / 8 del color, los radios 6 · 10 · 16 · 20, la escala de espacios, el ángulo de 135° de la aurora y los cortes de video cada 2.5 s. Se siguen porque dan unidad.

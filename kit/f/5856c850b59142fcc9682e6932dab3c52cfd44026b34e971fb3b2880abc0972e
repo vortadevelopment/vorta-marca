@@ -1,0 +1,20 @@
+{
+ "name": "Vorta",
+ "short_name": "Vorta",
+ "description": "El sistema operativo para PyMEs en Latinoamérica.",
+ "lang": "es",
+ "start_url": "./app.html",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#FFFFFF",
+ "theme_color": "#FFFFFF",
+ "icons": [
+  {
+   "src": "../../archivos/app-icon/icono-1-blanco.png",
+   "sizes": "1024x1024",
+   "type": "image/png",
+   "purpose": "any"
+  }
+ ]
+}

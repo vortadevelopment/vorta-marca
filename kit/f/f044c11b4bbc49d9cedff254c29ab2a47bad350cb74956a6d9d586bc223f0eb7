@@ -1,0 +1,17 @@
+<!-- Vorta UI · modulo-numeros. Fragmento: va dentro de <div class="vp-win v-app">. Rutas de imagen relativas a ui/assets/. -->
+<div class="uv-main" data-vista="modulo-numeros">
+        <div class="uv-head"><p class="uv-name">Finanzas</p><span class="uv-search mt-per">Diciembre<svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 10l4 4 4-4"></path></svg></span><span class="vx-i"><img class="vp-star" src="logo/vorta-estrella-color.svg" alt="" width="18" height="18">Tengo una idea</span><span class="btn-aurora">Registrar gasto</span></div>
+        <div class="mt-band"><div class="uv-nums"><p><b>$186,400</b>entró</p><p><b>$121,900</b>salió</p><p class="mt-key"><b>$64,500</b>te quedó</p></div><img class="mt-oil" src="img/modulo/finanzas.webp" alt="" width="720" height="627"></div>
+        <div class="mt-two">
+          <div><p class="mt-cap">Lo que entró, por mes</p>
+            <div class="mt-chart" role="img" aria-label="Lo que entró cada mes del año; diciembre es el más alto"><i style="height:52%"></i><i style="height:48%"></i><i style="height:57%"></i><i style="height:61%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:63%"></i><i style="height:70%"></i><i style="height:74%"></i><i style="height:79%"></i><i style="height:88%"></i><i class="a" style="height:100%"></i></div>
+            <p class="mt-axis"><span>ene</span><span>feb</span><span>mar</span><span>abr</span><span>may</span><span>jun</span><span>jul</span><span>ago</span><span>sep</span><span>oct</span><span>nov</span><b>dic</b></p>
+            <p class="mt-say">Diciembre va $21,300 arriba de noviembre.</p></div>
+          <div><p class="mt-cap">En qué se fue</p>
+            <ul class="mt-split"><li><span>Insumos</span><em>$62,300</em><i style="--w:100%"></i></li><li><span>Sueldos</span><em>$38,000</em><i style="--w:61%"></i></li><li><span>Renta</span><em>$14,000</em><i style="--w:22%"></i></li><li><span>Luz, gas y agua</span><em>$7,600</em><i style="--w:12%"></i></li></ul></div>
+        </div>
+        <p class="mt-cap mt-capt">Movimientos</p>
+        <table class="uv-table"><tbody><tr><th>Concepto</th><th>Cuándo</th><th>Tipo</th><th class="n">Monto</th></tr><tr><td><b>Ventas del día</b></td><td>hoy</td><td class="st">Entró</td><td class="n">$6,480.00</td></tr><tr><td><b>Harinas del Centro</b></td><td>hoy</td><td class="st">Salió</td><td class="n">$6,200.00</td></tr><tr><td><b>Renta del local</b></td><td>viernes</td><td class="st">Salió</td><td class="n">$14,000.00</td></tr></tbody></table>
+        <p class="uv-foot">3 de 212 · <u>Ver más</u></p>
+        <p class="uv-note"><span class="ax-star"><img src="logo/vorta-estrella-blanco.svg" alt=""></span><span>Este mes gastaste $8,200 más en insumos que en noviembre. ¿Te enseño en qué?</span><u>Ver detalle</u></p>
+      </div>

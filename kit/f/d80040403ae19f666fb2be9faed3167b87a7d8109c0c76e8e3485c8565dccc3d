@@ -1,0 +1,56 @@
+/* Vorta · valores de la marca, para alinear un proyecto que ya tiene sus propios estilos.
+   Son los mismos valores del brand book. El panel completo está en vorta-ui.css; este archivo
+   solo sirve cuando hay que dibujar algo que el panel no trae (una gráfica, un calendario). */
+
+:root {
+  /* color */
+  --vorta-blanco: #FFFFFF;          /* fondo de todo */
+  --vorta-tinta: #0A0A0A;           /* texto y botón principal */
+  --vorta-azul: #4F8EF7;            /* la estrella */
+  --vorta-morado: #7C5CFC;          /* siempre junto al azul */
+  --vorta-aurora: linear-gradient(135deg, #4F8EF7, #7C5CFC);   /* lo seleccionado, el foco, Sofía */
+  --vorta-foco: #6676FA;            /* contorno del foco del teclado, 2 px */
+  --vorta-gris: #5B6370;            /* texto secundario */
+  --vorta-linea: #E5E7EB;           /* bordes finos */
+  --vorta-linea-campo: #868E9B;     /* borde de campos */
+  --vorta-niebla: #F7F8FA;          /* fondo suave */
+  --vorta-lino: #FBF7F0;            /* notas de Sofía, avisos tranquilos, bloques de carga */
+
+  /* letra */
+  --vorta-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;   /* la voz: titulares; nunca menor a 20 px */
+  --vorta-sans: 'Geist', 'Helvetica Neue', Arial, sans-serif;               /* el trabajo: todo lo demás */
+  --vorta-texto: 16px;              /* nada menor a 13 px */
+
+  /* forma */
+  --vorta-radio-etiqueta: 6px;
+  --vorta-radio-campo: 10px;
+  --vorta-radio-tarjeta: 16px;
+  --vorta-radio-panel: 20px;
+  --vorta-radio-boton: 999px;       /* píldora */
+  --vorta-borde: 1px solid var(--vorta-linea);
+
+  /* medidas */
+  --vorta-barra: 240px;             /* barra lateral abierta */
+  --vorta-barra-cerrada: 64px;
+  --vorta-fila-menu: 40px;
+  --vorta-fila-tabla: 56px;
+  --vorta-control: 36px;            /* botón y campo en computadora */
+  --vorta-toque: 44px;              /* lo que se toca en celular */
+  --vorta-icono: 24px;              /* trazo 1.5, sin relleno */
+
+  /* movimiento */
+  --vorta-curva: cubic-bezier(.16, .84, .3, 1);
+  --vorta-rapido: 160ms;
+  --vorta-normal: 240ms;
+}
+
+/* En oscuro cambia el fondo; el diseño es el mismo. El azul y el morado no cambian. */
+:root[data-tema="oscuro"] {
+  --vorta-blanco: #0E0E11;
+  --vorta-tinta: #EBEBEB;
+  --vorta-gris: #989898;
+  --vorta-linea: #28282B;
+  --vorta-linea-campo: #717174;
+  --vorta-niebla: #19191C;
+  --vorta-lino: #201C1B;
+}

@@ -1,0 +1,10 @@
+<!-- Vorta UI · pieza «momento-listo». Rutas de imagen relativas a ui/assets/. -->
+<div class="mt-mrow">
+  <figure class="uv" data-momento="listo"><div class="uv-win mt-win"><div class="uv-main">
+    <div class="uv-head"><p class="uv-name">Punto de venta</p></div>
+    <div class="mt-pos sm"><div class="mt-teclas"><p class="mt-tecla"><img src="img/prod-concha.webp" alt="" width="900" height="900"><b>Concha de vainilla</b><em>$18.00</em></p><p class="mt-tecla"><img src="img/prod-cuernito.webp" alt="" width="900" height="900"><b>Cuernito</b><em>$16.00</em></p><p class="mt-tecla"><img src="img/prod-cafe-de-olla.webp" alt="" width="900" height="900"><b>Café de olla</b><em>$28.00</em></p><p class="mt-tecla"><img src="img/prod-pan-de-muerto.webp" alt="" width="900" height="900"><b>Pan de muerto</b><em>$32.00</em></p></div>
+      <div class="mt-ticket mt-done" data-anim=""><p class="mo-title"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.500 4.500 4.500L19 7.500"></path></svg>Venta guardada</p><img class="mo-line" src="pinceladas/linea.webp" alt=""><p class="mt-sub">$64.00 en efectivo</p><span class="btn-aurora mt-pay">Nueva venta</span></div></div>
+  </div></div><figcaption>El punto de venta, recién cobrado.</figcaption></figure>
+  <div class="mt-mtxt"><h4 class="serif">Listo: se pinta</h4><p>Una pincelada cruza una vez bajo la palabra y se queda. La siguiente venta ya se puede empezar.</p>
+    <ul class="vp-caps mt-rules col"><li><b>Sí o sí</b>Al cobrar una venta, al publicar, al cerrar el día y al llevar una tarjeta a la última etapa.</li><li><b>Lo de todos los días</b>Solo dice «Guardado», en gris.</li><li><b>Nunca</b>Detiene a la persona. Sin cuadros verdes.</li></ul></div>
+</div>

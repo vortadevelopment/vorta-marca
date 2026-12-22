@@ -1,0 +1,57 @@
+# Guía · Escribir con la voz de Vorta
+
+Para cualquier texto: una pantalla, un correo, un mensaje, un guion, una publicación, una propuesta.
+
+## Antes de escribir
+
+Lee, completos: `resumen.md`, `reglas/08-voz.md` y `reglas/01-esencia.md`. Para textos de pantalla, también `reglas/17-ux.md`. Para Consulting, la parte «La voz» de `reglas/22-consulting.md`.
+
+## Cuatro reglas
+
+1. **Afirmamos lo que creemos.** «En Vorta creemos en los que…». Nunca «nadie ve…» ni frases de lástima.
+2. **Lenguaje llano.** Si tu tía no lo entiende, se reescribe.
+3. **Concreto.** «El nombre de cada cliente y cada peso de su caja» dice más que «gestión integral».
+4. **Solo lo que existe.** Sin precios, clientes, cifras ni funciones inventadas.
+
+De tú, nunca de usted. Español de México primero; el inglés es una segunda versión, no una traducción literal.
+
+## Cuánta voz
+
+| Dónde | Cómo |
+| --- | --- |
+| Hacia afuera (landing, redes, video) | Frases de creencia, segunda persona, ritmo corto. |
+| Dentro del sistema | Verbos, títulos cortos, siempre el siguiente paso. Un saludo con nombre al entrar. |
+| Consulting | La respuesta primero. Un número con su fuente. Una decisión con fecha. |
+
+## Decimos / no decimos
+
+| Decimos | No decimos |
+| --- | --- |
+| En Vorta creemos en los que abren a las cinco de la mañana. | Nadie ve lo que cuesta abrir a las cinco. |
+| Todo tu negocio en un solo lugar. | Solución integral end-to-end. |
+| Sofía contesta a tus clientes y te avisa. | Agente de IA con automatización omnicanal. |
+| No pudimos guardar el cambio. Intenta de nuevo. | Error 500: fallo en la base de datos. |
+| Vorta te lleva más lejos. | Trabaja menos, gana más. |
+| Amanece para todos. | Democratizamos la tecnología. |
+| Guardar · Buscar · Listo | Haz clic aquí para proceder a guardar |
+
+## En una pantalla
+
+- Botones de una a tres palabras, con verbo y cosa: «Agregar producto».
+- La misma cosa se llama igual en todos lados. Sin inglés ni nombres internos del sistema.
+- Lo que falta se dice ahí mismo, debajo del campo, en tinta: «Escribe el precio para guardar.»
+- Cuando algo falla: qué pasó y qué sigue. Sin códigos, sin culpas, sin signos de admiración.
+- Las cifras, siempre igual: lo que se cobra lleva centavos ($1,280.00); el resumen no ($4,820). Fechas con palabras: «hoy», «viernes», «12 de marzo».
+
+## Nunca
+
+- «Gratis».
+- «Esto es Vorta».
+- Títulos del tipo «¿Y si…?».
+- Mayúsculas completas, salvo el logo.
+- «VORTA» tecleado como logo: el logo es un dibujo.
+- Sofía descrita como robot, asistente con cara o personaje.
+
+## El cierre
+
+Si el texto es de un video, cierra con: «Vorta. El sistema operativo para PyMEs en Latinoamérica.»

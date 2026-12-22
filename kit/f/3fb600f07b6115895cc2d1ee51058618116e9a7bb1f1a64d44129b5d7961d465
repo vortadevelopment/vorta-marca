@@ -1,0 +1,27 @@
+# 04 · Ícono de la app
+
+> Dos íconos: Blanco para el día y Noche para el modo oscuro. El favicon de la web es aparte.
+
+## La app: Blanco y Noche
+
+[imagen: Ícono de la app, Blanco — archivos/app-icon/icono-1-blanco.png]
+
+**Blanco** · El logo tal cual, sobre blanco. Es el ícono de la app.
+
+[imagen: Ícono de la app, Noche — archivos/app-icon/icono-5-noche.png]
+
+**Noche** · El mismo dibujo para modo oscuro: fondo noche y punto en crema.
+
+> **Ejemplo en pantalla:** La estrella completa, centrada y con aire. Nada más dentro del ícono: sin palabra, sin marco, sin brillo. · La estrella es la del logo, sin cambios. Es la misma en la app, el favicon y las temporadas.
+
+## El favicon de la web — el Acercamiento, en el azul del logo
+
+[imagen del libro: Favicon: acercamiento de la estrella en el azul del logo, con el punto oscuro]
+
+**Acercamiento** · El recorte de la estrella con el punto, en el azul exacto del logo, sin morado. Solo para el favicon.
+
+> **Ejemplo en pantalla:** Vorta · Inicio · Vorta · Inicio · Así se ve en la pestaña del navegador, a 16 px. Es el mismo en pestañas claras y oscuras.
+
+**La app** usa Blanco y Noche. El Acercamiento en azul es solo el favicon de la web. Las temporadas visten el ícono de la estrella completa.
+
+Archivos: `app-icon/icono-1-blanco` e `icono-5-noche`, en SVG y PNG de 1024 × 1024, sin transparencia. Favicon en `favicon/`: `favicon.svg` y PNG de 16, 32, 48, 180, 192 y 512 px.

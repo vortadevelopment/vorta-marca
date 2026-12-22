@@ -1,0 +1,41 @@
+# 18 · Movimiento
+
+> Suave y con intención. Lo que se mueve es la pintura: se pinta cuando algo queda listo y se revuelve mientras algo se piensa.
+
+Venta guardada
+
+## Listo: se pinta
+
+Una pincelada cruza de izquierda a derecha en medio segundo y se queda. Para lo que importa: una venta, publicar, cerrar el día.
+
+Sofía está revisando tu inventario…
+
+## Pensando: el aro se pinta
+
+El aro se pinta de principio a fin, se desvanece y se vuelve a pintar. Sin nada en medio y sin girar. Solo mientras de verdad hay espera.
+
+## Cargando: una línea que se pinta
+
+La línea se pinta y se vuelve a pintar. Los bloques de espera van en lino, quietos, sin brillo que corra.
+
+| Qué se mueve | Cuánto dura | Por qué |
+| --- | --- | --- |
+| Respuesta al toque | 100 ms | Se siente inmediato: el dedo y la pantalla van juntos. |
+| Algo aparece o cambia | 150 a 250 ms | Se nota sin hacer esperar. |
+| Un panel entra · sale | 300 · 200 ms | Entrar puede tomarse su tiempo; salir, no. |
+| La pincelada de «listo» | 500 ms | Es el único momento que se celebra, y nunca detiene a la persona. |
+| Al abrir la app | menos de 1.5 s | Solo la primera vez del día; después abre directo. |
+
+## En el sistema
+
+150 a 250 ms, con salida suave. Solo se mueve lo que cambió. Los paneles entran desde su borde. La pincelada de «listo» dura 500 ms.
+
+## En video
+
+El texto se escribe solo, palabra por palabra, en blanco con sombra suave. Cortes cada 2.5 s. Transiciones por corte o disolvencia corta.
+
+## Siempre
+
+Nada rebota ni parpadea. Si la persona pidió reducir movimiento, la pincelada aparece ya pintada y quieta. Guardar un campo de todos los días no lleva pincelada: es para los momentos que cuentan.
+
+Vorta te lleva más lejos.

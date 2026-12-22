@@ -1,0 +1,80 @@
+#!/usr/bin/env node
+'use strict';
+// Instala el kit de Vorta en lo que tengas: Claude Code, Cursor y Codex. Es una sola vez.
+//   node $HOME/vorta-kit/instalar.js             en todo lo que encuentre
+//   node $HOME/vorta-kit/instalar.js cursor      solo en uno: claude, cursor o codex
+//   node $HOME/vorta-kit/instalar.js --ver       dice qué haría, sin tocar nada
+// No borra nada. Antes de cambiar un archivo de configuración guarda una copia junto a él (.antes-de-vorta).
+const fs = require('fs'), path = require('path'), os = require('os'), { spawnSync } = require('child_process');
+const KIT = __dirname, SERVIDOR = path.join(KIT, 'servidor', 'index.js'), HOME = os.homedir();
+const args = process.argv.slice(2), VER = args.includes('--ver'), pedidos = args.filter(a => !a.startsWith('--')).map(a => a.toLowerCase());
+const quiere = (k) => !pedidos.length || pedidos.includes(k);
+const lineas = [];
+const di = (marca, que, nota) => lineas.push(`  ${marca}  ${que.padEnd(12)} ${nota}`);
+
+// el «node» que está en el camino del sistema (la ruta estable, no la de una versión en particular)
+function nodo() {
+  const nombres = process.platform === 'win32' ? ['node.exe'] : ['node'];
+  for (const d of String(process.env.PATH || '').split(path.delimiter)) for (const n of nombres) { const p = path.join(d, n); try { if (d && fs.statSync(p).isFile()) return p; } catch { /* sigue */ } }
+  return process.execPath;
+}
+const NODO = nodo();
+function corre(cmd, a) {
+  if (process.platform !== 'win32') return spawnSync(cmd, a, { encoding: 'utf8', timeout: 120000 });
+  // en Windows «claude» y «codex» son archivos .cmd y necesitan la línea de comandos: cada argumento va entre comillas
+  // y no se corre nada si trae un carácter que ella interpreta
+  if (a.some(x => /[&|<>^%!"\r\n]/.test(x))) return { status: 1, stdout: '', stderr: 'La ruta del kit tiene caracteres que la línea de comandos no admite. Mueve la carpeta a una ruta sencilla.' };
+  return spawnSync(cmd, a.map(x => `"${x}"`), { encoding: 'utf8', shell: true, timeout: 120000 });
+}
+const hay = (cmd) => { const r = corre(cmd, ['--version']); return !r.error && r.status === 0; };
+function copia(f) { const c = f + '.antes-de-vorta'; if (fs.existsSync(f) && !fs.existsSync(c)) fs.copyFileSync(f, c); }
+
+function claude() {
+  if (!hay('claude')) return pedidos.includes('claude') ? di('·', 'Claude Code', 'no encontré el comando «claude». Instala Claude Code y vuelve a correr esto.') : null;
+  if (VER) return di('→', 'Claude Code', 'agregaría el kit como plugin (vorta@vorta-marca).');
+  const a = corre('claude', ['plugin', 'marketplace', 'add', KIT]), ya = /already|ya existe|exists/i.test((a.stdout || '') + (a.stderr || ''));
+  if (a.status !== 0 && !ya) return di('!', 'Claude Code', 'no se pudo agregar: ' + ((a.stderr || a.stdout || '').trim().split('\n').pop() || 'sin detalle'));
+  if (ya) corre('claude', ['plugin', 'marketplace', 'update', 'vorta-marca']);
+  let b = corre('claude', ['plugin', 'install', 'vorta@vorta-marca']);
+  if (b.status !== 0 && /already|installed/i.test((b.stdout || '') + (b.stderr || ''))) b = corre('claude', ['plugin', 'update', 'vorta@vorta-marca']);
+  const fin = ((b.stdout || '') + (b.stderr || '')).trim();
+  if (b.status !== 0 && !/already|installed|up to date/i.test(fin)) return di('!', 'Claude Code', 'no se pudo instalar: ' + (fin.split('\n').pop() || 'sin detalle'));
+  di('✓', 'Claude Code', 'listo. Ciérralo y ábrelo otra vez. Pide: «ponle el UI de Vorta».');
+}
+
+function cursor() {
+  const dir = path.join(HOME, '.cursor'), f = path.join(dir, 'mcp.json');
+  const esta = fs.existsSync(dir) || fs.existsSync('/Applications/Cursor.app') || fs.existsSync(path.join(process.env.LOCALAPPDATA || '', 'Programs', 'cursor'));
+  if (!esta && !pedidos.includes('cursor')) return null;
+  let cfg = {};
+  if (fs.existsSync(f)) { try { cfg = JSON.parse(fs.readFileSync(f, 'utf8') || '{}'); } catch { return di('!', 'Cursor', `no toqué ${f}: no se puede leer como JSON. Agrega el conector a mano (está en LEEME.md).`); } }
+  if (!cfg || typeof cfg !== 'object' || Array.isArray(cfg)) return di('!', 'Cursor', `no toqué ${f}: tiene una forma que no esperaba.`);
+  if (VER) return di('→', 'Cursor', `agregaría el conector «vorta» a ${f}.`);
+  copia(f); fs.mkdirSync(dir, { recursive: true });
+  cfg.mcpServers = { ...(cfg.mcpServers || {}), vorta: { command: NODO, args: [SERVIDOR] } };
+  fs.writeFileSync(f, JSON.stringify(cfg, null, 2) + '\n');
+  di('✓', 'Cursor', 'listo. Ciérralo y ábrelo otra vez; en Settings → MCP debe verse «vorta».');
+}
+
+function codex() {
+  const dir = path.join(HOME, '.codex'), f = path.join(dir, 'config.toml');
+  if (!fs.existsSync(dir) && !hay('codex') && !pedidos.includes('codex')) return null;
+  const bloque = `[mcp_servers.vorta]\ncommand = ${JSON.stringify(NODO)}\nargs = [${JSON.stringify(SERVIDOR)}]\n`;
+  if (VER) return di('→', 'Codex', `agregaría el conector «vorta» a ${f}.`);
+  let t = fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : '';
+  copia(f); fs.mkdirSync(dir, { recursive: true });
+  const re = /^\[mcp_servers\.vorta\][^\n]*\n(?:(?!\[)[^\n]*\n?)*/m;
+  t = re.test(t) ? t.replace(re, bloque) : (t && !t.endsWith('\n') ? t + '\n' : t) + (t ? '\n' : '') + bloque;
+  fs.writeFileSync(f, t);
+  di('✓', 'Codex', 'listo. Ábrelo otra vez; «codex mcp list» debe mostrar «vorta».');
+}
+
+if (+process.versions.node.split('.')[0] < 18) { console.error('Necesitas Node 18 o más nuevo. Tienes ' + process.versions.node + '.'); process.exit(1); }
+if (!fs.existsSync(SERVIDOR)) { console.error('No encuentro el kit completo junto a este archivo: falta ' + SERVIDOR); process.exit(1); }
+if (quiere('claude')) claude();
+if (quiere('cursor')) cursor();
+if (quiere('codex')) codex();
+console.log(`Kit de marca Vorta · ${KIT}\n`);
+if (!lineas.length) console.log('  No encontré Claude Code, Cursor ni Codex en esta computadora.\n  Con otra herramienta, agrega este conector MCP a mano:\n    comando: ' + NODO + '\n    argumento: ' + SERVIDOR);
+else console.log(lineas.join('\n'));
+console.log(VER ? '\nNo cambié nada: fue solo para ver.' : '\nCuando llegue una versión nueva del kit, reemplaza la carpeta y corre esto otra vez.');

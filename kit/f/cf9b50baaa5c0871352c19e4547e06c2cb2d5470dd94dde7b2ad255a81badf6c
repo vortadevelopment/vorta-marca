@@ -1,0 +1,66 @@
+# Guía · Hacer un video
+
+Para un reel, un anuncio, un video de producto, un tutorial o cualquier pieza en movimiento con la marca Vorta.
+
+## Antes de escribir
+
+Lee, completos: `resumen.md`, `reglas/10-foto-video.md`, `reglas/08-voz.md`, `reglas/18-movimiento.md` y `reglas/24-imagenes-ia.md`. Si aparece Sofía, también `reglas/11-sofia.md`.
+
+Pregunta solo lo que falte, en un mensaje:
+
+1. ¿De qué trata y a quién le habla? (un giro de negocio, un producto, un momento)
+2. ¿Dónde va? Vertical 1080 × 1920 (reel, historia) u horizontal 1920 × 1080.
+3. ¿Cuánto dura?
+4. ¿Qué existe de verdad para enseñar? (pantallas reales, tomas, fotos, datos)
+
+## Cómo se ve
+
+- **Documental, no publicitario.** Cámara en mano, 35 mm, luz disponible. Detalles vividos: el trapo, la pintura descarapelada, el vaso.
+- **Macros del oficio:** el café cayendo, la brocha del barbero, la llave de impacto.
+- **Negocios bonitos y llenos.** Al final, uno más grande.
+- **Cortes cada 2.5 segundos**, por corte o disolvencia corta.
+- **El texto se escribe solo,** palabra por palabra, en blanco limpio con sombra suave. Cormorant para la frase; Geist para lo demás.
+- **Pantallas reales del sistema.** Si se enseña el producto, es el producto, con datos de muestra marcados como muestra.
+
+## Lo que no va
+
+- Fotos de banco con gente posando. Rostros generados por IA en primer plano.
+- Caos, objetos volando, escenas surreales.
+- Etiquetas de color tipo pastilla sobre el video.
+- Tomas lentas que no avanzan. Negocios vacíos al final.
+- Sofía como robot, mujer o personaje: es la estrella, una luz y una pantalla.
+- La palabra «gratis», frases de lástima («nadie ve…») y «Esto es Vorta».
+- Precios, clientes, cifras o funciones que no existan.
+- El logo generado por IA: se pone encima, desde `archivos/logo/`.
+
+## El cierre, siempre igual
+
+Todo video termina en blanco, con el logo y la frase.
+
+| Momento | Qué pasa |
+| --- | --- |
+| 0.0 s | El video se va a blanco. |
+| 0.2 s | Entra el logo, al centro. |
+| 0.5 – 1.0 s | En horizontal, una línea de óleo se pinta debajo, de izquierda a derecha. En vertical, sin línea. |
+| 1.0 s | Entra la frase: «El sistema operativo para PyMEs en Latinoamérica.» |
+| 1.3 s | Entra la dirección, siempre la misma: `vortacompany.com`. No se pregunta. Todo se queda quieto dos segundos o más. |
+
+Voz, en el cierre: **«Vorta. El sistema operativo para PyMEs en Latinoamérica.»**
+
+Archivos: `archivos/logo/vorta-logo-color.svg` y `archivos/pinceladas/linea.webp`.
+
+## Lo que se entrega
+
+1. **La idea en una frase**, afirmando lo que creemos.
+2. **El guion en tabla:** tiempo · lo que se ve · texto en pantalla · voz. Una fila por corte.
+3. **Cada toma que haya que generar**, con su pedido en las cuatro partes del capítulo 24: referencia adjunta, estilo, escena y lo que no. Imagen fija primero; se anima partiendo de un cuadro ya aprobado.
+4. **El cierre**, escrito con sus tiempos.
+5. **La revisión** de `guias/revisar.md`, hecha y con su resultado.
+
+## Frases que sí
+
+- En Vorta creemos en los que abren antes de que salga el sol.
+- Todo tu negocio en un solo lugar.
+- El nombre de cada cliente y cada peso de su caja.
+- Vorta te lleva más lejos.
+- Amanece para todos.

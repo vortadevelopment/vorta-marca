@@ -1,0 +1,29 @@
+# Reglas de la marca Vorta
+
+Un archivo por capítulo del brand book. El libro completo, con imágenes: https://claude.ai/artifact/CEHA7yKqGsERqbKuNXec8z
+
+- **01 · Esencia** — `reglas/01-esencia.md`. Lo que no cambia aunque cambie todo lo demás.
+- **02 · Amanecer** — `reglas/02-amanecer.md`. Toda la marca sale de una sola imagen: un negocio que abre antes de que salga el sol. De ahí vienen, juntos, lo moderno y lo cercano.
+- **03 · Logo** — `reglas/03-logo.md`. Una estrella grande, un punto oscuro detrás, una estrella chica y la palabra VORTA®. Una sola forma, igual en todos lados.
+- **04 · Ícono de la app** — `reglas/04-icono-app.md`. Dos íconos: Blanco para el día y Noche para el modo oscuro. El favicon de la web es aparte.
+- **05 · Temporadas** — `reglas/05-temporadas.md`. El logo de siempre con un solo detalle de la fecha: un gorro sobre la punta de la estrella, o una flor en lugar del punto. Nada más cambia.
+- **06 · Color** — `reglas/06-color.md`. El blanco es el día. El azul y el morado son el cielo. Lo cálido es la luz del negocio.
+- **07 · Tipografía** — `reglas/07-tipografia.md`. La serif es la voz de una persona. La sans es para trabajar. Las dos viven en la landing y en el sistema.
+- **08 · Voz** — `reglas/08-voz.md`. Hablamos como el vecino que cree en ti: de frente, con cariño y sin palabras raras.
+- **09 · Óleos** — `reglas/09-oleos.md`. El óleo de Vorta es, antes que nada, una pincelada: cielo azul y violeta que se vuelve luz cálida. Las escenas completas se guardan para momentos muy contados.
+- **10 · Foto y video** — `reglas/10-foto-video.md`. Cuando no es pintura, es documental: como si alguien hubiera estado ahí con una cámara de cine.
+- **11 · Sofía** — `reglas/11-sofia.md`. La asistente de Vorta. No tiene cuerpo ni cara: es la estrella sobre aurora y una luz que acompaña. Se nota por lo que hace.
+- **12 · Reglas de UI** — `reglas/12-ui.md`. Cómo se construye una pantalla del sistema: la misma marca, en dosis baja.
+- **13 · Vidrio líquido** — `reglas/13-vidrio.md`. El material de lo que se toca. Deja ver lo que hay detrás: el óleo, la foto o el blanco. Aquí es donde lo moderno se pone encima de lo cálido sin taparlo.
+- **14 · Bordes, radios y sombras** — `reglas/14-bordes.md`. Cuatro bordes, cinco radios y cuatro alturas. Con eso se dibuja cualquier pantalla.
+- **15 · Iconos** — `reglas/15-iconos.md`. Una sola familia, de línea fina y puntas redondas, dibujada con la misma mano que la estrella.
+- **16 · Banners** — `reglas/16-banners.md`. Limpios y grandes: una frase, un botón y siempre un detalle de pincelada. El texto va en limpio; la pintura, a un lado.
+- **17 · Reglas de UX** — `reglas/17-ux.md`. Nuestro trabajo es pensar por el cliente.
+- **18 · Movimiento** — `reglas/18-movimiento.md`. Suave y con intención. Lo que se mueve es la pintura: se pinta cuando algo queda listo y se revuelve mientras algo se piensa.
+- **19 · Redes** — `reglas/19-redes.md`. Un feed con vida: una imagen, un color y un blanco en cada fila. Y la misma estrella en todas las redes.
+- **20 · Merch** — `reglas/20-merch.md`. Lo que regala una empresa de software e inteligencia artificial que además pinta al óleo: pocas piezas, originales y bien hechas.
+- **21 · Vorta en el mundo** — `reglas/21-mundo.md`. Cuando la marca sale de la pantalla, casi todo es blanco. Cada pieza lleva una sola cosa: la pincelada, una frase o la estrella.
+- **22 · Vorta Consulting** — `reglas/22-consulting.md`. Una submarca de Vorta, para una empresa más grande. Mismo logo, mismos colores y misma letra, con su apellido. Cambian tres cosas: a quién le hablamos, cuánta pintura ponemos y cómo presentamos un número.
+- **23 · Documentos** — `reglas/23-documentos.md`. Una hoja blanca, una mancha de óleo y pocas palabras. La mancha dice de qué familia es el documento.
+- **24 · Imágenes con IA** — `reglas/24-imagenes-ia.md`. Todo pedido de imagen lleva cuatro partes, en este orden. Así salieron los óleos de este libro.
+- **25 · Lista antes de publicar** — `reglas/25-lista.md`. Diecisiete preguntas. Si una es «no», todavía no está.

@@ -1,0 +1,16 @@
+---
+name: revisar
+description: Usar antes de entregar cualquier cosa hecha para Vorta, y cuando alguien pide «revisa si esto respeta la marca», «¿cumple el brand book?», «audita esta pantalla». Corre el revisor automático (rojo o amarillo, letras fuera de la marca, «gratis», emojis, cierre del video) y contesta las diecisiete preguntas de la marca.
+---
+
+# Revisar una pieza de Vorta
+
+Guía de esta tarea: `${CLAUDE_PLUGIN_ROOT}/guias/revisar.md`
+
+1. Lee `${CLAUDE_PLUGIN_ROOT}/resumen.md` y la guía.
+2. Corre el revisor: `node ${CLAUDE_PLUGIN_ROOT}/servidor/revisar.js <carpeta o archivo>` (para un guion de video, con `--video`).
+3. Arregla cada falla. Mira cada aviso y decide.
+4. Contesta, una por una, las diecisiete preguntas de la guía. Si es una pantalla, compárala con `${CLAUDE_PLUGIN_ROOT}/ui/referencia/app.html` en computadora y celular, en claro y oscuro.
+5. Reporta en pocas líneas: qué se revisó, qué marcó el revisor y cómo se arregló, y qué pregunta quedó en «no», si alguna.
+
+Esta habilidad y el conector de Vorta dan lo mismo: si ya estás aquí, no llames a `vorta_guia`.

@@ -1,0 +1,21 @@
+<!-- Vorta UI · modulo-tablero. Fragmento: va dentro de <div class="vp-win v-app">. Rutas de imagen relativas a ui/assets/. -->
+<div class="uv-main" data-vista="modulo-tablero">
+        <div class="uv-head"><p class="uv-name">Prospectos</p><span class="uv-search"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"></circle><path d="m16 16 4.500 4.500"></path></svg>Buscar prospecto</span><span class="vx-i"><img class="vp-star" src="logo/vorta-estrella-color.svg" alt="" width="18" height="18">Tengo una idea</span><span class="btn-aurora">Agregar prospecto</span></div>
+        <div class="mt-band"><div class="uv-nums"><p><b>7</b>en camino</p><p class="mt-key"><b>$205,900</b>por cerrar</p><p><b>$63,800</b>ganado este mes</p></div><img class="mt-oil" src="img/modulo/prospectos.webp" alt="" width="720" height="616"></div>
+        <div class="mt-board" style="--etapas: 4;">
+          <div class="mt-col ver"><p class="mt-st" data-etapa="" role="tab" tabindex="0" aria-selected="true">Nuevo<em>3 · $72,300</em></p>
+            <p class="mt-card"><b>Mariana Ríos</b><em>$48,000</em><span>Cocina integral</span><small>Escribió hoy</small></p>
+            <p class="mt-card"><b>Jorge Peña</b><em>$14,500</em><span>Clóset de dos puertas</span><small>Escribió ayer</small></p>
+            <p class="mt-card"><b>Lucía Andrade</b><em>$9,800</em><span>Librero a medida</span><small>Hace 3 días</small></p></div>
+          <div class="mt-col"><p class="mt-st" data-etapa="" role="tab" tabindex="0" aria-selected="false">En plática<em>2 · $69,200</em></p>
+            <p class="mt-card"><b>Familia Ortega</b><em>$62,000</em><span>Cocina y alacena</span><small>Visita el jueves</small></p>
+            <p class="mt-card low"><b>Daniel Cruz</b><em>$7,200</em><span>Escritorio</span><small>Lleva 9 días sin respuesta</small></p></div>
+          <div class="mt-col"><p class="mt-st" data-etapa="" role="tab" tabindex="0" aria-selected="false">Cotizado<em>2 · $64,400</em></p>
+            <p class="mt-card"><b>Paola Méndez</b><em>$38,000</em><span>Recámara completa</span><small>Cotización del martes</small></p>
+            <p class="mt-card"><b>Hotel Ejemplo</b><em>$26,400</em><span>Doce burós</span><small>Vence el viernes</small></p></div>
+          <div class="mt-col fin"><p class="mt-st" data-etapa="" role="tab" tabindex="0" aria-selected="false">Ganado<em>2 · $63,800</em></p><img class="mt-meta" src="pinceladas/linea.webp" alt="" width="1400" height="194">
+            <p class="mt-card"><b>Rosa Tapia</b><em>$51,000</em><span>Cocina integral</span><small>Firmó hoy</small></p>
+            <p class="mt-card"><b>Iván Solís</b><em>$12,800</em><span>Puerta principal</span><small>Firmó el lunes</small></p></div>
+        </div>
+        <p class="uv-note"><span class="ax-star"><img src="logo/vorta-estrella-blanco.svg" alt=""></span><span>Daniel Cruz lleva 9 días sin contestar. ¿Le escribo para saber si sigue interesado?</span><u>Escribirle</u></p>
+      </div>

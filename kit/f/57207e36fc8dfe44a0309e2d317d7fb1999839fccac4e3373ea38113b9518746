@@ -1,0 +1,21 @@
+<!-- Vorta UI · modulo-formulario. Fragmento: va dentro de <div class="vp-win v-app">. Rutas de imagen relativas a ui/assets/. -->
+<div class="uv-main" data-vista="modulo-formulario">
+        <p class="mt-back"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"></path></svg>Proveedores</p>
+        <div class="uv-head"><p class="uv-name">Nuevo proveedor</p><span class="btn-plain">Cancelar</span></div>
+        <div class="mt-form">
+          <div class="mt-fields">
+            <p class="mt-group">Quién es</p>
+            <label class="field"><span>Nombre</span><input type="text" value="Harinas del Centro" readonly="" tabindex="-1"></label>
+            <label class="field"><span>Qué te surte</span><input type="text" value="Harina y azúcar" readonly="" tabindex="-1"></label>
+            <p class="mt-group">Cómo lo encuentras</p>
+            <label class="field"><span>Teléfono</span><input class="needs" type="text" placeholder="10 dígitos" readonly="" tabindex="-1"><span class="hint">Escribe el teléfono para guardar.</span></label>
+            <label class="field"><span>Correo, si tiene</span><input type="text" placeholder="nombre@ejemplo.mx" readonly="" tabindex="-1"></label>
+            <p class="mt-group">Cómo le pagas</p>
+            <div class="mt-opts"><p class="mt-opt"><b>Al recibir</b><small>En cada entrega</small></p><p class="mt-opt on"><b>A 15 días</b><small>Lo más común</small></p><p class="mt-opt"><b>A 30 días</b><small>Con factura</small></p></div>
+            <p class="mt-end"><span class="btn-wait">Falta el teléfono</span></p>
+          </div>
+          <div class="mt-aside">
+            <p class="uv-note mt-help"><span class="ax-star"><img src="logo/vorta-estrella-blanco.svg" alt=""></span><span><b>Lo lleno por ti.</b> Mándame una foto de su factura o de su tarjeta y pongo los datos.</span><u>Subir foto</u></p>
+          </div>
+        </div>
+      </div>

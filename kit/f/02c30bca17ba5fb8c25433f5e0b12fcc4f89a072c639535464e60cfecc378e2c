@@ -1,0 +1,35 @@
+# 14 · Bordes, radios y sombras
+
+> Cuatro bordes, cinco radios y cuatro alturas. Con eso se dibuja cualquier pantalla.
+
+> **Ejemplo en pantalla:** Tarjeta · Línea · 1 px · #E5E7EB · Tarjetas, campos, divisiones. El borde de todos los días. · Seleccionado · Aurora · 1.5 px · azul → morado · Lo seleccionado y lo de Sofía. · Con foco · Foco · 2 px + 2 px de aire · Lo que tiene el teclado. Siempre visible. · Vidrio · Vidrio · 1 px · blanco al 44 % · Solo en piezas de vidrio, con su brillo interior.
+
+## Radios
+
+6 · 10 · 16 · 20 · Píldora
+
+|   |   |
+| --- | --- |
+| 6 px | Etiquetas, casillas |
+| 10 px | Campos, botones cuadrados |
+| 16 px | Tarjetas |
+| 20 px | Paneles, hojas, ventanas |
+| Píldora | Botones, chips, barras flotantes |
+
+## Alturas
+
+Plano · Flota · Encima · Aurora
+
+|   |   |
+| --- | --- |
+| Plano | Solo línea. Casi todo vive aquí. |
+| Flota | `0 8 24 · 8 %` Menús, tarjetas que se arrastran. |
+| Encima | `0 18 50 · 12 %` Ventanas y paneles. |
+| Aurora | `0 6 18 · azul-morado 22 %` Solo lo seleccionado y lo de Sofía. |
+
+- **Línea o sombra,** nunca las dos fuertes en la misma pieza.
+- **Sin cajas dentro de cajas:** adentro de una tarjeta se separa con espacio o con una línea, no con otra tarjeta.
+- **Radios que encajan:** el radio de adentro es el de afuera menos el margen.
+- **Una sola pieza con aurora** por grupo: si todo brilla, nada está seleccionado.
+- **Sin bordes punteados** ni de colores de estado alrededor de tarjetas completas.
+- **En tema oscuro** la línea es `#28282B` y las sombras se quitan.

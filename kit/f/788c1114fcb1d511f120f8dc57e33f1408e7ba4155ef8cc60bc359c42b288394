@@ -1,0 +1,130 @@
+# Prompts de imagen de Vorta
+
+Todo pedido lleva cuatro partes, en este orden:
+
+1. **Referencia.** Adjunta un óleo ya aprobado (`img/oleo-amanecer-panaderia.webp`). Mantiene la misma mano.
+2. **Estilo.** Óleo con espátula, pasta gruesa. La hora de abrir: cielo azul y violeta afuera, luz cálida adentro.
+3. **Escena.** Un negocio que abre, un oficio, una sola acción. Personas de espaldas o solo las manos.
+4. **Lo que no.** Sin texto, sin logos, sin marco. Fondo blanco limpio alrededor.
+
+Modelo usado en este libro: Nano Banana (imagen fija) con la referencia adjunta. Para animar: Kling, partiendo de un cuadro aprobado.
+El logo nunca se genera con IA en una pieza final: se coloca encima con el archivo de `logo/`.
+
+## Óleo de amanecer sobre blanco (4:3)
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, same hand as the reference painting. Scene at dawn, before sunrise: [ESCENA]. Outside, the sky is cobalt blue and violet; inside, warm amber light. Strong contrast between the cool sky and the warm light. The scene is an unfinished study painted directly onto a bright white primed canvas. Towards its edges the painting loosens into broad, confident sweeps of a loaded bristle brush that thin out into dry bristle streaks over the bare white canvas, which stays visible all around and covers about half of the frame. No hard silhouette, no jagged edge, no torn paper look. No text, no letters, no signs, no logos, no frame, no border, no signature.
+```
+
+**El lugar (regla del dueño, 2026-12-20): México de ciudad, nunca pueblo ni rancho.** Añade siempre a la escena: `a street in Colonia Roma, Mexico City: three- and four-storey early twentieth century townhouses and art deco apartment buildings with wrought-iron balconies and tall windows, jacaranda and ash trees, sidewalks, paved asphalt street, a parked bicycle. No cobblestones, no clay tile roofs, no adobe, no village.`
+
+**Cálidas (regla del dueño, 2026-12-20).** Las pinturas grises o frías se rechazan. Añade siempre: `Very warm, thick buttery paint, rich earthy palette of yellow ochre, burnt sienna, terracotta, coral and honey; facades painted warm ochre, terracotta and coral pink glowing honey-gold in the first sun; strong amber light from the shop; sky apricot and rose rising to cobalt blue and violet at the top. No grey stone, no cold tones in the buildings.`
+
+Escenas usadas:
+
+- **Panadería:** a corner bakery in Colonia Roma, Mexico City, on the ground floor of a three-storey early twentieth century building with wrought-iron balconies; the windows glow warm amber onto the sidewalk; a baker seen from behind at the door; a jacaranda tree, paved asphalt street, a parked bicycle.
+- **Café:** inside a small cafe, a barista seen from behind switches on a warm hanging lamp over the wooden counter; through the big window behind, the street and sky are cobalt blue and violet.
+- **Taller:** a small mechanic workshop with its metal door rolled up, warm work-lamp light inside; a mechanic seen from behind wipes his hands with a rag beside a compact city car with its hood raised; the workshop is on the ground floor of a city building with balconies above.
+- **Mercado:** a market fruit stall being set up, a woman seen from behind arranges crates of oranges and limes under a single warm hanging bulb.
+- **Llave:** the hands of a shop owner turning a key in the lock of a wooden shop door; warm light from inside glows through the glass onto the hands; behind, the street is cobalt blue and violet.
+- **Lucero (16:9, margen blanco por los cuatro lados):** a small corner shop lifting its shutter, warm golden light spilling onto the pavement; the owner, small and seen from behind, stands at the door; deep cobalt sky fading to violet with a single bright morning star and a thin peach line at the horizon.
+
+- **Sofía (sin personaje):** inside a small shop, a worn wooden counter with a phone lying on it, its screen glowing with a soft cool blue-violet light; next to it a cup of coffee and a notebook; through the window, a cobalt blue and violet sky with one single bright morning star; warm amber lamp light. No people, no robots, no faces.
+
+## Bodegón chico para el sistema (1:1)
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, warm window light, same hand as the reference painting. Tiny still life: [UN OBJETO DEL NEGOCIO sobre madera]. The still life is an unfinished study painted directly onto a bright white primed canvas. Towards its edges the painting loosens into broad, confident sweeps of a loaded bristle brush that thin out into dry bristle streaks over the bare white canvas, which stays visible all around and covers more than half of the frame. No hard silhouette, no jagged edge, no torn paper look. No text, no letters, no logos, no frame, no border, no signature.
+```
+
+Usados: an open spiral notebook with a pencil beside a small cup of coffee · three wooden crates stacked, the top one holding a few oranges · a small brass service bell and a set of keys on a wooden shop counter.
+
+## Pincelada (21:9 y 1:1, sin referencia)
+
+```
+One single wide horizontal stroke of thick impasto oil paint made with a palette knife, visible ridges and texture, on a clean pure white background. The colour blends along the stroke from cobalt blue on the left through violet in the middle to warm peach and amber on the right, like a sky at dawn. The stroke floats in the centre with rough, dry-brushed ends, surrounded by pure white on all sides. Abstract, no objects, no text, no letters, no frame, no shadow.
+```
+
+## Óleos de día (primera serie, siguen disponibles en `img/`)
+
+Mismo estilo con «warm window light» en lugar del amanecer: panadería (manos con charola de conchas), cortina, café (manos sirviendo leche), taller, abarrotes, barbería.
+
+## Bodegón de temporada (1:1)
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, warm window light, same hand as the reference painting. Small still life: [OBJETOS]. The still life is an unfinished study painted directly onto a bright white primed canvas. Towards its edges the painting loosens into broad, confident sweeps of a loaded bristle brush that thin out into dry bristle streaks over the bare white canvas, which stays visible all around and covers more than half of the frame. No hard silhouette, no jagged edge, no torn paper look. No text, no letters, no logos, no frame, no border, no signature.
+```
+
+- **Año Nuevo:** twelve green grapes in a small clay bowl beside a glowing golden sparkler on a wooden counter. (Añadir: no numbers.)
+- **San Valentín:** three terracotta-red roses and a small open box of chocolates on a wooden shop counter. (Añadir: no hearts.)
+- **Día de las Madres:** a bouquet of pink carnations wrapped in brown paper lying on a wooden shop counter.
+- **Fiestas Patrias:** a garland of green, white and red papel picado hanging above a clay jug and two clay cups on a wooden counter. (Añadir: no flags.)
+- **Día de Muertos:** orange cempasuchil marigolds, a round pan de muerto and one lit candle on a wooden shelf. (Añadir: no skulls.)
+- **Buen Fin:** a neat stack of kraft paper parcels tied with red ribbon and two paper shopping bags on a wooden shop counter. (Añadir: no price tags.)
+- **Navidad:** a red poinsettia (nochebuena) in a clay pot beside a small seven-point star pinata with paper tassels, on a wooden counter.
+
+## Estrella pintada (1:1)
+
+```
+Thick impasto oil painting made with a palette knife on a pure white canvas, visible ridges and grooves of paint, soft daylight. Subject, centred and large: a single cobalt blue (#4F8EF7) four-point star with four long slender concave points like a sparkle; a dark espresso-brown solid circle partly hidden behind the star's upper-left side; a tiny dark espresso-brown four-point star at the upper right. Nothing else. The white canvas stays clean and unpainted around the subject. No text, no letters, no frame, no border, no signature.
+```
+
+## Foto documental
+
+```
+Candid documentary photograph, handheld 35mm, Kodak Vision3 500T, available mixed light, real skin texture, lived-in details (a rag, to-go cups, chipped paint), not glossy, no stock look. Scene: [ESCENA en un negocio latinoamericano bonito y con gente; caras pequeñas o parciales]. Subtle halation and film grain. No text, no logos.
+```
+
+## Producto de merch (4:3)
+
+Siempre con la estrella adjunta como referencia (azul sobre blanco para telas claras; blanca sobre olivo para telas oscuras). Modelo: Nano Banana, 2K.
+
+```
+Editorial product photograph, natural window daylight, soft real shadows, 50mm lens, shallow depth of field. [PRENDA, color y dónde está: sobre un mostrador de madera gastada, colgada en una pared encalada…]. On it, a neat embroidered emblem reproduced exactly from the reference image: same shapes, same proportions, same positions; [COLORES DEL HILO], about [ANCHO] mm wide. Visible satin-stitch thread texture. No words, no letters, no other logos, no people.
+```
+
+- **Tela clara:** the large four-point star in cobalt blue thread, the small circle behind it and the tiny star in very dark brown thread.
+- **Tela oscura:** all in white thread.
+- **En uso:** candid documentary photograph, 35mm, framed from the shoulders down so the face is not in the picture.
+- Usadas (2026-12-19): gorra olivo, gorra crema, mandil colgado, mandil en uso, playera blanca, playera tinta, bolsa, stickers, pin esmaltado, llavero, parche, taza de peltre, stickers en laptop y termo, mochila con los tres detalles.
+- **Piezas chicas (pin, llavero, parche):** macro, «a small hard enamel pin, about 25 mm… white enamel background, thin polished silver metal outline» o «round embroidered patch, about 60 mm… cream twill background, merrowed border», siempre sobre una mochila de lona.
+
+## Se rechaza
+
+Caos (recibos volando, burbujas flotando), caras de cera, sonrisas de catálogo, la misma luz dorada en todo, letreros con letras inventadas, neones o morados.
+
+
+## Pinceladas (fondo blanco, luego se recortan con `node tools/strokes.mjs`)
+
+Base común: `thick impasto oil paint made with a palette knife, visible ridges and texture, on a clean pure white background, blending from cobalt blue through violet to warm peach and amber, rough dry-brushed edges, abstract, no objects, no text, no letters, no frame, no shadow`.
+
+- **Arco:** a sweeping curved stroke that enters from the bottom right corner and arcs up towards the top right, like a quarter circle; more than half of the frame pure white. (1:1)
+- **Línea:** one long thin horizontal underline stroke, slim, slightly wavy, about one tenth of the frame height. (21:9)
+- **Toques:** three separate short dabs, one cobalt blue, one violet, one warm peach-amber, slightly overlapping. (1:1)
+- **Aro:** a loose ring-shaped swirl, an open circular stroke with a white empty centre, ends that do not quite meet. (1:1)
+- **Cielo pintado (fondo completo):** a wide soft field filling the whole canvas edge to edge: a calm abstract dawn sky, cobalt blue at the top blending down through violet into warm peach and amber. (16:9)
+
+## Escenas con vida para redes (4:5, pintura a todo el cuadro)
+
+Misma mano que la referencia; `the paint fills the whole canvas edge to edge … rich colour, joyful, full of life`. Usadas: panadería vista desde el cliente con charolas de pan dulce; calle de mercado con puestos de fruta y flores y papel picado. Siempre cielo azul-violeta con horizonte durazno y luz cálida de focos.
+
+
+## Borde pintado sobre blanco (2026-12-19)
+
+El borde de todo óleo debe verse pintado sobre la tela blanca, no recortado. Dos pasos:
+
+1. En el prompt, la frase del «unfinished study … bare white canvas … no torn paper look» de arriba (sustituye a la antigua «small vignette with irregular brushed edges», que daba un contorno de papel rasgado).
+2. Al guardar: `node tools/matte.mjs entrada.png img/oleo-nombre.webp`. Lleva el blanco de la tela a blanco puro con transición suave, quita la orilla de la tela si salió en la imagen y desvanece las pinceladas que tocan el borde. No usar recorte duro.
+
+## Adornos de temporada (2026-12-19)
+
+Un objeto real, solo, con fondo transparente, luz suave de estudio, visto de frente o tres cuartos: gorro de Navidad, sombrero de palma con cinta tricolor, gorrito dorado de fiesta, moño de listón, corazón de terciopelo, clavel rosa visto desde arriba, cempasúchil visto desde arriba. Modelo: Nano Banana, 2K, fondo transparente. Se guardan en `temporadas/adornos/` y `node tools/build-assets.mjs seasons` los coloca sobre el logo vectorial (posición y tamaño en `SEASONS`).
+
+
+## Producto sin foto (punto de venta, tienda, kiosco)
+
+Referencia adjunta: un óleo chico ya aprobado. Cuadrado, 1024 px o más.
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, same hand as the reference painting. One single object, centred and large: [PRODUCTO: nombre y categoría, descritos en inglés y sin marca]. Nothing else in the picture: no table setting, no hands, no people. Warm amber light from the left, a soft violet and cobalt-blue shadow under the object. The object is an unfinished study painted directly onto a bright white primed canvas; around it only a small loose patch of brushed colour that breaks into dry strokes and leaves pure white on all four sides. No frame, no text, no letters, no numbers, no logo, no brand, no label design. Square format.
+```

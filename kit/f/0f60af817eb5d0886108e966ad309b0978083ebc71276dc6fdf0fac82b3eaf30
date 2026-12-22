@@ -1,0 +1,16 @@
+<!-- Vorta UI · pieza «movimiento». Rutas de imagen relativas a ui/assets/. -->
+<div class="motion">
+    <div class="mo" data-anim="">
+      <div class="mo-stage done"><p class="mo-title"><!-- icon:listo --><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.500 4.500 4.500L19 7.500"></path></svg><!-- /icon -->Venta guardada</p><img class="mo-line" src="pinceladas/linea.webp" alt=""></div>
+      <h3>Listo: se pinta</h3><p>Una pincelada cruza de izquierda a derecha en medio segundo y se queda. Para lo que importa: una venta, publicar, cerrar el día.</p>
+      
+    </div>
+    <div class="mo" data-anim="">
+      <div class="mo-stage think"><span class="mo-ring"><img src="pinceladas/aro.webp" alt=""></span><p class="mo-sub">Sofía está revisando tu inventario…</p></div>
+      <h3>Pensando: el aro se pinta</h3><p>El aro se pinta de principio a fin, se desvanece y se vuelve a pintar. Sin nada en medio y sin girar. Solo mientras de verdad hay espera.</p>
+    </div>
+    <div class="mo" data-anim="">
+      <div class="mo-stage load"><span class="sk w60"></span><span class="sk w90"></span><span class="sk w40"></span><span class="mo-bar"><img src="pinceladas/linea.webp" alt=""></span></div>
+      <h3>Cargando: una línea que se pinta</h3><p>La línea se pinta y se vuelve a pintar. Los bloques de espera van en lino, quietos, sin brillo que corra.</p>
+    </div>
+  </div>

@@ -1,0 +1,41 @@
+<!-- Vorta UI · pieza «anuncio». Rutas de imagen relativas a ui/assets/. -->
+<div class="la" data-anim="">
+    <figure class="la-desk">
+      <div class="la-stage"><div class="la-app"><i></i><i></i><i></i><i></i></div>
+      <div class="la-card"><span class="la-x"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+        <img class="la-art" src="img/oleo-lanzamiento-hardware.webp" alt="Óleo: una terminal de cobro, un lector de tarjetas y una impresora de tickets sobre un mostrador, al amanecer" width="1600" height="900">
+        <div class="la-body">
+          <p class="la-new"><i></i>Nuevo</p>
+          <p class="serif la-title">Vorta ya se puede tocar.</p>
+          <p class="la-sub">Lanzamos el equipo para tu mostrador. Llega listo para trabajar con tu sistema.</p>
+          <ul class="la-list">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"></path><path d="M3 10 5 4h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M10 20v-5h4v5"></path></svg><b>Terminal</b><span>Cobra y registra la venta en un toque.</span></li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.500"></circle><path d="M6 9.500v5M18 9.500v5"></path></svg><b>Lector de tarjetas</b><span>Acepta tarjeta y celular.</span></li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><b>Impresora de tickets</b><span>Imprime sola al cobrar.</span></li>
+          </ul>
+          <p class="la-actions"><span class="btn-aurora">Ver más</span><span class="btn-plain">Ahora no</span></p>
+        </div>
+      </div>
+      </div>
+      <figcaption><b>En computadora</b> Se abre al centro, sobre la pantalla atenuada. </figcaption>
+    </figure>
+    <figure class="la-phone">
+      <div class="la-stage"><div class="la-app"><i></i><i></i><i></i></div>
+      <div class="la-card"><span class="la-x"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span>
+        <img class="la-art" src="img/oleo-lanzamiento-hardware.webp" alt="Óleo: una terminal de cobro, un lector de tarjetas y una impresora de tickets sobre un mostrador, al amanecer" width="1600" height="900">
+        <div class="la-body">
+          <p class="la-new"><i></i>Nuevo</p>
+          <p class="serif la-title">Vorta ya se puede tocar.</p>
+          <p class="la-sub">Lanzamos el equipo para tu mostrador. Llega listo para trabajar con tu sistema.</p>
+          <ul class="la-list">
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"></path><path d="M3 10 5 4h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"></path><path d="M10 20v-5h4v5"></path></svg><b>Terminal</b><span>Cobra y registra la venta en un toque.</span></li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.500" y="6" width="19" height="12" rx="2"></rect><circle cx="12" cy="12" r="2.500"></circle><path d="M6 9.500v5M18 9.500v5"></path></svg><b>Lector de tarjetas</b><span>Acepta tarjeta y celular.</span></li>
+            <li><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 13H6z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><b>Impresora de tickets</b><span>Imprime sola al cobrar.</span></li>
+          </ul>
+          <p class="la-actions"><span class="btn-aurora">Ver más</span><span class="btn-plain">Ahora no</span></p>
+        </div>
+      </div>
+      </div>
+      <figcaption><b>En celular</b> Sube desde abajo y ocupa casi toda la pantalla.</figcaption>
+    </figure>
+  </div>

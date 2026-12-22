@@ -1,0 +1,22 @@
+---
+name: imagen
+description: Usar cuando alguien quiere una imagen con la marca Vorta: un óleo, una imagen hecha con IA, un mockup, una foto de producto o los prompts para generarla. Da el estilo de los óleos (México de ciudad, a la hora de abrir), lo que nunca va y cómo poner el logo real encima.
+---
+
+# Hacer una imagen de Vorta
+
+Guía de esta tarea: `${CLAUDE_PLUGIN_ROOT}/guias/imagen.md`
+
+El texto y el logo de una imagen nunca los dibuja la IA: se ponen después, con el archivo real de `${CLAUDE_PLUGIN_ROOT}/archivos/logo/`.
+
+## Cómo se trabaja
+
+1. Lee completo `${CLAUDE_PLUGIN_ROOT}/resumen.md`: son las reglas que no se negocian.
+2. Lee completa la guía de esta tarea y síguela en orden. Lee también los capítulos de `${CLAUDE_PLUGIN_ROOT}/reglas/` que la guía pide.
+3. Las rutas que la guía nombra (`reglas/`, `ui/`, `archivos/`, `guias/`) están dentro de `${CLAUDE_PLUGIN_ROOT}/`.
+4. El logo y el panel salen de los archivos del kit. Nunca se redibujan ni se generan.
+5. Antes de entregar, la revisión es obligatoria: corre `node ${CLAUDE_PLUGIN_ROOT}/servidor/revisar.js <carpeta o archivo>` y contesta las diecisiete preguntas de `${CLAUDE_PLUGIN_ROOT}/guias/revisar.md`. Reporta qué marcó y cómo se arregló.
+
+Esta habilidad y el conector de Vorta dan lo mismo: si ya estás aquí, no llames a `vorta_empezar` ni a `vorta_guia`. Lo que mide el revisor está en la guía de revisar; no hace falta leer su código.
+
+Si falta un dato que solo la persona tiene, pregúntalo en un solo mensaje. Lo que no existe no se inventa: sin precios, clientes, cifras ni funciones de ejemplo presentadas como reales.

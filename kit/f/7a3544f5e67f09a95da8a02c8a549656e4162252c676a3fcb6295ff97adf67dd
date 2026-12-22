@@ -1,0 +1,104 @@
+# 24 · Imágenes con IA
+
+> Todo pedido de imagen lleva cuatro partes, en este orden. Así salieron los óleos de este libro.
+
+> **Ejemplo en pantalla:** Referencia adjunta · 1 · Referencia · Adjunta siempre un óleo ya aprobado. Es lo que mantiene la misma mano. · 2 · Estilo · Óleo con espátula, pasta gruesa. La hora de abrir: cielo azul y violeta afuera, luz cálida adentro. · 3 · Escena · Un negocio real, un oficio, manos. Una sola acción. Personas de espaldas. · 4 · Lo que no · Sin texto, sin logos, sin marco. Fondo blanco limpio alrededor.
+
+## Óleo sobre blanco
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, same hand as the reference painting. Scene at dawn, before sunrise: [ESCENA: un negocio que abre, un oficio, una acción; la persona de espaldas o solo las manos]. Outside, the sky is cobalt blue and violet; inside, warm amber light. Strong contrast between the cool sky and the warm light. The scene is an unfinished study painted directly onto a bright white primed canvas. Towards its edges the painting loosens into broad, confident sweeps of a loaded bristle brush that thin out into dry bristle streaks over the bare white canvas, which stays visible all around and covers about half of the frame. No hard silhouette, no jagged edge, no torn paper look. No text, no letters, no logos, no frame, no border, no signature.
+```
+
+## Bodegón: de temporada o de módulo
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, warm window light, same hand as the reference painting. Small still life: [OBJETOS: dos o tres de la fecha o del módulo, sobre un mostrador de madera]. The still life is an unfinished study painted directly onto a bright white primed canvas. Towards its edges the painting loosens into broad, confident sweeps of a loaded bristle brush that thin out into dry bristle streaks over the bare white canvas, which stays visible all around and covers more than half of the frame. No hard silhouette, no jagged edge, no torn paper look. No text, no letters, no logos, no frame, no border, no signature.
+```
+
+## Pincelada
+
+```
+One single wide horizontal stroke of thick impasto oil paint made with a palette knife, visible ridges and texture, on a clean pure white background. The colour blends along the stroke from cobalt blue on the left through violet in the middle to warm peach and amber on the right, like a sky at dawn. The stroke floats in the centre with rough, dry-brushed ends, surrounded by pure white on all sides. Abstract, no objects, no text, no letters, no frame, no shadow.
+```
+
+## Foto documental
+
+```
+Candid documentary photograph, handheld 35mm, Kodak Vision3 500T, available mixed light, real skin texture, lived-in details (a rag, to-go cups, chipped paint), not glossy, no stock look. Scene: [ESCENA en un negocio latinoamericano bonito y con gente; caras pequeñas o parciales]. Subtle halation and film grain. No text, no logos.
+```
+
+## Producto de merch
+
+```
+Clean studio product photograph on a seamless pure white background, soft daylight, gentle natural shadow. [PRENDA y color]. On it, a neat embroidered emblem: one four-point star with long slender concave points, a small solid circle tucked behind its upper-left side, and a tiny second four-point star at its upper right. Visible thread texture. No words, no letters, no other logos, nothing else in the frame.
+```
+
+## Funciona
+
+- Imagen fija: Nano Banana, con la referencia adjunta.
+- Animar: Kling, partiendo de un cuadro ya aprobado.
+- Pedir una sola acción por imagen.
+- México de ciudad, como la colonia Roma: edificios de tres o cuatro pisos con balcones de herrería, jacarandas, banqueta y asfalto.
+- Escenas en inglés, detalles locales con su nombre: conchas, papel picado, cempasúchil.
+
+## Se rechaza
+
+- Pueblo o rancho: calles empedradas, tejas de barro, adobe. Vorta es México de ciudad.
+- Caos: recibos volando, burbujas de chat flotando.
+- Sofía como robot o personaje. Es una luz y una pantalla.
+- Caras de cera, o todo dorado sin el cielo azul y violeta.
+- Letreros con letras inventadas.
+- El logo generado por IA en una pieza final: se pone encima con el archivo.
+
+## Producto sin foto
+
+Regla para Commerce y Consulting: si un producto del punto de venta no tiene foto, se pinta al óleo.
+
+[imagen: Óleo de producto: Concha — archivos/img/prod-concha.webp]
+
+Concha
+
+[imagen: Óleo de producto: Café para llevar — archivos/img/prod-cafe.webp]
+
+Café para llevar
+
+[imagen: Óleo de producto: Caja de tornillos — archivos/img/prod-tornillos.webp]
+
+Caja de tornillos
+
+[imagen: Óleo de producto: Shampoo — archivos/img/prod-shampoo.webp]
+
+Shampoo
+
+[imagen: Óleo de producto: Tacos al pastor — archivos/img/prod-tacos.webp]
+
+Tacos al pastor
+
+[imagen: Óleo de producto: Ramo de girasoles — archivos/img/prod-flores.webp]
+
+Ramo de girasoles
+
+Las seis salieron del mismo prompt, cambiando solo el nombre del producto.
+
+## Cómo funciona
+
+- **La foto del cliente manda.** El óleo solo llena el hueco, y se cambia por una foto en cualquier momento.
+- **Lo hace un agente.** Lee el nombre y la categoría del producto, arma el prompt y guarda la imagen. Nadie tiene que pedirlo.
+- **Un solo objeto,** al centro, sobre blanco, cuadrado. Luz cálida y sombra azul y violeta.
+- **Igual en todos lados:** punto de venta, tienda en línea, kiosco y catálogo usan la misma imagen.
+
+## Lo que no hace
+
+- No inventa marcas, etiquetas ni empaques: una botella sale con la etiqueta en blanco.
+- No imita una foto: se ve pintado, para que nadie lo tome por la foto real del producto.
+- Si el nombre no dice qué es («Promo 2», «Varios»), no pinta nada: queda el espacio en blanco con el nombre.
+- Sin personas, sin manos, sin texto.
+
+## Prompt del agente
+
+```
+Thick impasto oil painting made with a palette knife, visible ridges of paint, same hand as the reference painting. One single object, centred and large: [PRODUCTO: nombre y categoría, descritos en inglés y sin marca]. Nothing else in the picture: no table setting, no hands, no people. Warm amber light from the left, a soft violet and cobalt-blue shadow under the object. The object is an unfinished study painted directly onto a bright white primed canvas; around it only a small loose patch of brushed colour that breaks into dry strokes and leaves pure white on all four sides. No frame, no text, no letters, no numbers, no logo, no brand, no label design. Square format.
+```
+
+Archivo: `prompts.md` con todos los prompts usados en este libro.

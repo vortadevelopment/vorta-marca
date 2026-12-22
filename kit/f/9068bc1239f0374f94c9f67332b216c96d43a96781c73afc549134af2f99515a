@@ -1,0 +1,413 @@
+# 22 · Vorta Consulting
+
+> Una submarca de Vorta, para una empresa más grande. Mismo logo, mismos colores y misma letra, con su apellido. Cambian tres cosas: a quién le hablamos, cuánta pintura ponemos y cómo presentamos un número.
+
+En Vorta creemos que una empresa se ordena antes de automatizarse.
+
+## La submarca
+
+> **Ejemplo en pantalla:** Consulting · Tu empresa, como siempre la imaginaste. · Consulting · Sobre blanco · Consulting · Sobre tinta · Commerce · La otra submarca, con la misma regla
+
+- **El logo no cambia** · La misma estrella y la misma palabra. Nunca se redibuja.
+- **El apellido** · «Consulting» en Cormorant, en tinta, después de una línea fina.
+- **Dónde se usa** · Portadas, propuestas, contratos y firma de correo. En todo lo demás firma Vorta.
+- **Siempre en el sistema** · Un sistema Consulting lo dice en dos lugares fijos: la tarjeta de entrada y arriba del menú. Con el menú cerrado queda la estrella.
+- **El lema** · Va debajo, en Cormorant. Nunca dentro del logo.
+
+> **Ejemplo en pantalla:** E · Empresa Ejemplo · Logo y nombre de muestra
+
+## El logo del cliente
+
+Un sistema de Consulting está hecho para una empresa, y se nota: su logo y su nombre ya vienen puestos desde el primer día. Van en tres lugares y en ninguno más.
+
+- **Al entrar:** sobre el formulario, debajo de Vorta Consulting.
+- **En la barra:** en el selector de empresa, junto al nombre.
+- **En Inicio:** junto al saludo. Es el único lugar donde va grande.
+
+El logo del cliente va en su color, sobre blanco, dentro de un cuadro redondeado. Vorta Consulting sigue arriba, sin cambios.
+
+## Sofía es una sola
+
+El agente que hacemos para cada cliente se llama Sofía. No se le cambia el nombre ni se le pone cara: aprende de esa empresa y trabaja con sus datos.
+
+## Qué es
+
+Vorta Commerce es un sistema listo para un negocio. Vorta Consulting es un sistema hecho a la medida de una empresa: primero entendemos cómo trabaja, luego lo construimos y lo dejamos operando.
+
+|   | Vorta Commerce | Vorta Consulting |
+| --- | --- | --- |
+| **Para quién** | Un negocio: tienda, restaurante, taller, consultorio. | Una empresa: más de 40 personas o más de tres sucursales. |
+| **Qué recibe** | El sistema listo, el mismo día. | Un sistema hecho para su operación. |
+| **Quién lo lee** | El dueño, entre un cliente y otro. | Quien dirige: con poco tiempo, va a decidir y a explicárselo a alguien más. |
+| **Cómo se ve** | Cálido: pintura y creencia. | Sereno: mucho blanco, una cifra y su fuente. |
+
+## Cómo trabajamos
+
+1. **1 día** · Tu sistema y tu cotización · Nos cuentas cómo operas. Al día siguiente los tienes.
+2. **1 semana** · Lo afinamos contigo · Hasta que quede como trabaja tu empresa.
+3. **3 semanas** · Lo implementamos · Capacitamos a tu equipo y dejamos todo operando. Puede ser mucho menos.
+4. **1 mes** · Tu sistema, implementado · Ese es el compromiso.
+
+## El panel
+
+Cada empresa tiene módulos distintos. El marco es siempre el mismo, y es el de todo sistema de Vorta.
+
+- **Arriba** · El logo de Vorta y el nombre de la empresa.
+- **Luego** · Inicio y Sofía. Siempre primero.
+- **En medio** · Tus módulos: lo único que cambia.
+- **Abajo** · Vorta Store, Configuración del sistema y Vorta Settings.
+
+## Inicio
+
+Lo que pasó, lo que sigue y una novedad.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Novedades** · Una a la vez. Cambia sola cada 15 minutos. Tres tipos: lo que ya tienes, lo incluido en tu plan y lo de la tienda.
+- **Cifras** · En una banda con líneas finas. Una sola en color.
+- **Sofía hizo hoy** · Lo que resolvió sola, con su hora.
+
+## Tres tipos de novedad
+
+> **Ejemplo en pantalla:** Ya está en tu sistema · Ahora lleva tu sistema en tu celular. · Algo que ya tienes y todavía no usas. Un toque y lo abres. · Abrirlo · Incluido en tu plan · Avisos automáticos para tu equipo. · Ya viene en tu plan. Se activa con un toque. · Activarlo · En Vorta Store · Rutas de entrega. · Una mejora con costo. Lleva a la tienda; el precio llega en la cotización. · Verla en la tienda
+
+Las tres novedades son ejemplos. La etiqueta dice siempre cuál de las tres es. Nunca se anuncia como novedad algo de pago sin decir que está en la tienda.
+
+## Sofía
+
+Un módulo más del menú. Una conversación con todo tu sistema.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Todo lo que han hablado** · Un botón chico arriba: buscas una conversación vieja y la abres donde se quedó.
+- **Propone y espera** · Una sola tarjeta: qué hará y por qué.
+- **La barra para escribir** · En cristal, sobre un resplandor azul y morado.
+
+## Vorta Store
+
+Arriba, la propuesta principal, que se va cambiando. Abajo, widgets de distintos tamaños; todos se abren.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **El principal, arriba** · Un óleo grande, un título y tres renglones. Cambia solo y se puede pasar al siguiente.
+- **Widgets de tres tamaños** · Uno con video, dos chicos con su óleo, tus pedidos y la caja de Sofía.
+- **Cada uno se abre** · «Ver más» lleva a su página, con video y cómo se integra.
+- **Tus pedidos, a la vista** · Cuatro pasos: pedido, cotización, en construcción, en tu sistema.
+
+## Al abrir un widget
+
+El video de la mejora, qué hace y cómo se conecta con lo que ya tienes.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **El video, primero** · Corto, con la mejora funcionando.
+- **Cómo se integra** · Tres piezas en una línea: qué módulos toca y qué entra solo.
+- **Qué no cambia** · Siempre se dice, en una línea.
+
+Lo que se ve son ejemplos. La lista real de mejoras la define Vorta.
+
+## Una idea se le pide a Sofía desde cualquier lugar
+
+- **En Sofía** · En el chat de siempre: «tengo una idea».
+- **En cualquier módulo** · Un botón chico con la estrella, arriba a la derecha.
+- **En Vorta Store** · Abajo, después de lo que Vorta propone.
+- **En el celular** · Igual, escrita o hablada.
+
+> **Ejemplo en pantalla:** Almacén · Buscar · Tengo una idea
+
+El botón en un módulo. Abre a Sofía ahí mismo, sin salir de lo que estabas haciendo.
+
+## Una idea, de la cabeza al equipo
+
+1. **Dísela a Sofía** · Como te salga, hablada o escrita.
+2. **Bájenla juntos** · Ella pregunta lo que falta y la deja en limpio.
+3. **Pídansela al equipo** · Un botón. Al día siguiente llega la cotización.
+4. **Síguela** · Con el equipo, cotización lista, en construcción, en tu sistema.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Dos columnas** · A la izquierda se platica. A la derecha la idea se va escribiendo sola.
+- **Cuatro renglones** · Qué hace, quién lo usa, qué usa de tu sistema y cuándo te avisa.
+- **Un solo botón** · «Pedírsela al equipo». Nada se construye sin tu visto bueno a la cotización.
+
+## Configuración del sistema
+
+Cómo está armado tu sistema: módulos, equipo, conexiones y avisos.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Dos columnas** · A la izquierda el tema; a la derecha, sus renglones.
+- **Renglones de 56** · Ícono, nombre, una línea y un interruptor.
+- **El interruptor** · Azul y morado cuando está encendido.
+
+## Vorta Settings
+
+Tu cuenta con Vorta: tema, cobranza, contratos y contacto.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Tu cuenta** · Idioma, tu contacto en Vorta y seguridad. El óleo no se elige: es el mismo para todos.
+- **Cobranza** · Primero cómo vas, en una frase. Nunca en rojo.
+- **Contratos** · Lo que firmaste, con su estado y para descargar.
+
+Empresa, módulos, cifras, fechas y mejoras de ejemplo. Muestran la forma del panel.
+
+## La barra se colapsa
+
+Un botón arriba la cierra y la abre. Cerrada quedan los íconos; el óleo y el toque de color se quedan.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+- **Abierta, 240** · Logo, empresa y cada lugar con su palabra.
+- **Cerrada, 64** · La estrella, las iniciales y los íconos. El nombre sale al pasar el cursor.
+- **Se acuerda** · Queda como la dejaste la última vez.
+
+## Los detalles de óleo del panel
+
+- **Donde estás** · Un toque vertical de óleo a la izquierda del lugar activo.
+- **El pie de la barra** · Una pincelada que se sale por la orilla, sobre lo fijo.
+- **El saludo** · Una línea de óleo bajo una sola palabra.
+- **El principal de la tienda** · El óleo termina en su propia pincelada, sin caja.
+- **Los widgets** · El óleo asoma por la esquina, nunca al centro.
+- **Sofía pensando** · El aro que se pinta.
+- **Cada módulo** · Su propio óleo, al final de la franja de cifras.
+- **La última etapa** · Una pincelada bajo la etapa donde termina bien el trabajo.
+
+Uno por zona. Nunca dos detalles de óleo juntos ni detrás de un texto.
+
+## Los tres momentos de pintura
+
+La pintura se mueve en tres momentos. Van en todo sistema, del punto de venta a finanzas: sin ellos, el sistema no está terminado.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+El punto de venta, recién cobrado.
+
+### Listo: se pinta
+
+Una pincelada cruza una vez bajo la palabra y se queda. La siguiente venta ya se puede empezar.
+
+- **Sí o sí** · Al cobrar una venta, al publicar, al cerrar el día y al llevar una tarjeta a la última etapa.
+- **Lo de todos los días** · Solo dice «Guardado», en gris.
+- **Nunca** · Detiene a la persona. Sin cuadros verdes.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Sofía trabajando dentro de un módulo.
+
+### Pensando: el aro se pinta
+
+El aro se pinta, se desvanece y se vuelve a pintar, junto a una frase que dice qué está haciendo Sofía.
+
+- **Sí o sí** · En la nota de Sofía, en «Tengo una idea», en su conversación y cuando llena un formulario por ti.
+- **La frase** · Dice qué está haciendo, con las palabras del negocio.
+- **Nunca** · Girando, con algo en medio, o cuando no hay espera.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Un módulo mientras abre.
+
+### Cargando: una línea que se pinta
+
+La línea se pinta bajo el nombre de la vista. Lo que viene se dibuja en bloques de lino, quietos.
+
+- **Sí o sí** · Al abrir un módulo o una ficha, al cambiar de periodo y al buscar.
+- **Los bloques** · Con la forma de lo que viene: la franja de cifras y los renglones.
+- **Nunca** · Brillo que corre sobre los bloques. Nada rebota ni parpadea.
+
+Los tiempos están en Movimiento. Si la persona pidió reducir movimiento, todo aparece ya pintado y quieto.
+
+## Las barras y su grosor
+
+> **Ejemplo en pantalla:** Existencias · Entradas · Salidas · 48 · Pestañas del módulo · Harina de trigo 44 kg · 120 · 56 · Fila de tabla · Almacén · 40 · Fila del menú · Confirmar · 36 · Botón y campo · 3 seleccionados · Surtir · 52 · Barra flotante, en cristal · 12 · Barra de gráfica · 8 · Avance · 1 · Línea que separa
+
+Medidas en pixeles. Son las mismas en todos los módulos, de cualquier empresa.
+
+## Entrar
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Un solo óleo para todos: el amanecer sobre las azoteas de la Roma, con el lucero. No se cambia ni se elige. Encima, una tarjeta de cristal con «Vorta | Consulting», el logo del cliente, dos campos y un botón.
+
+## La opción oscura
+
+La misma casa, de noche. Mismas pantallas, misma letra, mismos óleos y mismo orden. Solo cambia el fondo.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Qué cambia
+
+El fondo pasa de blanco a tinta. El texto, a blanco suave. El botón principal se vuelve blanco con letra de tinta.
+
+Qué se queda
+
+La estrella, el azul y el morado, los óleos, la barra lateral, el orden de cada pantalla y el logo del cliente.
+
+Cómo se usa
+
+Cada persona elige claro u oscuro en Vorta Settings. El claro es el de entrada.
+
+Los óleos, de noche
+
+Van sin fondo blanco, recortados sobre la tinta. Nunca se oscurecen ni se invierten.
+
+## Dónde va el cristal y dónde el óleo
+
+|   | Sí | Nunca |
+| --- | --- | --- |
+| **Cristal** | Lo que flota: la tarjeta de entrada, la barra de Sofía y la de tu lista. | Menú, tablas y widgets. Esos van en blanco liso. |
+| **Óleo** | Entrar, Vorta Store, la novedad de Inicio, la franja de cada módulo y una pantalla vacía. | Detrás de una cifra o dentro de una tabla. |
+
+## Consulting: dosis, voz y pintura
+
+La forma de la hoja, las manchas y cómo se escribe están en Documentos.
+
+## La dosis
+
+| Ingrediente | Commerce hacia afuera | Commerce por dentro | Consulting |
+| --- | --- | --- | --- |
+| **Óleo** | Uno, hasta media pantalla | Uno chico | Uno en la portada y nada más |
+| **Pincelada** | Una por pieza | Una por vista | Una por separador; ninguna en páginas con cifras |
+| **Serif** | Titulares y creencias | Saludo y estados vacíos | Portada, separadores y una creencia por documento |
+| **Aurora** | Contorno, pincelada, ícono | Selección, foco y Sofía | Una sola cosa por página: la cifra que importa |
+| **Lino** | Fondo de sección | Notas de Sofía | La fila que pide una decisión |
+| **Texto** | Creencia y emoción | Acción y siguiente paso | Decisión, número con fuente y siguiente paso |
+
+## Cada pieza
+
+| Pieza | Pintura | Lo que nunca falta |
+| --- | --- | --- |
+| **Propuesta o presentación** | Óleo en la portada. Una pincelada en cada separador. | Una idea por lámina, escrita como frase completa. |
+| **Diagnóstico** | Portada con una pincelada ancha. Adentro, nada. | Resumen de una página al inicio, con la respuesta primero. |
+| **Alcance y contrato** | Ninguna. El logo es el único color. | Alcance, entregables, tiempos y costo, en ese orden. |
+| **Tablero entregado** | Ninguna. | Hasta tres cifras por fila; cada una dice de dónde sale y a qué fecha. |
+| **Firma de correo** | Ninguna. La estrella a color, chica. | Nombre, puesto, «Vorta Consulting» y teléfono. Cuatro líneas. |
+| **LinkedIn** | Sí: un óleo de empresa al amanecer. | Una idea por publicación. |
+
+## La voz
+
+- **La respuesta primero.** La primera página dice qué recomendamos y qué necesitamos de ti.
+- **Un número, una fuente.** Debajo de cada cifra: de dónde sale, a qué fecha y si es medida o estimada.
+- **Los riesgos se dicen en calma:** qué puede pasar y cómo lo cuidamos. En tinta, sin semáforos.
+- **Palabras de la empresa, no de consultor.** «Ordenar» en vez de «optimizar»; «conectar» en vez de «integrar ecosistemas».
+- **Solo lo que existe.** Sin clientes, plazos ni ahorros que no podamos respaldar.
+- **Una decisión por documento,** con fecha.
+
+## El documento, siempre en este orden
+
+1. Portada: logo, título, «Preparado para» y fecha.
+2. Resumen en una página.
+3. Cómo trabajas hoy.
+4. Lo que encontramos, una idea por página.
+5. Los números, en una tabla grande.
+6. Riesgos y cómo se cuidan.
+7. Siguientes pasos: qué, quién y cuándo.
+
+| Así no | Así sí |
+| --- | --- |
+| «Proponemos una transformación integral de su ecosistema operativo.» | **«Recomendamos empezar por el almacén: es donde hoy se captura dos veces.»** |
+| «Se identificaron áreas de oportunidad significativas.» | **«Encontramos tres pasos que se hacen a mano y se pueden conectar.»** |
+| «Riesgo crítico», en rojo | **«Riesgo alto: el sistema actual no exporta. Lo cuidamos con una prueba antes del corte.»** |
+
+Las frases muestran el tono; no describen a un cliente real.
+
+## Los óleos de Consulting: sí
+
+- La cortina de un andén de carga que sube, con la primera luz entrando a la bodega.
+- Un patio con camiones de reparto en fila y el cielo violeta detrás.
+- Una oficina en un tercer piso de la Roma: una sola ventana encendida y una jacaranda afuera.
+- Manos que abren con llave la reja de una planta.
+
+## No
+
+- Torres de vidrio, rascacielos fríos, vistas desde un dron.
+- Gente de traje dándose la mano o señalando una pantalla.
+- Robots, cerebros, redes de puntos, cuartos de servidores.
+- Gráficas pintadas: los números van en Geist, no en óleo.
+
+La prueba: si la pintura podría colgarse junto a la panadería de este libro y parecer del mismo pintor y de la misma mañana, sirve.
+
+## Estándares de todo sistema
+
+Diez cosas que todo sistema cumple desde la demo, y que se mantienen en cada módulo y pantalla que se agregue.
+
+1. **Se siente como una app.** · En cualquier aparato, de pie y acostado.
+2. **Solo se mueve lo que debe.** · Nada se desliza de lado ni se recarga con un jalón.
+3. **Usa toda la pantalla.** · Sin espacios muertos; el contenido crece al cerrar la barra.
+4. **Sin zoom por accidente.** · Tampoco al tocar un campo.
+5. **Los errores, en palabras de la persona.** · Qué pasó y cómo se arregla.
+6. **Seguro desde la demo.** · Nada nuevo debilita lo que ya está protegido.
+7. **Entrar, completo.** · Las doce pantallas, funcionando.
+8. **Usuarios.** · Invitar a un colaborador es fácil, rápido y seguro.
+9. **Se instala desde Entrar.** · Con un botón, antes de iniciar sesión.
+10. **Todo es de la misma casa.** · Sin botones muertos ni pantallas a medias.
+
+Del uno al cuatro y el diez se explican en Reglas de UI; el cinco, en Reglas de UX.
+
+## Seguro desde la demo
+
+- Se entra de forma segura.
+- Las rutas privadas están protegidas.
+- Cada quien ve y hace según su rol y sus permisos.
+- Cada empresa y cada sucursal ve solo lo suyo.
+- Los permisos se revisan en el servidor, no solo en la pantalla.
+- Los datos sensibles van protegidos.
+- Las sesiones se manejan de forma segura.
+- La base de datos tiene sus propias reglas de acceso.
+- Lo importante queda en una bitácora: quién, qué y cuándo.
+- Lo crítico se confirma antes de hacerse.
+
+## Entrar, completo
+
+Doce pantallas, todas con la misma tarjeta sobre el mismo óleo. Cambian el título, una línea y el botón.
+
+1. Iniciar sesión
+2. Registro, cuando aplica
+3. Olvidé mi contraseña
+4. Recuperarla por correo
+5. «Te mandamos un correo»
+6. Nueva contraseña
+7. Contraseña actualizada
+8. Verificar el correo
+9. Enlace vencido o inválido
+10. Sesión vencida
+11. Sin acceso
+12. Cerrar sesión
+
+En Entrar hay un botón «Instalar aplicación», antes de iniciar sesión, y otro en Configuración. Reconoce el aparato y el navegador y da los pasos de iPhone, Android o computadora. Si la app ya está instalada, no aparece.
+
+## Usuarios
+
+Todo sistema trae su módulo de usuarios. Se arma con los mismos tipos de vista: una lista, una ficha y un formulario.
+
+- **Las vistas:** usuarios, añadir, invitar, aceptar la invitación, primera contraseña, editar, roles y permisos, invitaciones pendientes, desactivar y reactivar.
+- **Lo que se pide:** nombre completo, correo, teléfono si hace falta, rol, sucursales, permisos y estado de la cuenta.
+- **Las invitaciones vencen,** y se pueden reenviar o cancelar.
+
+1. Quien administra toca «Añadir usuario».
+2. Escribe los datos del colaborador.
+3. Le da su rol, sus permisos y sus sucursales.
+4. El sistema manda una invitación segura.
+5. El colaborador la acepta y pone su contraseña.
+6. Entra solo a lo que le toca.
+
+Antes de construir, se revisa qué ya existe, qué está incompleto y qué falta. Se respeta lo que hay y no se duplica ninguna pieza.
+
+## En resumen
+
+- Consulting es submarca: el logo de Vorta con su apellido.
+- El agente de cada cliente se llama Sofía.
+- Un tablero entregado lleva el logo del cliente arriba y «Hecho por Vorta» chico abajo.
+- Los documentos van en hoja carta, con las ocho familias y sus medidas.
+- Cobranza y contratos viven en Vorta Settings. El óleo de entrada es uno solo, igual para todos, y no se elige.
+- El botón principal es de tinta. Nunca se dice «gratis».
+- Hay opción oscura: cambia el fondo y nada más.
+- Diez estándares valen desde la demo: de la seguridad a la instalación.

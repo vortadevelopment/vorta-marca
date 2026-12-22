@@ -1,0 +1,13 @@
+<!-- Vorta UI · pieza «radios-y-alturas». Rutas de imagen relativas a ui/assets/. -->
+<div class="grid two">
+    <div>
+      <h3>Radios</h3>
+      <div class="radii"><span style="border-radius:6px">6</span><span style="border-radius:10px">10</span><span style="border-radius:16px">16</span><span style="border-radius:20px">20</span><span style="border-radius:999px">Píldora</span></div>
+      <table class="plain"><tbody><tr><td>6 px</td><td>Etiquetas, casillas</td></tr><tr><td>10 px</td><td>Campos, botones cuadrados</td></tr><tr><td>16 px</td><td>Tarjetas</td></tr><tr><td>20 px</td><td>Paneles, hojas, ventanas</td></tr><tr><td>Píldora</td><td>Botones, chips, barras flotantes</td></tr></tbody></table>
+    </div>
+    <div>
+      <h3>Alturas</h3>
+      <div class="levels"><span class="l0">Plano</span><span class="l1">Flota</span><span class="l2">Encima</span><span class="l3">Aurora</span></div>
+      <table class="plain"><tbody><tr><td>Plano</td><td>Solo línea. Casi todo vive aquí.</td></tr><tr><td>Flota</td><td><code>0 8 24 · 8 %</code> Menús, tarjetas que se arrastran.</td></tr><tr><td>Encima</td><td><code>0 18 50 · 12 %</code> Ventanas y paneles.</td></tr><tr><td>Aurora</td><td><code>0 6 18 · azul-morado 22 %</code> Solo lo seleccionado y lo de Sofía.</td></tr></tbody></table>
+    </div>
+  </div>

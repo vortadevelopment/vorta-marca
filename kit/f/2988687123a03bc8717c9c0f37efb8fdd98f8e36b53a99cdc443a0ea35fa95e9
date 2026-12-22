@@ -1,0 +1,12 @@
+<!-- Vorta UI · modulo-cobro. Fragmento: va dentro de <div class="vp-win v-app">. Rutas de imagen relativas a ui/assets/. -->
+<div class="uv-main" data-vista="modulo-cobro">
+        <div class="uv-head"><p class="uv-name">Punto de venta</p><span class="uv-search"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.500"></circle><path d="m16 16 4.500 4.500"></path></svg>Buscar producto</span><span class="vx-i"><img class="vp-star" src="logo/vorta-estrella-color.svg" alt="" width="18" height="18">Tengo una idea</span></div>
+        <div class="mt-pos">
+          <div class="mt-pos-l"><p class="ax-tabs uv-tabs"><b>Todo</b><span>Pan dulce</span><span>Bebidas</span><span>Temporada</span></p>
+            <div class="mt-teclas"><p class="mt-tecla on"><img src="img/prod-concha.webp" alt="" width="900" height="900"><b>Concha de vainilla</b><em>$18.00</em><i>2</i></p><p class="mt-tecla"><img src="img/prod-cuernito.webp" alt="" width="900" height="900"><b>Cuernito</b><em>$16.00</em></p><p class="mt-tecla"><img src="img/prod-pan-de-muerto.webp" alt="" width="900" height="900"><b>Pan de muerto</b><em>$32.00</em></p><p class="mt-tecla"><img src="img/prod-rosca.webp" alt="" width="900" height="900"><b>Rosca chica</b><em>$140.00</em></p><p class="mt-tecla on"><img src="img/prod-cafe-de-olla.webp" alt="" width="900" height="900"><b>Café de olla</b><em>$28.00</em><i>1</i></p><p class="mt-tecla"><img src="img/prod-cafe.webp" alt="" width="900" height="900"><b>Café para llevar</b><em>$30.00</em></p></div></div>
+          <div class="mt-ticket"><p class="mt-cap">Ticket · 3 artículos</p>
+            <ul class="mt-lines"><li><b>2</b><span>Concha de vainilla</span><em>$36.00</em></li><li><b>1</b><span>Café de olla</span><em>$28.00</em></li></ul>
+            <p class="mt-total" data-ticket="" role="button" tabindex="0" aria-label="Ver el ticket"><span>Total</span><b>$64.00</b></p>
+            <span class="btn-aurora mt-pay">Cobrar $64.00</span></div>
+        </div>
+      </div>

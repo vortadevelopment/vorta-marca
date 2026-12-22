@@ -1,0 +1,7 @@
+<!-- Vorta UI · pieza «banners». Rutas de imagen relativas a ui/assets/. -->
+<div class="banners">
+    <div class="banner b-white"><img class="b-art arc" src="pinceladas/arco.webp" alt=""><div class="b-text"><h3 class="serif">Termina de preparar tu negocio.</h3><p>Te faltan dos pasos para empezar a vender.</p><p class="b-actions"><span class="btn-glass">Continuar</span><span class="b-link">Ahora no</span></p></div></div>
+    <div class="banner b-lino"><img class="b-art dabs" src="pinceladas/toques.webp" alt=""><div class="b-text"><h3 class="serif">Sofía tiene tres ideas para tu semana.<img class="under" src="pinceladas/linea.webp" alt=""></h3><p class="b-actions"><span class="btn-glass">Verlas</span></p></div></div>
+    <div class="banner b-sky"><div class="b-text"><h3 class="serif">Feliz Navidad, Lupita.</h3><p>Gracias por abrir todos los días.</p><p class="b-actions"><span class="glass g-btn sm">Ver mi año</span></p></div></div>
+    <div class="banner b-slim"><img class="b-dot" src="pinceladas/chica.webp" alt=""><p><b>Hay una actualización lista.</b> Se instala al cerrar la app.</p><span class="b-link">Entendido</span></div>
+  </div>

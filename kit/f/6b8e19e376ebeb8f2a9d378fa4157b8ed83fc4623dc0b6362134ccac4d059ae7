@@ -1,0 +1,12 @@
+<!-- Vorta UI · pieza «piezas». Rutas de imagen relativas a ui/assets/. -->
+<div class="demo">
+      <p class="serif greet">Buenos días, Lupita.</p>
+      <div class="demo-row"><span class="btn-aurora">Guardar</span><span class="btn-glass">Vista previa</span><span class="btn-plain">Cancelar</span></div>
+      <div class="demo-row"><span class="pill ok">Listo</span><span class="pill warn">Por surtir</span><span class="pill err">Agotado</span></div>
+      <label class="field"><span>Nombre del producto</span><input type="text" value="Concha de vainilla" aria-label="Nombre del producto"></label>
+      <label class="field stroke-field"><span>Precio</span><input type="text" placeholder="$0" aria-describedby="demo-precio-ayuda"><span class="hint">Escribe el precio para guardar.</span></label>
+      <div class="demo-card ring"><div><b>Concha de vainilla</b><small>48 en existencia · seleccionado</small></div><strong>$18</strong></div>
+      <p class="sy-note"><span class="av"><img src="logo/vorta-estrella-blanco.svg" alt=""></span><span>Te quedan 3 kg de café. ¿Pido más para el viernes?</span></p>
+      <div class="sy-empty"><img src="img/oleo-mini-libreta.webp" alt=""><p><b class="serif">Aún no hay notas.</b>Lo que apuntes de un cliente aparece aquí.</p></div>
+      <p class="note">Nombres y datos de muestra. Toca el campo para ver el foco.</p>
+    </div>

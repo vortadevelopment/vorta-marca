@@ -1,0 +1,66 @@
+# Guía · Hacer una imagen
+
+Para un óleo, una pincelada, una foto documental, una foto de producto o de merch, hecha con IA o encargada.
+
+## Antes de pedirla
+
+Lee, completos: `resumen.md`, `reglas/24-imagenes-ia.md`, `reglas/09-oleos.md` y `reglas/10-foto-video.md`. Todos los prompts que ya funcionaron están en `archivos/prompts.md`: se parte de ahí, no de cero.
+
+Primero revisa si ya existe. En `archivos/img/` hay óleos de amanecer, bodegones chicos y óleos de temporada; en `archivos/pinceladas/`, las seis pinceladas con fondo transparente. Lo que ya está aprobado se usa antes que generar algo nuevo.
+
+## Solo óleos de Vorta
+
+- **Primero, los que ya existen.** Están en `archivos/img/` y `archivos/pinceladas/`.
+- **Uno nuevo sale de la misma mano.** Se pinta con la receta de `reglas/24-imagenes-ia.md` y con un óleo aprobado adjunto como referencia. Sin referencia no se genera. Si junto a los aprobados se nota otra mano, no se entrega.
+- **Ninguno de fuera.** Ni banco de imágenes, ni pintura de otro autor, ni acuarela, ilustración o 3D en su lugar, ni una foto con filtro de óleo.
+- **Para un sistema no se genera un óleo.** Van los del kit, tal cual (`guias/ui.md`, «El óleo de cada módulo»). Si falta uno, va el más cercano y se le dice a la persona que el nuevo se pinta una sola vez y entra al kit para todos. La excepción es el producto sin foto.
+
+## Todo pedido lleva cuatro partes, en este orden
+
+1. **Referencia.** Adjunta siempre un óleo ya aprobado de `archivos/img/`. Es lo que mantiene la misma mano.
+2. **Estilo.** Óleo con espátula, pasta gruesa, surcos a la vista. La hora de abrir: cielo azul y violeta afuera, luz cálida adentro.
+3. **Escena.** Un negocio real, un oficio, manos. Una sola acción. Personas de espaldas o de lejos.
+4. **Lo que no.** Sin texto, sin logos, sin marco. Fondo blanco limpio alrededor.
+
+## Cuánta pintura
+
+| Qué | Cuándo |
+| --- | --- |
+| Pincelada | Siempre. Es el detalle de todos los días. |
+| Bodegón chico | A veces. Un objeto del negocio, con mucho blanco, para pantallas vacías. |
+| Escena completa | Casi nunca. Una campaña, la portada de un video, una fecha, la portada del sitio. |
+
+Dentro del sistema, una sola pincelada por vista. Nunca detrás de un texto.
+
+## Funciona
+
+- México de ciudad, como la colonia Roma: edificios de tres o cuatro pisos con balcones de herrería, jacarandas, banqueta y asfalto.
+- De azul a violeta a durazno y ámbar, en ese orden. Bordes sueltos que se deshacen en el blanco.
+- Una sola acción por imagen.
+- La escena en inglés; los detalles locales con su nombre: conchas, papel picado, cempasúchil.
+- Imagen fija primero. Para animar, se parte de un cuadro ya aprobado.
+
+## Se rechaza
+
+- Pueblo o rancho: calles empedradas, tejas de barro, adobe.
+- Caos: recibos volando, burbujas de chat flotando, escenas surreales.
+- Sofía como robot o personaje. Es una luz y una pantalla.
+- Caras de cera, sonrisas de catálogo, todo dorado sin el cielo azul y violeta.
+- Letreros con letras inventadas.
+- Para Consulting: torres de vidrio, gente de traje dándose la mano, robots, cerebros, cuartos de servidores, gráficas pintadas.
+
+## El logo y el texto nunca los dibuja la IA
+
+Se ponen encima, después, desde `archivos/logo/` y con las letras de `archivos/fonts/`. En un mock-up (una taza, una lona, una pantalla) el arte es el archivo real compuesto sobre la foto.
+
+## Producto sin foto
+
+Si un producto del punto de venta no tiene foto, se pinta al óleo: un solo objeto, al centro, sobre blanco, cuadrado, con luz cálida y sombra azul y violeta. La foto del cliente siempre manda. No se inventan marcas, etiquetas ni empaques. Si el nombre no dice qué es, no se pinta nada. El prompt está en `reglas/24-imagenes-ia.md`.
+
+## Con la skill de Vorta
+
+La skill de Vorta para Claude trae los óleos aprobados con su índice, saca el que se elija como referencia para adjuntarlo al pedido, y pone el logo y el texto encima de la imagen terminada. Si la conversación no tiene con qué generar imágenes, entrega la referencia y el pedido listo para pegar. Los pasos están en la hoja «Hacer una imagen» de la skill.
+
+## Lo que se entrega
+
+La imagen, el pedido completo que la produjo (para repetirla) y la revisión de `guias/revisar.md` hecha.

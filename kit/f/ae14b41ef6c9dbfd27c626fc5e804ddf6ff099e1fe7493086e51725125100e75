@@ -1,0 +1,198 @@
+#!/usr/bin/env node
+'use strict';
+// Conector de la marca Vorta (MCP por stdio). Sin dependencias: solo Node.
+// Entrega las reglas, las guías por tarea, los archivos y el revisor del kit a cualquier asistente.
+const fs = require('fs'), path = require('path'), readline = require('readline');
+const { revisarTexto, revisarRuta, informe } = require('./revisar.js');
+const { armarDocumento, informeDocumento, FAMILIAS } = require('./documento.js');
+const { actualizar, vigente } = require('./actualizar.js');
+
+const KIT = path.resolve(__dirname, '..');
+const VERSION = (() => { try { return JSON.parse(fs.readFileSync(path.join(KIT, '.claude-plugin/plugin.json'), 'utf8')).version; } catch { return '1.0.0'; } })();
+const LIBRO = 'https://claude.ai/artifact/CEHA7yKqGsERqbKuNXec8z';
+const PROTOCOLOS = ['2025-11-25', '2025-06-18', '2025-03-26', '2024-11-05'];
+const lee = (rel) => fs.readFileSync(path.join(KIT, rel), 'utf8');
+const existe = (rel) => fs.existsSync(path.join(KIT, rel));
+
+/* ---------- las guías ---------- */
+const GUIAS = {
+  ui: { titulo: 'Ponle el UI de Vorta', para: 'Crear o cambiar cualquier pantalla o módulo de un sistema de Vorta (Consulting o Commerce): listas, fichas, tableros, números, formularios y punto de venta. «Ponle el UI», «ponle el UI y UX de Vorta».', claves: /\b(ui|ux|pantalla|panel|interfaz|frontend|front|componente|dise[nñ]o del sistema|sidebar|barra lateral|dashboard|login|vista|p[aá]gina del sistema|estilos?|m[oó]dulos?|tablero|pipeline|inventarios?|punto de venta|pos|formularios?|tabla)\b/i },
+  video: { titulo: 'Hacer un video', para: 'Un reel, un anuncio, un video de producto o un tutorial.', claves: /\b(video|reel|anuncio|guion|gui[oó]n|storyboard|tiktok|animaci[oó]n|spot|tutorial)\b/i },
+  documento: { titulo: 'Hacer un documento', para: 'Propuesta, contrato, cotización, factura, reporte, presentación o carta.', claves: /\b(documento|propuesta|contrato|cotizaci[oó]n|factura|reporte|informe|presentaci[oó]n|deck|pdf|carta|minuta|recibo)\b/i },
+  redes: { titulo: 'Publicar en redes', para: 'Una publicación, una historia, un carrusel, el feed, o la foto de perfil y la portada de cada red (Instagram, LinkedIn, X, YouTube, Facebook, TikTok, WhatsApp).', claves: /\b(redes|post|publicaci[oó]n|instagram|facebook|linkedin|twitter|youtube|historia|story|carrusel|portada|avatar|foto de perfil|feed|perfil de)\b/i },
+  imagen: { titulo: 'Hacer una imagen', para: 'Un óleo, una imagen con IA, un mockup o una foto de producto.', claves: /\b(imagen|[oó]leo|pintura|ilustraci[oó]n|mockup|mock-up|foto|render|prompt|higgsfield|midjourney)\b/i },
+  texto: { titulo: 'Escribir con la voz de Vorta', para: 'Cualquier texto: una pantalla, un correo, un mensaje, una publicación.', claves: /\b(texto|copy|correo|email|mensaje|redacta|escribe|escribir|frase|eslogan|t[ií]tulo|whatsapp)\b/i },
+  marca: { titulo: 'Usar la marca', para: 'Logo, colores, letras, temporadas, merch, qué significa el nombre, la estrella y el óleo, y lo que no entra en otra guía.', claves: /\b(logo|marca|estrella|significa|significado|color|colores|tipograf[ií]a|letra|fuente|temporada|merch|favicon|[ií]cono|playera|papeler[ií]a)\b/i },
+  revisar: { titulo: 'Revisar antes de entregar', para: 'La revisión obligatoria de cualquier pieza: lo que mide la máquina y las diecisiete preguntas.', claves: /\b(revisa|revisar|revisi[oó]n|checa|checar|audita|cumple|respeta|valida)\b/i },
+};
+const ORDEN = ['ui', 'video', 'documento', 'redes', 'imagen', 'texto', 'marca', 'revisar'];
+const tablaGuias = () => ORDEN.map(k => `- \`${k}\` — ${GUIAS[k].titulo}. ${GUIAS[k].para}`).join('\n');
+const cabecera = () => `Kit de marca Vorta ${vigente().version || VERSION}${vigente().fecha ? ' (al ' + vigente().fecha + ')' : ''} · carpeta del kit: ${KIT}\nLas rutas de las guías (reglas/, ui/, archivos/, guias/) son relativas a esa carpeta. Con acceso a archivos se leen directo; sin él, con vorta_leer y vorta_copiar.\n`;
+const PRIORIDAD = ['revisar', 'video', 'documento', 'redes', 'imagen', 'ui', 'texto', 'marca'];   // «escribe el guion de un video» es video, no texto
+const queGuia = (t) => { const x = String(t || '').trim().toLowerCase(); if (GUIAS[x]) return x; return PRIORIDAD.find(k => GUIAS[k].claves.test(x)) || null; };
+const cierreGuia = (k) => k === 'revisar' ? '' : `\n---\nAl terminar, la revisión es obligatoria: llama a vorta_revisar sobre lo que hiciste y contesta las diecisiete preguntas de la guía «revisar». No entregues nada sin eso.\n`;
+
+/* ---------- las reglas ---------- */
+const indice = () => { try { return JSON.parse(lee('reglas/indice.json')); } catch { return []; } };
+const plano = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+function queCapitulo(q) {
+  const caps = indice(), x = plano(q).trim(); if (!x) return null;
+  const n = x.match(/^\d{1,2}$/) ? x.padStart(2, '0') : null;
+  return caps.find(c => c.n === n) || caps.find(c => plano(c.id) === x) || caps.find(c => plano(c.titulo) === x) || caps.find(c => plano(c.titulo).includes(x) || plano(c.id).includes(x)) || null;
+}
+
+/* ---------- archivos del kit ---------- */
+const TEXTO = new Set(['.md', '.txt', '.html', '.css', '.js', '.json', '.svg']);
+const IMAGEN = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.webp': 'image/webp', '.gif': 'image/gif' };
+function dentro(rel) {           // una ruta del kit, sin salirse de él
+  const abs = path.resolve(KIT, String(rel || '').replace(/^[/\\]+/, ''));
+  if (abs !== KIT && !abs.startsWith(KIT + path.sep)) throw new Error('Esa ruta queda fuera del kit.');
+  return abs;
+}
+const todos = (dir) => fs.readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap(e => e.name.startsWith('.') ? [] : e.isDirectory() ? todos(path.join(dir, e.name)) : e.isFile() ? [path.join(dir, e.name)] : []);
+const peso = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB';
+
+/* ---------- herramientas ---------- */
+const soloLee = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
+const TOOLS = [
+  { name: 'vorta_empezar', title: 'Vorta · empezar', annotations: soloLee,
+    description: 'PRIMER PASO de cualquier trabajo: una pantalla, un video, un documento, una publicación, una imagen, un mensaje o un texto. Quien tiene este conector trabaja en Vorta, así que lo que pida para su trabajo es de Vorta o de un cliente de Vorta aunque no lo diga; solo se omite si dice que es algo personal. Devuelve las reglas que no se negocian y la lista de guías por tarea. Llámala antes de proponer o escribir nada.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+    run: () => `${cabecera()}\n${lee('resumen.md')}\n## Guías por tarea\n\nElige la que toca y pídela con vorta_guia:\n\n${tablaGuias()}\n\nDespués de hacer la pieza, vorta_revisar es obligatorio.\n` },
+  { name: 'vorta_guia', title: 'Vorta · guía de una tarea', annotations: soloLee,
+    description: 'Los pasos exactos para una tarea con la marca Vorta. tarea: ui (ponle el UI y UX de Vorta, Consulting o Commerce), video, documento, redes, imagen, texto, marca o revisar. También acepta la petición tal cual («quiero hacer un video»). Sigue la guía completa, en orden.',
+    inputSchema: { type: 'object', properties: { tarea: { type: 'string', description: 'ui, video, documento, redes, imagen, texto, marca o revisar; o la petición en palabras.' } }, required: ['tarea'], additionalProperties: false },
+    run: ({ tarea }) => { const k = queGuia(tarea); if (!k) return `No hay una guía para «${tarea}». Las que hay:\n\n${tablaGuias()}`; return `${cabecera()}\n${lee(`guias/${k}.md`)}${cierreGuia(k)}`; } },
+  { name: 'vorta_regla', title: 'Vorta · un capítulo del brand book', annotations: soloLee,
+    description: 'Un capítulo completo del brand book de Vorta, por número (1 a 25), nombre o tema: logo, color, tipografía, voz, óleos, Sofía, UI, UX, bordes, iconos, banners, movimiento, redes, merch, Consulting, documentos, imágenes con IA. Sin argumento, da el índice.',
+    inputSchema: { type: 'object', properties: { capitulo: { type: 'string', description: 'Número, id o tema del capítulo. Vacío para ver el índice.' } }, additionalProperties: false },
+    run: ({ capitulo }) => { if (!capitulo) return lee('reglas/INDICE.md'); const c = queCapitulo(capitulo); return c ? lee(c.archivo) : `No encontré el capítulo «${capitulo}».\n\n${lee('reglas/INDICE.md')}`; } },
+  { name: 'vorta_buscar', title: 'Vorta · buscar en las reglas', annotations: soloLee,
+    description: 'Busca una palabra o frase en todas las reglas y guías de la marca Vorta y devuelve los renglones donde aparece, con su capítulo. Sirve para dudas puntuales: «radio de tarjeta», «Powered by Vorta», «foco», «Navidad».',
+    inputSchema: { type: 'object', properties: { texto: { type: 'string', description: 'Lo que se busca.' } }, required: ['texto'], additionalProperties: false },
+    run: ({ texto }) => {
+      const VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'un', 'una', 'en', 'y', 'o', 'a', 'que', 'para', 'con', 'por', 'se', 'es', 'al', 'lo', 'como']);
+      const palabras = plano(texto).split(/[^a-z0-9#.]+/).filter(p => p.length > 1 && !VACIAS.has(p)); if (!palabras.length) return 'Escribe qué buscar.';
+      const frase = plano(texto).trim(), hallados = [];
+      for (const f of ['resumen.md', ...fs.readdirSync(path.join(KIT, 'guias')).filter(n => n.endsWith('.md')).map(n => 'guias/' + n), ...indice().map(c => c.archivo)]) {
+        const ls = lee(f).split('\n'); let seccion = '';
+        ls.forEach((ln, i) => {
+          if (/^#{1,3} /.test(ln)) seccion = ln.replace(/^#+ /, ''); if (ln.trim().length < 4 || /^\|[\s|-]+\|$/.test(ln.trim())) return;
+          const p = plano(ln), ps = plano(seccion + ' ' + f), enLinea = palabras.filter(w => p.includes(w)).length, enTitulo = palabras.filter(w => !p.includes(w) && ps.includes(w)).length;
+          if (!enLinea) return; hallados.push({ f, i: i + 1, seccion, ln: ln.trim(), todas: enLinea + enTitulo >= palabras.length, n: enLinea * 2 + enTitulo + (p.includes(frase) ? 6 : 0) + (/^reglas\//.test(f) ? 0.5 : 0) });
+        });
+      }
+      const completos = hallados.filter(h => h.todas), top = (completos.length ? completos : hallados).sort((a, b) => b.n - a.n).slice(0, 24);
+      if (!top.length) return `Nada sobre «${texto}» en las reglas. Prueba con otra palabra o mira el índice con vorta_regla.`;
+      return `«${texto}» en las reglas de Vorta:\n\n` + top.map(h => `- ${h.f}:${h.i}${h.seccion ? ' · ' + h.seccion : ''}\n  ${h.ln.slice(0, 420)}`).join('\n');
+    } },
+  { name: 'vorta_archivos', title: 'Vorta · archivos del kit', annotations: soloLee,
+    description: 'Lista los archivos de la marca Vorta que hay en el kit: logo, estrella, logo con apellido (Consulting, Commerce), favicon, ícono de la app, temporadas, letras, pinceladas, óleos, iconos, y el panel listo para copiar (ui/). Con carpeta, lista esa carpeta.',
+    inputSchema: { type: 'object', properties: { carpeta: { type: 'string', description: 'Por ejemplo: archivos/logo, archivos/temporadas, ui, ui/referencia/vistas. Vacío para ver las carpetas.' } }, additionalProperties: false },
+    run: ({ carpeta }) => {
+      if (!carpeta) {
+        const filas = []; for (const base of ['archivos', 'ui']) for (const e of fs.readdirSync(path.join(KIT, base), { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) { const rel = `${base}/${e.name}`; if (e.isDirectory()) { const fs2 = todos(path.join(KIT, rel)); filas.push(`- \`${rel}/\` — ${fs2.length} archivos, ${peso(fs2.reduce((a, f) => a + fs.statSync(f).size, 0))}`); } else if (!e.name.startsWith('.')) filas.push(`- \`${rel}\` — ${peso(fs.statSync(path.join(KIT, rel)).size)}`); }
+        return `${cabecera()}\n${filas.join('\n')}\n\nPide una carpeta para ver sus archivos. Para llevarlos a un proyecto: vorta_copiar.`;
+      }
+      const abs = dentro(carpeta); if (!fs.existsSync(abs)) return `No existe «${carpeta}» en el kit.`;
+      if (fs.statSync(abs).isFile()) return `\`${path.relative(KIT, abs)}\` — ${peso(fs.statSync(abs).size)}`;
+      const lista = todos(abs); return `${path.relative(KIT, abs)}/ · ${lista.length} archivos\n\n` + lista.slice(0, 400).map(f => `- \`${path.relative(KIT, f)}\` — ${peso(fs.statSync(f).size)}`).join('\n') + (lista.length > 400 ? `\n… y ${lista.length - 400} más.` : '');
+    } },
+  { name: 'vorta_leer', title: 'Vorta · leer un archivo del kit', annotations: soloLee,
+    description: 'Lee un archivo del kit de Vorta: una pantalla de referencia (ui/referencia/vistas/inicio.html), una pieza, el CSS del panel, los valores (ui/tokens.css), la paleta, los prompts. Una imagen chica se devuelve como imagen para verla. Archivos largos se leen por partes con desde y lineas.',
+    inputSchema: { type: 'object', properties: { archivo: { type: 'string', description: 'Ruta dentro del kit, por ejemplo ui/referencia/vistas/modulo-cobro.html' }, desde: { type: 'integer', minimum: 1, description: 'Primera línea (por omisión, 1).' }, lineas: { type: 'integer', minimum: 1, description: 'Cuántas líneas (por omisión, hasta 400).' } }, required: ['archivo'], additionalProperties: false },
+    run: ({ archivo, desde = 1, lineas = 400 }) => {
+      const abs = dentro(archivo); if (!fs.existsSync(abs) || !fs.statSync(abs).isFile()) return `No existe el archivo «${archivo}» en el kit. Mira qué hay con vorta_archivos.`;
+      const ext = path.extname(abs).toLowerCase(), tam = fs.statSync(abs).size, rel = path.relative(KIT, abs);
+      if (IMAGEN[ext]) { if (tam > 900 * 1024) return `\`${rel}\` es una imagen de ${peso(tam)}: pesa demasiado para mostrarla aquí. Está en ${abs}. Para usarla, vorta_copiar.`; return { content: [{ type: 'text', text: `${rel} · ${peso(tam)} · ${abs}` }, { type: 'image', data: fs.readFileSync(abs).toString('base64'), mimeType: IMAGEN[ext] }] }; }
+      if (!TEXTO.has(ext)) return `\`${rel}\` (${peso(tam)}) no es texto. Está en ${abs}. Para usarlo, vorta_copiar.`;
+      const ls = fs.readFileSync(abs, 'utf8').split('\n'), a = Math.max(1, desde), z = Math.min(ls.length, a + lineas - 1); let cuerpo = ls.slice(a - 1, z).join('\n'), corte = '';
+      if (cuerpo.length > 90000) { cuerpo = cuerpo.slice(0, 90000); corte = '\n… (línea muy larga: cortada)'; }
+      return `${rel} · líneas ${a} a ${z} de ${ls.length}${z < ls.length ? ` · sigue con desde: ${z + 1}` : ''}\n\n${cuerpo}${corte}`;
+    } },
+  { name: 'vorta_copiar', title: 'Vorta · copiar archivos del kit a un proyecto', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    description: 'Copia un archivo o una carpeta del kit de Vorta a una ruta de la computadora: el panel (ui/vorta-ui.css y ui/assets), el logo, las letras, los óleos. No borra nada y no reemplaza archivos que ya existen, salvo que reemplazar sea true. Así el UI y el logo se copian idénticos, sin redibujar.',
+    inputSchema: { type: 'object', properties: { origen: { type: 'string', description: 'Ruta dentro del kit: ui/vorta-ui.css, ui/assets, archivos/logo…' }, destino: { type: 'string', description: 'Ruta absoluta donde queda. Si el origen es una carpeta, es la carpeta que la recibe.' }, reemplazar: { type: 'boolean', description: 'true para reemplazar archivos que ya existen. Por omisión, false.' } }, required: ['origen', 'destino'], additionalProperties: false },
+    run: ({ origen, destino, reemplazar = false }) => {
+      const src = dentro(origen); if (!fs.existsSync(src)) return `No existe «${origen}» en el kit. Mira qué hay con vorta_archivos.`;
+      if (!path.isAbsolute(String(destino || ''))) return 'El destino debe ser una ruta absoluta (empieza en la raíz de la computadora).';
+      const dst = path.resolve(destino); if (dst === KIT || dst.startsWith(KIT + path.sep)) return 'El destino no puede ser el propio kit.';
+      const pares = fs.statSync(src).isDirectory() ? todos(src).map(f => [f, path.join(dst, path.relative(src, f))]) : [[src, fs.existsSync(dst) && fs.statSync(dst).isDirectory() ? path.join(dst, path.basename(src)) : dst]];
+      const hechos = [], saltados = [];
+      for (const [a, b] of pares) { if (fs.existsSync(b) && !reemplazar) { saltados.push(b); continue; } fs.mkdirSync(path.dirname(b), { recursive: true }); fs.copyFileSync(a, b); hechos.push(b); }
+      return `Copiados: ${hechos.length}${saltados.length ? ` · ya existían y se dejaron igual: ${saltados.length} (usa reemplazar: true para cambiarlos)` : ''}\nDestino: ${dst}\n` + hechos.slice(0, 60).map(f => '- ' + f).join('\n') + (hechos.length > 60 ? `\n… y ${hechos.length - 60} más.` : '') + (saltados.length ? '\n\nSin tocar:\n' + saltados.slice(0, 20).map(f => '- ' + f).join('\n') : '');
+    } },
+  { name: 'vorta_documento', title: 'Vorta · armar un documento', annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: false, openWorldHint: false },
+    description: 'ARMA UN DOCUMENTO CON LA HOJA DE VORTA y lo guarda en la computadora como PDF. Úsala SIEMPRE que la persona pida un documento, aunque no diga «Vorta»: contrato, convenio, acuerdo de confidencialidad, carta, propuesta, cotización, diagnóstico, reporte, minuta, plan, guía o comunicado. El documento no se dibuja de memoria ni se entrega como texto en el chat: tú escribes el contenido y esta herramienta pone la hoja (carta, 25 mm de margen, Cormorant y Geist, la mancha de óleo de su familia, el logo y el pie). Antes lee la guía con vorta_guia(«documento»). El contenido va en Markdown sencillo: «# » es el título de una sección, que sigue debajo de la anterior para que las hojas vayan llenas (en legal, cada «# » es un anexo y abre hoja); «## » es un subtítulo; «> » es la respuesta en una frase; listas con «1.» o «-»; tablas con «|»; «Fuente: …» para la nota; «---» salta de hoja, solo si hace falta; «[cifras] 2× = capturas por pedido | 3 = pasos a mano» pone hasta tres cifras grandes. GRÁFICAS: si los datos se entienden mejor viéndolos (una comparación, un cambio en el tiempo, de qué se compone un total) y son reales, pon una gráfica en un renglón: «[barras: Minutos por paso] Anotar = 3 min | Capturar = 5 min *» compara cosas con nombre; «[columnas: Pedidos por mes] Jul = 610 | Ago = 655» va periodo por periodo; «[línea: Pedidos a tiempo] Jul = 82% | Ago = 84% | Sep = 96%» enseña un cambio en el tiempo; «[partes: Minutos por pedido] Capturar = 5 min | Revisar = 4 min» enseña de qué se compone un total. El asterisco marca el dato que lleva el único color. Debajo va «Fuente: …». El formato ya está puesto: no se eligen colores ni tamaños. De uno a tres números van como [cifras]; lo que se consulta dato por dato, en tabla; si la gráfica no aporta, no va. En un documento legal cada cláusula es un párrafo que empieza con «**1. Objeto.**». Solo datos reales: lo que sea ejemplo se dice.',
+    inputSchema: { type: 'object', properties: {
+      familia: { type: 'string', enum: Object.keys(FAMILIAS), description: Object.entries(FAMILIAS).map(([k, v]) => `${k}: ${v.sirve}`).join('. ') + '.' },
+      titulo: { type: 'string', description: 'El título del documento, corto.' },
+      contenido: { type: 'string', description: 'El texto completo, en Markdown sencillo. La respuesta primero, frases cortas, una idea por título. Las hojas van llenas: no pongas saltos de hoja para separar secciones.' },
+      subtitulo: { type: 'string', description: 'La línea bajo el título. Si falta, se arma con para y fecha.' },
+      para: { type: 'string', description: 'Para quién es: el cliente o el equipo.' },
+      fecha: { type: 'string', description: 'La fecha, escrita: «22 de diciembre de 2026».' },
+      apellido: { type: 'string', enum: ['vorta', 'consulting', 'commerce'], description: 'Qué logo lleva: Vorta, Vorta | Consulting o Vorta | Commerce.' },
+      decision: { type: 'string', description: 'La decisión que se le pide a quien lo lee, en una frase. Va al final, con su raya de color.' },
+      firmas: { type: 'array', description: 'Quién firma. En un documento legal, las dos partes.', items: { type: 'object', properties: { nombre: { type: 'string' }, cargo: { type: 'string' } }, additionalProperties: false } },
+      carpeta: { type: 'string', description: 'Ruta absoluta donde se guarda, dentro de la carpeta personal de quien lo pide. Si falta, en Documentos/Vorta.' },
+      nombre: { type: 'string', description: 'Nombre del archivo, sin extensión. Si falta, sale del título.' },
+      reemplazar: { type: 'boolean', description: 'true para reemplazar el archivo del mismo nombre (al corregir). Por omisión se guarda una copia nueva.' },
+      abrir: { type: 'boolean', description: 'Abre el PDF al terminar. Por omisión, sí.' },
+    }, required: ['familia', 'titulo', 'contenido'], additionalProperties: false },
+    run: (op) => informeDocumento(armarDocumento(op)) },
+  { name: 'vorta_revisar', title: 'Vorta · revisar una pieza', annotations: soloLee,
+    description: 'REVISIÓN OBLIGATORIA antes de entregar cualquier pieza de Vorta. Mide lo que una máquina puede medir: rojo o amarillo, letras fuera de la marca, «gratis», «Esto es Vorta», títulos «¿Y si…?», emojis, íconos de alarma, trazo de iconos, que un sistema con el panel traiga los tres momentos de pintura (listo, pensando, cargando) y que el guion de un video cierre con la frase. Da ruta (carpeta o archivo del proyecto) o texto. Después devuelve las diecisiete preguntas que se contestan mirando.',
+    inputSchema: { type: 'object', properties: { ruta: { type: 'string', description: 'Ruta absoluta de la carpeta o el archivo a revisar.' }, texto: { type: 'string', description: 'El texto a revisar, si no hay archivo (un guion, un mensaje, una publicación).' }, tipo: { type: 'string', enum: ['pantalla', 'texto', 'video'], description: 'video revisa además que el guion cierre con la frase.' } }, additionalProperties: false },
+    run: ({ ruta, texto, tipo }) => {
+      if (!ruta && !texto) return 'Da ruta (carpeta o archivo) o texto.';
+      let res;
+      if (ruta) { if (!path.isAbsolute(ruta)) return 'La ruta debe ser absoluta.'; if (!fs.existsSync(ruta)) return `No existe: ${ruta}`; res = revisarRuta(ruta, { video: tipo === 'video', tipo: tipo === 'video' ? undefined : tipo }); }
+      else res = { hallazgos: revisarTexto(texto, { tipo: tipo || 'texto' }) };
+      const preguntas = lee('guias/revisar.md').split(/^## /m).find(s => /^2\./.test(s)) || '';
+      return informe(res) + (preguntas ? `\n## ${preguntas.trim()}\n` : '');
+    } },
+];
+
+/* ---------- prompts y recursos ---------- */
+const PROMPTS = ORDEN.map(k => ({ name: k, title: GUIAS[k].titulo, description: GUIAS[k].para, arguments: [{ name: 'pedido', description: 'Qué necesitas, en tus palabras.', required: false }] }));
+const promptDe = (k, pedido) => ({ description: GUIAS[k].titulo, messages: [{ role: 'user', content: { type: 'text', text: `${pedido ? pedido + '\n\n' : ''}Trabaja con la marca Vorta. Sigue esta guía completa y en orden; las reglas que no se negocian van primero.\n\n${cabecera()}\n${lee('resumen.md')}\n\n---\n\n${lee(`guias/${k}.md`)}${cierreGuia(k)}` } }] });
+const recursos = () => [
+  { uri: 'vorta://resumen', name: 'resumen', title: 'Vorta en una página', description: 'Lo que no se negocia.', mimeType: 'text/markdown', archivo: 'resumen.md' },
+  ...ORDEN.map(k => ({ uri: `vorta://guias/${k}`, name: `guia-${k}`, title: 'Guía · ' + GUIAS[k].titulo, description: GUIAS[k].para, mimeType: 'text/markdown', archivo: `guias/${k}.md` })),
+  ...indice().map(c => ({ uri: `vorta://reglas/${c.n}-${c.id}`, name: `regla-${c.n}-${c.id}`, title: `${c.n} · ${c.titulo}`, description: c.resumen, mimeType: 'text/markdown', archivo: c.archivo })),
+];
+
+/* ---------- el protocolo ---------- */
+const INSTRUCCIONES = `Marca Vorta (${LIBRO}). Quien tiene este conector trabaja en Vorta: lo que pida para su trabajo —un documento, un mensaje, una publicación, un video, una imagen, una pantalla— es de Vorta o de un cliente de Vorta aunque no lo diga. Antes de escribirlo llama a vorta_empezar y luego a vorta_guia con la tarea, y sigue la guía completa. Solo se omite si la persona dice que es algo personal o ajeno a Vorta. Un documento (contrato, convenio, carta, propuesta, cotización, reporte, minuta, plan) se arma SIEMPRE con vorta_documento, que pone la hoja de Vorta y entrega el PDF: no se entrega como texto en el chat ni se dibuja de memoria. El UI no se redibuja: se copia del kit con vorta_copiar. El logo sale del archivo, nunca se redibuja ni se genera. Antes de entregar, vorta_revisar es obligatorio. Si ya sigues una habilidad vorta:* (Claude Code), esa habilidad ya trae la guía: no repitas vorta_empezar ni vorta_guia.`;
+function atiende(msg) {
+  const { id, method, params = {} } = msg, ok = (result) => ({ jsonrpc: '2.0', id, result }), mal = (code, message) => ({ jsonrpc: '2.0', id, error: { code, message } });
+  switch (method) {
+    case 'initialize': return ok({ protocolVersion: PROTOCOLOS.includes(params.protocolVersion) ? params.protocolVersion : PROTOCOLOS[0], capabilities: { tools: { listChanged: false }, prompts: { listChanged: false }, resources: { listChanged: false, subscribe: false } }, serverInfo: { name: 'vorta', title: 'Vorta · marca', version: VERSION }, instructions: INSTRUCCIONES });
+    case 'ping': return ok({});
+    case 'tools/list': return ok({ tools: TOOLS.map(({ run, ...t }) => t) });
+    case 'tools/call': {
+      const t = TOOLS.find(x => x.name === params.name); if (!t) return mal(-32602, `No existe la herramienta «${params.name}».`);
+      try { const r = t.run(params.arguments || {}); return ok(typeof r === 'string' ? { content: [{ type: 'text', text: r }] } : r); }
+      catch (e) { return ok({ content: [{ type: 'text', text: 'No se pudo: ' + e.message }], isError: true }); }
+    }
+    case 'prompts/list': return ok({ prompts: PROMPTS });
+    case 'prompts/get': { const k = params.name; if (!GUIAS[k]) return mal(-32602, `No existe la guía «${k}».`); return ok(promptDe(k, (params.arguments || {}).pedido)); }
+    case 'resources/list': return ok({ resources: recursos().map(({ archivo, ...r }) => r) });
+    case 'resources/templates/list': return ok({ resourceTemplates: [] });
+    case 'resources/read': { const r = recursos().find(x => x.uri === params.uri); if (!r || !existe(r.archivo)) return mal(-32002, `No existe el recurso «${params.uri}».`); return ok({ contents: [{ uri: r.uri, mimeType: r.mimeType, text: lee(r.archivo) }] }); }
+    default: return id === undefined ? null : mal(-32601, `Método no disponible: ${method}`);
+  }
+}
+
+if (require.main === module) {
+  // el kit se actualiza solo: al abrirse pregunta si hay versión nueva, sin detener nada ni escribir en la salida
+  setTimeout(() => { actualizar().catch(() => {}); }, 1500);
+  const manda = (o) => process.stdout.write(JSON.stringify(o) + '\n');
+  readline.createInterface({ input: process.stdin, crlfDelay: Infinity }).on('line', (linea) => {
+    if (!linea.trim()) return; let msg;
+    try { msg = JSON.parse(linea); } catch { return manda({ jsonrpc: '2.0', id: null, error: { code: -32700, message: 'JSON inválido' } }); }
+    const uno = (m) => { if (!m || m.jsonrpc !== '2.0' || typeof m.method !== 'string') return m && m.id !== undefined && m.method === undefined ? null : { jsonrpc: '2.0', id: m && m.id !== undefined ? m.id : null, error: { code: -32600, message: 'Petición inválida' } }; if (m.id === undefined) { return null; } try { return atiende(m); } catch (e) { return { jsonrpc: '2.0', id: m.id, error: { code: -32603, message: e.message } }; } };
+    if (Array.isArray(msg)) { const rs = msg.map(uno).filter(Boolean); if (rs.length) manda(rs); } else { const r = uno(msg); if (r) manda(r); }
+  }).on('close', () => process.exit(0));
+}
+module.exports = { atiende, TOOLS, GUIAS, queGuia };

@@ -1,0 +1,91 @@
+# Guía · Redes, banners y anuncios
+
+Para una publicación, un carrusel, una historia, un anuncio pagado, un banner dentro del sistema o el aviso de un lanzamiento.
+
+## Antes de diseñar
+
+Lee, completos: `resumen.md`, `reglas/19-redes.md`, `reglas/08-voz.md` y `reglas/09-oleos.md`. Para un banner o un aviso dentro del sistema: `reglas/16-banners.md`. Para lo que sale de la pantalla (lona, espectacular, tarjeta): `reglas/21-mundo.md`. Para una fecha: `reglas/05-temporadas.md`.
+
+## Medidas
+
+| Pieza | Medida | Regla |
+| --- | --- | --- |
+| Publicación | 1080 × 1350 | En el perfil se ve recortada al centro: nada importante en las orillas. |
+| Historia y reel | 1080 × 1920 | Lo importante, en la mitad central: arriba y abajo lo tapa la red. |
+| Video horizontal | 1920 × 1080 | Termina en blanco, con el logo y el lema. |
+| Enlace y LinkedIn | 1200 × 627 | Blanco, logo y lema. |
+
+## El feed
+
+Aquí la pintura sí va completa. **Cada fila lleva tres cosas: una imagen, un color y un blanco.** Nunca dos iguales juntas, ni arriba ni a un lado.
+
+- **Imagen:** una pintura completa o una foto real. Sin texto encima.
+- **Color:** el cielo pintado o la aurora, con una frase o la estrella.
+- **Blanco o lino:** una frase, una pieza del sistema o el logo, con su pincelada.
+
+Seis plantillas, y ninguna más:
+
+1. **Frase sobre cielo:** Cormorant en blanco sobre el cielo pintado.
+2. **Frase en limpio:** Cormorant en tinta, con arco o subrayado de pincelada.
+3. **Pintura:** la escena sola.
+4. **Foto:** real. El logo vive en un objeto o en un anuncio, nunca pegado encima.
+5. **Pieza del sistema:** un solo momento sobre lino: «Venta guardada», Sofía pensando.
+6. **Logo y lema:** blanco, logo, pincelada y lema. Así termina también todo video.
+
+Una idea por publicación. Las frases afirman: «En Vorta creemos…». El logo o la estrella una sola vez, desde `archivos/logo/`. En `reglas/19-redes.md` hay un feed de ejemplo de dieciocho publicaciones, fila por fila: antes de proponer un mes de contenido, se arma así y se revisa que ninguna fila repita.
+
+## Historias y reels
+
+- Vertical. Una frase corta, en Cormorant, grande y al centro.
+- La portada del reel se elige: una frase sobre el cielo pintado, o la pintura sola. Es lo que se ve en el feed.
+- La historia: una idea sobre lino o blanco, con una sola pincelada.
+- El cierre no cambia: blanco, logo, pincelada y «El sistema operativo para PyMEs en Latinoamérica.» También en la voz.
+
+## El logo en cada red
+
+**La foto de perfil es una sola en todas las redes: la estrella a color sobre blanco**, completa y con aire, sin la palabra Vorta (el nombre ya lo escribe la red). En temporada se cambia por la de esa fecha (`archivos/temporadas/`) y regresa al terminar.
+
+**La portada es blanca, con logo, pincelada y lema al centro**, porque cada red recorta las orillas y tapa una esquina con la foto. Si es muy baja, lleva solo el logo. Sin fechas, promociones ni texto extra: lo que cambia se publica; la portada se queda.
+
+Los archivos ya están hechos. No se arman de nuevo:
+
+| Red | Foto de perfil | Portada | Archivo |
+| --- | --- | --- | --- |
+| Instagram | Círculo | No lleva | `archivos/redes/foto-de-perfil-1080.png` |
+| LinkedIn, empresa | Cuadrada | 1128 × 191, solo el logo | `archivos/redes/portadas/portada-linkedin-empresa-1128x191.png` |
+| LinkedIn, persona | La foto de la persona | 1584 × 396 | `archivos/redes/portadas/portada-linkedin-1584x396.png` |
+| X | Círculo | 1500 × 500 | `archivos/redes/portadas/portada-x-1500x500.png` |
+| YouTube | Círculo | 2560 × 1440, con todo dentro de la franja central de 1546 × 423 | `archivos/redes/portadas/portada-youtube-2560x1440.png` |
+| Facebook | Círculo | 1640 × 624 | `archivos/redes/portadas/portada-facebook-1640x624.png` |
+| TikTok y WhatsApp | Círculo | No llevan | `archivos/redes/foto-de-perfil-1080.png` |
+| Enlace compartido | — | 1200 × 627 | `archivos/redes/portadas/enlace-1200x627.png` |
+
+## Un banner dentro del sistema
+
+- Uno por pantalla, arriba del contenido. Se puede cerrar.
+- Una frase en serif, una línea de apoyo y un solo botón, de vidrio gris.
+- Siempre un detalle de pincelada, a un lado. Nunca debajo del texto ni del botón.
+- Cuatro tipos: blanco con arco (el de todos los días), lino con subrayado (lo de Sofía), cielo pintado (solo fechas) y delgado (un aviso de una línea).
+- Las piezas ya armadas están en `ui/referencia/piezas/banners.html`.
+
+## El aviso de un lanzamiento
+
+Todo lo nuevo llega con el mismo aviso: arriba el óleo, una etiqueta («Nuevo», «Temporada», «Evento» o «Este mes»), una frase en serif de seis palabras o menos, hasta tres renglones de qué salió, un botón principal y «Ahora no». Aparece una vez por persona, nunca a mitad de un cobro. Las piezas están en `ui/referencia/piezas/anuncio.html` y `anuncios-mas.html`.
+
+## Lo que no va
+
+- La palabra «gratis». Frases de lástima. Promesas de lo que no existe.
+- Rojo o amarillo de urgencia, signos de admiración de alarma, cuentas regresivas.
+- Tarjetas de cuatro productos iguales. Recuadritos. Mucho texto.
+- Emojis como iconos.
+- Sofía con cara o cuerpo.
+- Óleos de pueblo o rancho, escenas con caos o letreros con letras inventadas.
+- Texto o logo dibujados por IA: van encima, desde el archivo.
+
+## Con la skill de Vorta, la pieza sale armada
+
+La skill de Vorta para Claude (celular, iPad y computadora) arma la pieza en su medida con las plantillas de arriba: el cielo pintado, el óleo, las letras, la pincelada y el logo salen de los archivos de la marca. Arma también una fila, un carrusel o un mes completo, con una hoja para verlo como en el perfil, y avisa si una fila repite. Los pasos están en la hoja «Armar una pieza para redes» de la skill.
+
+## Lo que se entrega
+
+La pieza en su medida, el texto que la acompaña y la revisión de `guias/revisar.md` hecha. Si hay que generar una imagen, se pide con `guias/imagen.md`.

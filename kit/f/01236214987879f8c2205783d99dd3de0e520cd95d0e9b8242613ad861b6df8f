@@ -1,0 +1,85 @@
+# Guía · Revisar antes de entregar
+
+Nada sale sin esta revisión. Tiene dos partes: lo que mide la máquina y lo que hay que mirar.
+
+## 1. Lo que mide la máquina
+
+Corre el revisor sobre la carpeta o el archivo de la pieza:
+
+```
+node servidor/revisar.js <carpeta o archivo>
+```
+
+Para el texto de un video: `node servidor/revisar.js --video <archivo>`.
+
+Con el conector de Vorta, es la herramienta `vorta_revisar`.
+
+Busca, y dice dónde:
+
+| Qué | Nivel |
+| --- | --- |
+| Rojo o amarillo como color (clases, valores y nombres) | Falla |
+| Una letra que no es Cormorant Garamond ni Geist | Falla |
+| La palabra «gratis» | Falla |
+| «Esto es Vorta» | Falla |
+| Un título del tipo «¿Y si…?» | Falla |
+| Emojis en una pantalla | Falla |
+| El guion de un video sin la frase de cierre | Falla |
+| Emojis en un texto | Aviso |
+| Íconos de alarma (triángulos, signos de admiración) | Aviso |
+| Trazo de ícono distinto de 1.5 | Aviso |
+| «Usted», frases de lástima, palabras de consultor | Aviso |
+| Un mensaje con un código técnico (`product_not_found`) en lugar de una frase | Aviso |
+| `user-scalable=no` o `maximum-scale=1`: bloquean el zoom de accesibilidad | Aviso |
+| Un sistema con el panel al que le falta un estándar que se puede buscar: el botón «Instalar aplicación», «Olvidé mi contraseña», el manifiesto de la app o `viewport-fit=cover` | Aviso |
+| Un sistema con el panel al que le falta uno de los tres momentos de pintura: listo, pensando o cargando | Aviso |
+| Un sistema con el panel que trae un óleo o una pincelada que no es del kit (se compara el archivo con los aprobados) | Aviso |
+| Una imagen de banco (Unsplash, Pexels, Shutterstock y parecidos) | Aviso |
+
+Una **falla** se arregla antes de entregar. Un **aviso** se mira y se decide. Si algo marcado es correcto (por ejemplo, el rojo del logo de un cliente o de un óleo), se deja y se anota en esa línea: `vorta-revisar: ok` con la razón.
+
+El revisor no ve todo. Lo que sigue se revisa con los ojos.
+
+## 2. Las diecisiete preguntas
+
+Si una es «no», todavía no está.
+
+1. ¿El fondo es blanco y hay aire?
+2. ¿Se siente el amanecer: cielo azul y morado, luz cálida?
+3. ¿El logo salió del archivo, sin estirar ni recolorear?
+4. ¿La estrella es la misma que en todos lados?
+5. ¿El azul y el morado van juntos, como contorno o acento?
+6. ¿Hay máximo dos fuentes, la serif nunca menor a 20 px, y una sola familia de iconos?
+7. ¿La pintura es un detalle: una pincelada y, si acaso, un bodegón chico? (En redes y campañas sí puede ir completa.)
+8. ¿Hay un solo botón principal y no más de tres piezas de vidrio?
+9. ¿Todo es grande y claro, sin recuadritos ni cajas dentro de cajas?
+10. ¿Sofía aparece como la estrella sobre aurora, sin cara ni personaje?
+11. ¿En celular se entra al chat, con la caja para escribir abajo y sin barra de lugares?
+12. ¿El texto afirma lo que creemos, en lenguaje llano?
+13. ¿Todo lo que promete ya existe?
+14. ¿El error se evita antes, y lo que falla se dice en calma, sin rojo ni amarillo?
+15. ¿«Powered by Vorta» está solo en lo que ve el cliente final?
+16. Si es video, ¿cierra en blanco con el logo y la frase?
+17. ¿Se entiende en tres segundos en un celular?
+
+## 3. Si es una pantalla, además
+
+- Ábrela junto a `ui/referencia/app.html` y compáralas: en computadora, en celular, en claro y en oscuro.
+- Cada módulo es uno de los seis tipos (lista, ficha, tablero, números, formulario o cobro), con su orden fijo y sus topes.
+- El óleo del módulo está al final de la franja de cifras, y solo ahí. En el cobro no hay óleo de adorno.
+- Todos los óleos son del kit, tal cual. Ninguno de fuera ni pintado para el proyecto; la excepción es el producto sin foto.
+- Están los tres momentos de pintura: la pincelada al cobrar, publicar o cerrar el día; el aro cuando Sofía trabaja; la línea y los bloques de lino al cargar. Lo de todos los días solo dice «Guardado», en gris.
+- En celular: la tabla es lista, el tablero enseña una etapa a la vez y nada se desliza de lado. El botón principal queda fijo abajo.
+- Revisa textos largos, teclado, cargando, vacío, sin resultados y «no se pudo».
+- Ningún dato de muestra quedó en la pantalla real.
+
+## 4. Si es para redes, además
+
+- La fila que se va a publicar lleva una imagen, un color y un blanco, y ninguna toca a otra igual, ni arriba ni a un lado.
+- Es una de las seis plantillas. La imagen no lleva texto encima.
+- La foto de perfil y las portadas salen de `archivos/redes/`, sin cambios.
+- En historia y reel, lo importante está en la mitad central. Si es video, cierra en blanco con el logo y la frase.
+
+## 5. Cómo se reporta
+
+Di, en pocas líneas: qué se revisó, qué marcó el revisor y cómo se arregló, y cuál de las diecisiete preguntas quedó en «no», si alguna. Si algo no se pudo revisar, se dice.

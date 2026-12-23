@@ -1,0 +1,196 @@
+#!/usr/bin/env node
+'use strict';
+// Revisor de la marca Vorta. Mide lo que una máquina puede medir; lo demás está en guias/revisar.md.
+//   node servidor/revisar.js [--video] [--json] <carpeta o archivo> [más rutas]
+// Sale con 1 si hay alguna falla. Para dejar pasar una línea que es correcta: «vorta-revisar: ok» en esa línea.
+const fs = require('fs'), path = require('path'), crypto = require('crypto');
+const KIT = path.resolve(__dirname, '..');
+
+const DE_PANTALLA = new Set(['.tsx', '.jsx', '.ts', '.js', '.mjs', '.cjs', '.vue', '.svelte', '.astro', '.html', '.htm', '.css', '.scss', '.sass', '.less', '.svg', '.swift', '.kt', '.dart']);
+const DE_TEXTO = new Set(['.md', '.mdx', '.txt', '.srt', '.vtt', '.fountain']);
+const SALTAR = new Set(['node_modules', '.git', '.next', '.nuxt', '.svelte-kit', 'dist', 'build', 'out', 'coverage', '.turbo', '.vercel', '.cache', 'vendor', 'Pods', '.venv', '__pycache__']);
+const MAX = 1.5 * 1024 * 1024;
+const CIERRE = /sistema operativo para pymes en latinoam[eé]rica/i;
+
+/* ---------- colores ---------- */
+const PALETA = new Set();
+try { (function junta(o) { for (const v of Object.values(o)) { if (typeof v === 'string') { for (const m of v.matchAll(/#[0-9a-fA-F]{6}\b/g)) PALETA.add(m[0].toLowerCase()); } else if (v && typeof v === 'object') junta(v); } })(JSON.parse(fs.readFileSync(path.join(KIT, 'archivos/paleta.json'), 'utf8'))); } catch { /* sin paleta: se revisa todo */ }
+function hsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255; const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn; if (!d) return [0, 0, l];
+  const s = d / (1 - Math.abs(2 * l - 1)); let h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; if (h < 0) h += 360; return [h, s, l];
+}
+function tono(h, s, l) {
+  if ((h <= 12 || h >= 345) && s >= 0.55 && l >= 0.28 && l <= 0.72) return 'rojo';
+  if (h >= 36 && h <= 66 && s >= 0.7 && l >= 0.4 && l <= 0.8) return 'amarillo';
+  return null;
+}
+function tonoDe(lit) {
+  let m;
+  if (lit[0] === '#') { let x = lit.slice(1); if (x.length === 3 || x.length === 4) x = [...x].map(c => c + c).join(''); if (x.length !== 6 && x.length !== 8) return null; if (PALETA.has('#' + x.slice(0, 6).toLowerCase())) return null; return tono(...hsl(parseInt(x.slice(0, 2), 16), parseInt(x.slice(2, 4), 16), parseInt(x.slice(4, 6), 16))); }
+  if ((m = lit.match(/^rgba?\(\s*(\d+)[\s,]+(\d+)[\s,]+(\d+)/i))) { const hex = '#' + [m[1], m[2], m[3]].map(n => (+n).toString(16).padStart(2, '0')).join(''); if (PALETA.has(hex)) return null; return tono(...hsl(+m[1], +m[2], +m[3])); }
+  if ((m = lit.match(/^hsla?\(\s*(-?[\d.]+)(?:deg)?[\s,]+([\d.]+)%[\s,]+([\d.]+)%/i))) return tono(((+m[1] % 360) + 360) % 360, +m[2] / 100, +m[3] / 100);
+  return null;
+}
+
+/* ---------- letras ---------- */
+const LETRAS = new Set(['cormorant garamond', 'cormorant', 'vorta editorial', 'geist', 'geist sans', 'geist mono', 'jetbrains mono', 'georgia', 'times new roman', 'arial', 'helvetica neue', 'helvetica', 'menlo', 'serif', 'sans-serif', 'monospace', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace', '-apple-system', 'blinkmacsystemfont', 'inherit', 'initial', 'unset', 'revert']);
+const limpia = (f) => f.trim().replace(/^["'`]|["'`]$/g, '').replace(/[_+]/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase();
+const esLetraDeCasa = (f) => { const x = limpia(f); return !x || /^var\(|^\$|^@|\{|\}|^theme\(/.test(x) || LETRAS.has(x); };
+
+/* ---------- las reglas ---------- */
+// cada regla: nivel, dónde aplica (pantalla, texto o ambos), expresión y mensaje
+const REGLAS = [
+  { id: 'rojo-amarillo', nivel: 'falla', en: 'pantalla', re: /(?<![\w-])(?:text|bg|border|ring|fill|stroke|from|via|to|outline|decoration|shadow|divide|accent|caret|placeholder)-(red|rose|yellow|amber)-\d{2,3}(?![\w-])/g,
+    di: (m) => `Color de alarma (${/red|rose/.test(m[1]) ? 'rojo' : 'amarillo'}): «${m[0]}». En Vorta no hay rojo ni amarillo: el aviso va en tinta, sobre lino si hace falta.` },
+  { id: 'rojo-amarillo', nivel: 'falla', en: 'pantalla', re: /(?<![\w&/-])(?<!href=["'])(?<!url\(["']?)#[0-9a-fA-F]{3,8}\b|\brgba?\([^()]*\)|\bhsla?\([^()]*\)/g, si: (m) => tonoDe(m[0]),
+    di: (m, t) => `Color ${t}: «${m[0]}». En Vorta no hay rojo ni amarillo como color. Usa tinta #0A0A0A; para un aviso tranquilo, fondo lino #FBF7F0.` },
+  { id: 'rojo-amarillo', nivel: 'falla', en: 'pantalla', re: /(?:color|background(?:-color)?|border(?:-[a-z]+)*|fill|stroke|outline(?:-color)?|[a-z]Color)\s*[:=]\s*["'{`]*[^;"'`}\n]{0,40}?(?<![\w-])(red|crimson|firebrick|tomato|orangered|darkred|indianred|yellow|gold|khaki)(?![\w-])/g,
+    di: (m) => `Color con nombre «${m[1]}». En Vorta no hay rojo ni amarillo como color.` },
+  { id: 'letra', nivel: 'falla', en: 'pantalla', re: /font-family\s*:\s*([^;}\n]+)|fontFamily\s*[:=]\s*\{?\s*(["'`][^"'`\n]+["'`])/g, si: (m) => { const lista = (m[1] || m[2]).replace(/^["'`]|["'`]$/g, '').replace(/\s*!important/, ''); const primera = lista.split(',')[0]; return esLetraDeCasa(primera) ? null : limpia(primera); },
+    di: (m, f) => `Letra fuera de la marca: «${f}». Solo Cormorant Garamond (titulares) y Geist (todo lo demás).` },
+  { id: 'letra', nivel: 'falla', en: 'pantalla', re: /fonts\.googleapis\.com\/css2?\?([^"'\s)]+)/g, si: (m) => { const mal = [...m[1].matchAll(/family=([^:&"']+)/g)].map(x => decodeURIComponent(x[1])).filter(f => !esLetraDeCasa(f)); return mal.length ? mal.join(', ') : null; },
+    di: (m, f) => `Se carga una letra fuera de la marca: «${f}». Solo Cormorant Garamond y Geist.` },
+  { id: 'letra', nivel: 'falla', en: 'pantalla', re: /import\s*\{([^}]+)\}\s*from\s*["']next\/font\/google["']/g, si: (m) => { const mal = m[1].split(',').map(x => x.trim().split(/\s+as\s+/)[0]).filter(Boolean).filter(f => !esLetraDeCasa(f)); return mal.length ? mal.join(', ') : null; },
+    di: (m, f) => `Se carga una letra fuera de la marca: «${f}». Solo Cormorant Garamond y Geist.` },
+  { id: 'gratis', nivel: 'falla', en: 'ambos', re: /(?<![\w-])gratis(?![\w-])/gi, di: () => 'La palabra «gratis». En Vorta nunca se dice. Di lo que la persona recibe.' },
+  { id: 'esto-es-vorta', nivel: 'falla', en: 'ambos', re: /esto es vorta/gi, di: () => '«Esto es Vorta» no se usa. El cierre es «El sistema operativo para PyMEs en Latinoamérica.»' },
+  { id: 'y-si', nivel: 'falla', en: 'ambos', re: /¿\s*y si\b/gi, di: () => 'Título del tipo «¿Y si…?». Afirma lo que se puede hacer, con un verbo.' },
+  { id: 'emoji', nivel: 'falla', en: 'pantalla', re: /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu, di: (m) => `Emoji en una pantalla: «${m[0]}». Los iconos son de la casa: línea de 1.5, sin relleno.` },
+  { id: 'emoji', nivel: 'aviso', en: 'texto', re: /\p{Emoji_Presentation}|\p{Extended_Pictographic}\uFE0F/gu, di: (m) => `Emoji en el texto: «${m[0]}». La voz de Vorta no los usa.` },
+  { id: 'icono-alarma', nivel: 'aviso', en: 'pantalla', re: /\b(AlertTriangle|TriangleAlert|AlertCircle|CircleAlert|AlertOctagon|OctagonAlert|ShieldAlert|XCircle|CircleX|ExclamationTriangleIcon|ExclamationCircleIcon|WarningIcon|ErrorIcon)\b/g, di: (m) => `Ícono de alarma («${m[1]}»). Lo que falla se dice en calma, con palabras y el siguiente paso.` },
+  { id: 'trazo', nivel: 'aviso', en: 'pantalla', re: /(?:stroke-width|strokeWidth)\s*[:=]\s*["'{]*\s*(2\.5|2|3)\b(?!\.)/g, di: (m) => `Trazo de ícono de ${m[1]}. Los iconos de Vorta van a 1.5.` },
+  { id: 'destructivo', nivel: 'aviso', en: 'pantalla', re: /(?<![\w-])destructive(?![\w-])/g, di: () => 'Estilo «destructive»: suele pintar en rojo. En Vorta, borrar se confirma en tinta.' },
+  { id: 'barra-abajo', nivel: 'aviso', en: 'pantalla', re: /\b(BottomNav\w*|BottomTab\w*|TabBar\w*|bottom-nav[\w-]*|bottom-tabs?[\w-]*|tab-bar[\w-]*|tabbar)\b/g, di: (m) => `Parece una barra de lugares abajo («${m[1]}»). En celular se entra a Sofía y lo demás está en el menú.` },
+  { id: 'dialogo', nivel: 'aviso', en: 'pantalla', re: /(?<![\w.$])(?:window\.)?(alert|confirm|prompt)\(\s*["'`]/g, di: (m) => `Ventana del navegador («${m[1]}»). En Vorta lo que pasa se dice dentro de la pantalla: «Guardado» en gris, y lo que se confirma, en un diálogo del panel.` },
+  { id: 'codigo-tecnico', nivel: 'aviso', en: 'pantalla', re: /(?<![\w.])(?:toast(?:\.\w+)?|alert|notify|notificar|setError|setMensaje|showError|mostrarError|avisa|Vorta\.aviso)\(\s*["'`]([a-z]+(?:_[a-z0-9]+)+)["'`]/g, di: (m) => `Parece un código técnico en un mensaje («${m[1]}»). A la pantalla llega una frase: qué pasó y cómo se arregla.` },
+  { id: 'zoom-bloqueado', nivel: 'aviso', en: 'pantalla', re: /user-scalable\s*=\s*(?:no|0)(?![\w.])|maximum-scale\s*=\s*1(?:\.0)?(?![\d.])/g, di: (m) => `«${m[0]}» bloquea también el zoom de accesibilidad. El panel ya evita el zoom por accidente: quítalo.` },
+  { id: 'imagen-de-banco', nivel: 'aviso', en: 'pantalla', re: /https?:\/\/[\w.-]*?(unsplash\.com|pexels\.com|pixabay\.com|shutterstock\.com|istockphoto\.com|gettyimages\.[a-z.]+|freepik\.com|stock\.adobe\.com|depositphotos\.com|dreamstime\.com|picsum\.photos|loremflickr\.com)/gi, di: (m) => `Imagen de banco (${m[1]}). En Vorta ninguna imagen viene de fuera: van los óleos del kit y las fotos del propio negocio.` },
+  { id: 'usted', nivel: 'aviso', en: 'ambos', re: /(?<![\w-])usted(?![\w-])/gi, di: () => 'Hablamos de tú, no de usted.' },
+  { id: 'lastima', nivel: 'aviso', en: 'ambos', re: /(?<![\w-])nadie (?:te |los |las |lo |la )?(?:ve|valora|reconoce|agradece|entiende)(?![\w-])/gi, di: (m) => `Frase de lástima: «${m[0]}». Afirma lo que creemos: «En Vorta creemos en los que…».` },
+  { id: 'consultor', nivel: 'aviso', en: 'ambos', re: /(?<![\w-])(end[- ]to[- ]end|omnicanal(?:es)?|sinergias?|apalancar\w*|disruptiv[oa]s?|soluci[oó]n(?:es)? integral(?:es)?|gesti[oó]n integral|clase mundial|democratiza\w*|potenciar\w*|ecosistema digital)(?![\w-])/gi, di: (m) => `Palabra de consultor: «${m[1]}». Dilo llano y concreto.` },
+];
+
+const OK = /vorta-revisar:\s*ok/i;
+function revisarTexto(texto, op = {}) {
+  const ext = path.extname(op.archivo || '').toLowerCase();
+  const clase = op.tipo === 'video' || op.tipo === 'texto' ? 'texto' : op.tipo === 'pantalla' ? 'pantalla' : DE_PANTALLA.has(ext) ? 'pantalla' : 'texto';
+  const lineas = texto.split(/\r?\n/), out = [];
+  lineas.forEach((ln, i) => {
+    if (ln.length > 6000 || OK.test(ln)) return;                        // código empaquetado o línea aceptada
+    for (const r of REGLAS) {
+      if (r.en !== 'ambos' && r.en !== clase) continue;
+      r.re.lastIndex = 0; let m;
+      while ((m = r.re.exec(ln))) { const extra = r.si ? r.si(m) : true; if (extra) out.push({ nivel: r.nivel, regla: r.id, linea: i + 1, col: m.index + 1, mensaje: r.di(m, extra), muestra: ln.trim().slice(0, 140) }); if (m[0] === '') r.re.lastIndex++; }
+    }
+  });
+  if (op.tipo === 'video' && !CIERRE.test(texto)) out.push({ nivel: 'falla', regla: 'cierre', linea: lineas.length, col: 1, mensaje: 'El guion no cierra con la frase. Todo video termina en blanco, con el logo y «Vorta. El sistema operativo para PyMEs en Latinoamérica.»', muestra: '' });
+  return out;
+}
+
+function archivosDe(ruta, lista = []) {
+  let st; try { st = fs.lstatSync(ruta); } catch { return lista; }
+  if (st.isSymbolicLink()) return lista;
+  if (st.isDirectory()) { if (SALTAR.has(path.basename(ruta))) return lista; for (const n of fs.readdirSync(ruta).sort()) archivosDe(path.join(ruta, n), lista); return lista; }
+  const ext = path.extname(ruta).toLowerCase();
+  if ((DE_PANTALLA.has(ext) || DE_TEXTO.has(ext)) && st.size <= MAX && !/\.min\.|\.map$/.test(ruta)) lista.push(ruta);
+  return lista;
+}
+// Los tres momentos de pintura van sí o sí en un sistema que usa el panel. Se buscan en lo que escribió el
+// proyecto, no en los archivos del kit que copió (ahí están siempre).
+const DEL_KIT = /^(vorta-ui\.(css|js)|tokens\.css)$/;
+const MOMENTOS = [
+  ['listo', /(?<![\w-])(mt-done|mo-line)(?![\w-])/, 'la pincelada que cruza bajo la palabra al cobrar, publicar o cerrar el día (.mt-done o .mo-line)'],
+  ['pensando', /(?<![\w-])(sr-ring|ax-think)(?![\w-])/, 'el aro que se pinta junto a la frase que dice qué hace Sofía (.sr-ring o .ax-think)'],
+  ['cargando', /(?<![\w-])(mo-bar|mt-loadbar)(?![\w-])/, 'la línea que se pinta bajo el nombre de la vista, con sus bloques de lino (.mo-bar y .sk)'],
+];
+function momentos(propio, usaPanel) {
+  if (!usaPanel) return [];
+  // un momento que de verdad no aplica (un sistema sin Sofía no «piensa») se acepta con «vorta-revisar: ok momento-pensando — y la razón»
+  const aceptado = (n) => new RegExp('vorta-revisar:\\s*ok\\s+momento-' + n + '(?![\\w-])', 'i').test(propio);
+  return MOMENTOS.filter(([n, re]) => !re.test(propio) && !aceptado(n)).map(([n, , que]) => ({ archivo: 'todo el sistema', nivel: 'aviso', regla: 'momento-' + n, linea: 0, col: 0, mensaje: `No encontré el momento «${n}»: ${que}. Los tres momentos de pintura van en todo sistema; están en ui/referencia/piezas/momento-${n}.html. Si de verdad no aplica, deja en la vista: vorta-revisar: ok momento-${n} — y la razón.`, muestra: '' }));
+}
+// Los estándares de todo sistema que una máquina puede buscar. Igual que los momentos: se miran en lo que escribió el proyecto.
+const ESTANDARES = [
+  ['instalar', (t) => /data-instalar|v-instalar|beforeinstallprompt|Vorta\.instalar/.test(t), 'No encontré el botón «Instalar aplicación». Va en Entrar, antes de iniciar sesión, y en Configuración (guías: ui, «Instalar la app»).'],
+  ['recuperar', (t) => /olvid[eé]|recupera(r|ción)? (tu |la |de )?contrase[nñ]a|forgot|reset-?password/i.test(t), 'No encontré «Olvidé mi contraseña». Entrar va completo, con sus doce pantallas (guías: ui, «Entrar, completo»).'],
+  ['manifiesto', (t, dir) => /rel=["']manifest["']|manifest\.webmanifest|app\/manifest\.(ts|js)/.test(t) || ['manifest.webmanifest', 'manifest.json', 'public/manifest.webmanifest', 'public/manifest.json', 'app/manifest.ts', 'app/manifest.js', 'src/app/manifest.ts'].some(f => fs.existsSync(path.join(dir, f))), 'No encontré el manifiesto de la app. Sin él no se instala ni se siente como una app (guías: ui, estándar 1).'],
+  ['viewport', (t) => !/<meta[^>]+name=["']viewport["']/i.test(t) || /viewport-fit\s*=\s*cover/.test(t), 'El viewport no trae viewport-fit=cover: sin eso el panel no puede respetar las áreas seguras del aparato.'],
+];
+function estandares(propio, usaPanel, dir) {
+  if (!usaPanel) return [];
+  const aceptado = (n) => new RegExp('vorta-revisar:\\s*ok\\s+estandar-' + n + '(?![\\w-])', 'i').test(propio);
+  return ESTANDARES.filter(([n, ok]) => !ok(propio, dir) && !aceptado(n)).map(([n, , que]) => ({ archivo: 'todo el sistema', nivel: 'aviso', regla: 'estandar-' + n, linea: 0, col: 0, mensaje: `${que} Si de verdad no aplica, deja en una vista: vorta-revisar: ok estandar-${n} — y la razón.`, muestra: '' }));
+}
+// Los óleos de un sistema son los del kit, tal cual. Se miran las imágenes del proyecto que por su nombre o su carpeta
+// son un óleo o una pincelada, y se compara el archivo con los aprobados. El producto sin foto (prod-*) se pinta al momento.
+const IMAGEN = new Set(['.webp', '.png', '.jpg', '.jpeg', '.avif', '.gif']);
+const ES_OLEO = /(^|[-_ .])(oleos?|óleos?|oil[-_ ]?paintings?|pinceladas?|brush[-_ ]?strokes?|bodeg[oó]n(?:es)?|impasto)([-_ .]|$)/i;
+const CARPETA_OLEO = new Set(['modulo', 'pinceladas', 'oleos', 'óleos']);
+const huella = (f) => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+let APROBADOS = null;
+function aprobados() {
+  if (APROBADOS) return APROBADOS;
+  APROBADOS = new Set();
+  const anda = (d) => { let es; try { es = fs.readdirSync(d, { withFileTypes: true }); } catch { return; } for (const e of es) { const f = path.join(d, e.name); if (e.isDirectory()) anda(f); else if (IMAGEN.has(path.extname(e.name).toLowerCase())) { try { APROBADOS.add(huella(f)); } catch {} } } };
+  for (const d of ['archivos/img', 'archivos/pinceladas', 'ui/assets/img', 'ui/assets/pinceladas']) anda(path.join(KIT, d));
+  return APROBADOS;
+}
+function imagenesDe(ruta, lista = []) {
+  let st; try { st = fs.lstatSync(ruta); } catch { return lista; }
+  if (st.isSymbolicLink()) return lista;
+  if (st.isDirectory()) { if (SALTAR.has(path.basename(ruta))) return lista; for (const n of fs.readdirSync(ruta).sort()) imagenesDe(path.join(ruta, n), lista); return lista; }
+  if (IMAGEN.has(path.extname(ruta).toLowerCase()) && st.size <= 25 * 1024 * 1024) lista.push(ruta);
+  return lista;
+}
+function oleosAjenos(dir, propio, usaPanel) {
+  if (!usaPanel) return [];
+  const out = [];
+  for (const f of imagenesDe(dir)) {
+    const nombre = path.basename(f);
+    if (/^prod-/i.test(nombre)) continue;
+    if (!ES_OLEO.test(nombre.replace(/\.[^.]+$/, '')) && !CARPETA_OLEO.has(path.basename(path.dirname(f)).toLowerCase())) continue;
+    let h; try { h = huella(f); } catch { continue; }
+    if (aprobados().has(h)) continue;
+    // el del kit en otro tamaño, o uno ya aprobado que todavía no llega al kit, se acepta por su nombre y con su razón
+    if (new RegExp('vorta-revisar:\\s*ok\\s+oleo-ajeno\\s+' + nombre.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w.-])', 'i').test(propio)) continue;
+    out.push({ archivo: path.relative(dir, f), nivel: 'aviso', regla: 'oleo-ajeno', linea: 0, col: 0, mensaje: `Parece un óleo y no es uno del kit. En un sistema solo van los óleos de Vorta, tal cual: cópialo de ui/assets/ o de archivos/img/ con vorta_copiar; si falta uno, va el más cercano. Si es el del kit en otro tamaño, deja en una vista: vorta-revisar: ok oleo-ajeno ${nombre} — y la razón.`, muestra: '' });
+  }
+  return out;
+}
+function revisarRuta(ruta, op = {}) {
+  const abs = path.resolve(ruta); if (!fs.existsSync(abs)) throw new Error('No existe: ' + abs);
+  const unSolo = fs.statSync(abs).isFile(), archivos = unSolo ? [abs] : archivosDe(abs), hallazgos = [];
+  let propio = '', usaPanel = false;
+  for (const f of archivos) {
+    let txt; try { txt = fs.readFileSync(f, 'utf8'); } catch { continue; }
+    if (txt.includes('\u0000')) continue;
+    if (DEL_KIT.test(path.basename(f))) usaPanel = true;
+    else if (DE_PANTALLA.has(path.extname(f).toLowerCase())) { propio += txt + '\n'; if (/vorta-ui\.css/.test(txt)) usaPanel = true; }
+    for (const h of revisarTexto(txt, { archivo: f, tipo: op.video && (unSolo || DE_TEXTO.has(path.extname(f).toLowerCase())) ? 'video' : op.tipo })) hallazgos.push({ archivo: unSolo ? path.basename(f) : path.relative(abs, f), ...h });
+  }
+  if (!unSolo && !op.video) hallazgos.push(...momentos(propio, usaPanel), ...estandares(propio, usaPanel, abs), ...oleosAjenos(abs, propio, usaPanel));
+  return { ruta: abs, archivos: archivos.length, hallazgos };
+}
+function informe(res, max = 80) {
+  const hs = res.hallazgos, f = hs.filter(h => h.nivel === 'falla'), a = hs.filter(h => h.nivel === 'aviso');
+  let s = `Revisor de marca Vorta · ${res.archivos != null ? res.archivos + ' archivo(s) revisado(s)' : 'texto revisado'}\n`;
+  if (!hs.length) return s + 'Sin fallas ni avisos de lo que mide la máquina.\nFalta lo que se mira con los ojos: las diecisiete preguntas de guias/revisar.md.\n';
+  s += `${f.length} falla(s) · ${a.length} aviso(s)\n`;
+  for (const [titulo, lista] of [['FALLAS — se arreglan antes de entregar', f], ['AVISOS — se miran y se decide', a]]) {
+    if (!lista.length) continue; s += `\n${titulo}\n`;
+    for (const h of lista.slice(0, max)) s += `  ${!h.linea ? h.archivo : (h.archivo ? h.archivo + ':' : 'línea ') + h.linea + (h.archivo ? ':' + h.col : '')}  ${h.mensaje}${h.muestra ? '\n      ' + h.muestra : ''}\n`;
+    if (lista.length > max) s += `  … y ${lista.length - max} más.\n`;
+  }
+  return s + '\nSi algo marcado es correcto (el color del logo de un cliente, un óleo), deja en esa línea: vorta-revisar: ok — y la razón.\nDespués, las diecisiete preguntas de guias/revisar.md.\n';
+}
+
+module.exports = { revisarTexto, revisarRuta, informe };
+
+if (require.main === module) {
+  const args = process.argv.slice(2), video = args.includes('--video'), json = args.includes('--json'), rutas = args.filter(a => !a.startsWith('--'));
+  if (!rutas.length) { console.error('Uso: node servidor/revisar.js [--video] [--json] <carpeta o archivo>'); process.exit(2); }
+  let fallas = 0; const todo = [];
+  for (const r of rutas) { let res; try { res = revisarRuta(r, { video }); } catch (e) { console.error(e.message); process.exit(2); } todo.push(res); fallas += res.hallazgos.filter(h => h.nivel === 'falla').length; if (!json) process.stdout.write((rutas.length > 1 ? `\n== ${r} ==\n` : '') + informe(res)); }
+  if (json) process.stdout.write(JSON.stringify(todo.length === 1 ? todo[0] : todo, null, 1) + '\n');
+  process.exit(fallas ? 1 : 0);
+}

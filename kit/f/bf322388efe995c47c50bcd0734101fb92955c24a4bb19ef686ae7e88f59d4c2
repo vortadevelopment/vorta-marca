@@ -1,0 +1,261 @@
+# 12 · Reglas de UI
+
+> Cómo se construye una pantalla del sistema: la misma marca, en dosis baja.
+
+**Un solo UI.** Todo sistema de Vorta usa el mismo marco: el panel. De Commerce o de Consulting, cambian los módulos y el apellido del logo.
+
+## Superficies
+
+- **Fondo:** `#FFFFFF`
+- **Fondo suave:** `#F7F8FA`
+- **Fondo cálido:** `#FBF7F0`
+- **Línea:** `#E5E7EB`
+- **Texto:** `#0A0A0A`
+- **Texto secundario:** `#5B6370`
+- **Línea de campo:** `#868E9B`
+
+## Acento
+
+- **Azul:** `#4F8EF7`
+- **Morado:** `#7C5CFC`
+- **Aurora:** azul → morado, 135°
+- **Contorno aurora:** 1.5 px
+- **Foco:** 2 px + 2 px de aire
+- **Tema oscuro:** fondo `#0E0E11`
+
+En oscuro: marco `#1C1C1F`, línea `#28282B`, texto `#EBEBEB`. Mismo diseño.
+
+## Forma
+
+- **Radio chico:** 6 px
+- **Radio:** 10 px
+- **Tarjeta:** 16 px
+- **Panel:** 20 px
+- **Espaciado:** 4 · 8 · 12 · 16 · 20 · 24 · 32 · 48 · 64 · 96
+- **Iconos:** Los de la casa, trazo 1.5
+- **Área de toque:** 44 px mínimo
+
+## Los seis tipos de módulo
+
+Todo módulo, de cualquier sistema, es uno de estos seis. Se elige por lo que la persona viene a hacer. Los seis llevan los mismos detalles de Vorta, en el mismo lugar.
+
+| La persona viene a | Tipo | Módulos |
+| --- | --- | --- |
+| Encontrar una cosa entre muchas | **1 · Lista** | Clientes, proveedores, productos, inventario, facturas, equipo |
+| Ver todo de una sola cosa | **2 · Ficha** | Un cliente, un proveedor, un producto, un pedido |
+| Mover algo de una etapa a la siguiente | **3 · Tablero** | Prospectos, pedidos, cobranza, producción. La agenda también: sus etapas son los días. |
+| Saber cómo va el negocio | **4 · Números** | Finanzas, ventas, reportes |
+| Dar de alta o cambiar algo | **5 · Formulario** | Nuevo cliente, nuevo producto, nueva factura, ajustes de un módulo |
+| Cobrarle a quien tiene enfrente | **6 · Cobro** | Punto de venta y caja |
+
+Un módulo puede usar varios: de la lista se abre la ficha y de la ficha, el formulario. Si no cabe en ninguno, se parte en dos vistas.
+
+1
+
+### La lista
+
+Muchas cosas del mismo tipo. La persona viene a encontrar una y hacer algo con ella.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+En computadora. El menú siempre con su palabra; el botón principal arriba a la derecha; lo que pide atención se dice con palabras y una fila en lino.
+
+**La misma vista en celular** · La tabla se vuelve lista: nombre, un dato y una cifra. El botón baja y se queda fijo.
+
+**Buscar lo encuentra todo** · Un solo lugar para encontrar una cosa, hacer algo o preguntarle a Sofía. Perdona acentos y faltas.
+
+- **Orden fijo** · Nombre, buscar y botón. La franja de cifras con su óleo. Filtros, tabla y la nota de Sofía.
+- **En celular** · La tabla se vuelve lista: nombre, un dato y una cifra. El botón baja y se queda fijo.
+- **Detalles Vorta** · El óleo del módulo al final de la franja. Lino en el renglón que pide atención. Al seleccionar, una barra de cristal.
+- **Topes** · Tres cifras, cinco filtros, seis columnas y una acción por renglón.
+
+2
+
+### La ficha
+
+Todo de una sola cosa: un proveedor, un cliente, un producto, un pedido.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Arriba, quién es y el único botón principal. A la izquierda lo último que pasó; a la derecha, sus datos.
+
+**La ficha en celular** · Se apila: quién es, la cifra que importa y lo último. El botón, fijo abajo.
+
+- **Orden fijo** · De dónde vienes. Retrato, nombre y botón. La franja de cifras con su óleo. Lo último a la izquierda y los datos a la derecha. La nota de Sofía.
+- **En celular** · Se apila: quién es, la cifra que importa, lo último y los datos.
+- **Detalles Vorta** · Lo que no tiene foto se pinta en óleo o lleva su inicial. La historia es una línea callada: un punto, una frase y la fecha.
+- **Topes** · Tres cifras, cuatro pestañas y un botón principal.
+
+3
+
+### El tablero
+
+Cosas que avanzan por etapas: prospectos, pedidos, cobranza.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Las etapas van de izquierda a derecha. La última lleva la pincelada: ahí termina bien el trabajo.
+
+**El tablero en celular** · Una etapa a la vez; las etapas son pestañas. Nunca se desliza de lado.
+
+- **Orden fijo** · Nombre, buscar y botón. La franja de cifras con su óleo. Las etapas, de izquierda a derecha. La nota de Sofía.
+- **En celular** · Una etapa a la vez. Para mover una tarjeta se toca y se elige «Mover a».
+- **Detalles Vorta** · La pincelada bajo la última etapa; cuando una tarjeta llega, se pinta. Lino en la tarjeta que lleva días quieta, y se dice con palabras.
+- **Topes** · Cinco etapas. Cada tarjeta: nombre, un dato, una cifra y cuándo.
+
+4
+
+### Los números
+
+Cómo va el negocio: finanzas, ventas, reportes.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Primero el número, luego de dónde salió. Una sola gráfica, de un color; el mes en curso va en azul y morado.
+
+**Los números en celular** · La cifra que importa va primero y grande. Luego la gráfica y la lista.
+
+- **Orden fijo** · Nombre, periodo y botón. La franja de cifras con su óleo. Una gráfica y de dónde sale. Los movimientos. La nota de Sofía.
+- **En celular** · La cifra que importa, primero y grande. Luego la gráfica y la lista.
+- **Detalles Vorta** · La cifra que importa y la barra del mes en curso van en azul y morado. Las comparaciones se escriben con palabras.
+- **Topes** · Tres cifras y una gráfica por vista, de un solo color. Barras de 12 px.
+
+5
+
+### El formulario
+
+Dar de alta o cambiar algo, y seguir con el día.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+Una columna, la etiqueta arriba de cada campo. El botón espera y dice qué falta; al completarse se vuelve de tinta.
+
+**El formulario en celular** · Igual, a todo el ancho. El botón, fijo abajo.
+
+- **Orden fijo** · De dónde vienes y el nombre. Una columna de campos, por grupos. El botón al final.
+- **En celular** · Igual, a todo el ancho. El botón, fijo abajo.
+- **Detalles Vorta** · Sofía lo llena con una foto. El botón espera y dice qué falta. Al guardar algo que importa, una pincelada bajo la palabra.
+- **Topes** · Una columna de 560 px. De dos a cinco campos por grupo.
+
+6
+
+### El cobro
+
+El punto de venta. Hay un cliente enfrente: todo se encuentra sin leer.
+
+> **Pantalla de ejemplo.** Está armada en `ui/referencia/`.
+
+A la izquierda, lo que se vende, en teclas grandes. A la derecha, el ticket: el total y un solo botón, siempre en el mismo lugar.
+
+**El cobro en celular** · Las teclas ocupan la pantalla. El ticket sube desde abajo y el botón queda al alcance del pulgar.
+
+- **Orden fijo** · Nombre y buscar. A la izquierda, lo que se vende. A la derecha, el ticket, el total y un solo botón.
+- **En celular** · Las teclas a todo el ancho. El ticket sube desde abajo, con el total y el botón.
+- **Detalles Vorta** · El producto sin foto se pinta al óleo. La tecla recién tocada lleva contorno azul y morado. Al cobrar, «Venta guardada» y la pincelada cruza una vez.
+- **Topes** · Teclas de 56 px o más. El total es lo más grande de la pantalla. Mientras se cobra no hay banners, notas ni óleo de adorno.
+
+En los seis tipos, la pintura se mueve en tres momentos: listo, pensando y cargando. Van sí o sí, y están dibujados en Los tres momentos de pintura.
+
+## El óleo de cada módulo
+
+Cada módulo tiene su óleo: un objeto del oficio, pintado una sola vez. Es el mismo en todos los sistemas.
+
+[imagen: Óleo: frascos y paquetes en una repisa — archivos/img/modulo/productos.webp]
+
+Productos
+
+[imagen: Óleo: cajas de madera apiladas — archivos/img/modulo/inventario.webp]
+
+Inventario
+
+[imagen: Óleo: una libreta abierta y un café — archivos/img/modulo/clientes.webp]
+
+Clientes
+
+[imagen: Óleo: un diablito con costales en la banqueta — archivos/img/modulo/proveedores.webp]
+
+Proveedores
+
+[imagen: Óleo: una bicicleta de reparto — archivos/img/modulo/pedidos.webp]
+
+Pedidos
+
+[imagen: Óleo: tres macetas, del brote a la flor — archivos/img/modulo/prospectos.webp]
+
+Prospectos
+
+[imagen: Óleo: una campana de mostrador y unas llaves — archivos/img/modulo/ventas.webp]
+
+Ventas
+
+[imagen: Óleo: una caja de monedas y un libro de cuentas — archivos/img/modulo/finanzas.webp]
+
+Finanzas
+
+[imagen: Óleo: un reloj de pared sobre una repisa — archivos/img/modulo/agenda.webp]
+
+Agenda
+
+[imagen: Óleo: tres mandiles colgados — archivos/img/modulo/equipo.webp]
+
+Equipo
+
+- **Su lugar:** al final de la franja de cifras, a la derecha, de 150 px. En celular, junto a la cifra que importa, de 86 px de alto.
+- **Uno por vista.** Si el módulo está vacío, el mismo óleo va al centro con una frase en serif y el botón.
+- **Nunca** detrás de una cifra, dentro de una tabla, en un formulario ni en el cobro. En el cobro solo se pinta el producto que no tiene foto.
+- **Módulo nuevo:** usa el óleo más cercano. El suyo se pinta una sola vez, con la receta de Imágenes con IA, y queda para todos los sistemas. Sin personas, sin letras, sobre blanco.
+
+## Dónde va cada detalle Vorta
+
+Nueve detalles hacen que un módulo se vea hecho por Vorta. Cada uno tiene su lugar.
+
+| Detalle | Su lugar en el módulo | Nunca |
+| --- | --- | --- |
+| **El óleo del módulo** | Al final de la franja de cifras. Al centro cuando el módulo está vacío. | Detrás de una cifra o dentro de una tabla. |
+| **La pincelada** | Bajo «Venta guardada» al cobrar, al publicar o cerrar el día, y bajo la última etapa de un tablero. | En lo de todos los días: ahí solo dice «Guardado», en gris. De adorno en un título. |
+| **El aro que se pinta** | Junto a la frase que dice qué está haciendo Sofía, mientras de verdad hay espera. | Girando, o con algo en medio. |
+| **La estrella** | «Tengo una idea», arriba a la derecha. La nota de Sofía, una por vista, al final. | Dos notas en la misma vista. |
+| **Azul y morado** | Lo seleccionado, el campo activo, la cifra que importa y la barra del mes en curso. | De relleno en una tarjeta completa. |
+| **El cristal** | La barra que flota al seleccionar renglones. | Tablas, tarjetas y formularios. |
+| **El lino** | El renglón o la tarjeta que pide atención, la nota de Sofía y los bloques de espera. | De fondo de toda la vista. |
+| **La serif** | El titular de un momento: vacío, listo o sin conexión. | El nombre del módulo, las cifras y los botones. |
+| **La línea que se pinta** | Mientras carga, arriba de la vista. Los bloques de espera van en lino, quietos. | Brillo que corre sobre los bloques. |
+
+La estructura de estas vistas sale de componentes de 21st.dev: Orders Table, Table with Filters, Command Palette, AI Chat Card, Kanban, Activity Timeline y Revenue Bars Chart. Las letras, los colores y las piezas son de Vorta. Nombres, teléfonos y cifras de muestra.
+
+## En cualquier pantalla
+
+El sistema se siente como una app hecha para ese aparato: llena la pantalla, se queda quieto y no se rompe al girarlo. Vale desde la demo.
+
+1. **Se acomoda solo.** · Computadora, laptop, tableta y celular; de pie y acostado. Respeta las áreas seguras de cada aparato.
+2. **Usa toda la pantalla.** · Sin márgenes de más ni cajas chicas. Tablas y tableros se ajustan al ancho; al cerrar la barra, el contenido crece.
+3. **Solo se mueve lo que debe.** · La barra y el botón principal se quedan fijos; se desliza el contenido de la vista. Nunca de lado.
+4. **Un jalón no recarga.** · Deslizar de más no mueve toda la interfaz ni vuelve a cargar la app.
+5. **Sin zoom por accidente.** · Ni con doble toque, ni con pellizco en la app instalada, ni al tocar un campo. El zoom de accesibilidad del aparato se respeta.
+6. **Todo es de la misma casa.** · Mismas letras, colores, botones, formularios, ventanas y avisos. Las piezas se reutilizan; no se duplican.
+7. **Nada a medias.** · Ningún botón sin función, ninguna pantalla incompleta, ningún camino sin salida. Todo está conectado a datos reales.
+8. **Lo vacío también se dibuja.** · Cuando todavía no hay información, la vista lo dice y ofrece el primer paso.
+
+## Las piezas
+
+> **Ejemplo en pantalla:** Buenos días, Lupita. · Guardar · Vista previa · Cancelar · Listo · Por surtir · Agotado · Nombre del producto · Precio · Escribe el precio para guardar. · Concha de vainilla · 48 en existencia · seleccionado · $18 · Te quedan 3 kg de café. ¿Pido más para el viernes? · Aún no hay notas. · Lo que apuntes de un cliente aparece aquí. · Nombres y datos de muestra. Toca el campo para ver el foco.
+
+- **Un botón principal por pantalla:** de tinta sólida, con letra blanca. Los demás, de vidrio gris o solo texto. El azul y morado quedan para Sofía.
+- **En celular se entra al chat:** la primera pantalla es la conversación con Sofía, con la caja para escribir abajo. Lo demás está en el menú; no hay barra de lugares.
+- **Azul y morado juntos** marcan lo seleccionado, lo enfocado y lo de Sofía. Nunca rellenan una tarjeta completa.
+- **Serif** solo en tres lugares: el saludo, la frase de un banner y el titular de un momento: vacío, confirmación, listo o sin conexión. Todo lo demás, en sans.
+- **El óleo, en su lugar:** el de cada módulo al final de la franja de cifras, y al centro cuando está vacío. Nunca dentro de una tabla, detrás de una cifra, en un formulario ni en el cobro.
+- **Fondo cálido (lino)** solo para notas de Sofía, avisos tranquilos y los bloques mientras carga.
+- **Tarjetas neutras** con línea fina. Sin cajas dentro de cajas.
+- **Nada de recuadritos:** filas grandes, opciones grandes, texto legible.
+- **Etiquetas cortas:** Guardar, Buscar, Listo.
+- **El error se evita.** El botón espera hasta que todo esté completo y dice qué falta. Una frase corta bajo el campo dice qué falta. Sin rojo ni amarillo, sin bordes de alarma.
+- **Lo delicado pregunta una vez** antes de guardarse: qué cambia y dónde.
+- **Avisos pasajeros** en la notificación global, en el mismo tono tranquilo.
+- **«Powered by Vorta»** solo en lo que ve el cliente final: tienda, kiosco, QR, reservas. Nunca en pantallas internas.
+
+## El botón principal
+
+Tinta sólida, letra blanca, en píldora. Uno por pantalla. El azul y morado quedan para Sofía, lo seleccionado y el foco.
+
+> **Ejemplo en pantalla:** Ver más · Ahora no

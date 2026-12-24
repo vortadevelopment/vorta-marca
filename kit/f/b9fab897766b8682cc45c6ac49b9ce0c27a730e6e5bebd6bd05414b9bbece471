@@ -1,0 +1,35 @@
+# 25 · Lista antes de publicar
+
+> Diecisiete preguntas. Si una es «no», todavía no está.
+
+1. ¿El fondo es blanco y hay aire?
+2. ¿Se siente el amanecer: cielo azul y morado, luz cálida?
+3. ¿El logo salió del archivo, sin estirar ni recolorear?
+4. ¿La estrella es la misma que en todos lados?
+5. ¿El azul y el morado van juntos, como contorno o acento?
+6. ¿Hay máximo dos fuentes, la serif nunca menor a 20 px, y una sola familia de iconos?
+7. ¿La pintura es un detalle: una pincelada y, si acaso, un bodegón chico? (En redes y campañas sí puede ir completa.)
+8. ¿Hay un solo botón principal y no más de tres piezas de vidrio?
+9. ¿Todo es grande y claro, sin recuadritos ni cajas dentro de cajas?
+10. ¿Sofía aparece como la estrella sobre aurora, sin cara ni personaje?
+11. ¿En celular se entra al chat, con la caja para escribir abajo y sin barra de lugares?
+12. ¿El texto afirma lo que creemos, en lenguaje llano?
+13. ¿Todo lo que promete ya existe?
+14. ¿El error se evita antes, y lo que falla se dice en calma, sin rojo ni amarillo?
+15. ¿«Powered by Vorta» está solo en lo que ve el cliente final?
+16. Si es video, ¿cierra en blanco con el logo y la frase?
+17. ¿Se entiende en tres segundos en un celular?
+
+## Dónde está cada cosa en el kit
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `archivos/logo/` | Logo, estrella y logo con apellido (Consulting, Commerce, Internal) en color, negro y blanco. |
+| `archivos/favicon/` · `archivos/app-icon/` | El favicon y los dos íconos de la app (Blanco y Noche). |
+| `archivos/temporadas/` | Logo y foto de perfil de las siete temporadas. |
+| `archivos/fonts/` | Cormorant Garamond y Geist. |
+| `archivos/pinceladas/` · `archivos/img/` | Pinceladas, óleos de amanecer y bodegones chicos. |
+| `archivos/iconos/` | Los iconos de la casa, en SVG. |
+| `archivos/paleta.json` · `archivos/prompts.md` | Los colores y los prompts de imagen. |
+| `ui/` | El panel listo para copiar. |
+

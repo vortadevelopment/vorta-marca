@@ -1,0 +1,128 @@
+# Guía · Hacer un documento
+
+Para una propuesta, un diagnóstico, un contrato, una carta, un reporte, un plan interno, una guía o una presentación.
+
+## Antes de escribir
+
+Lee, completos: `resumen.md`, `reglas/23-documentos.md` y `reglas/08-voz.md`. Si es de Consulting, también la parte «Consulting: dosis, voz y pintura» de `reglas/22-consulting.md`.
+
+Pregunta solo lo que falte: para quién es, qué decisión se le pide y con qué fecha, y qué datos reales hay (con su fuente).
+
+## La hoja no se dibuja: se arma
+
+El documento se arma con la herramienta `vorta_documento` (o, sin el conector, con `node servidor/documento.js entrada.json`). Tú escribes el contenido; la herramienta pone la hoja: carta, márgenes, letras, la mancha de su familia, el logo y el pie, y entrega el PDF. No se entrega un documento como texto en el chat ni se dibuja la hoja de memoria.
+
+El contenido va en Markdown sencillo:
+
+| Escribes | Sale |
+| --- | --- |
+| `# Título` | El título de una sección. Sigue debajo de la anterior, en la misma hoja: las hojas van llenas. En un documento legal, cada `#` es un anexo y abre hoja. |
+| `## Subtítulo` | Un subtítulo dentro de la hoja. |
+| `> La respuesta, en una frase.` | La frase grande, en Cormorant. |
+| `1. **Título.** Texto` o `- Texto` | Una lista con líneas finas. |
+| Tabla con barras verticales | Una tabla. La fila que empieza con «Total» lleva línea de tinta. |
+| `[cifras] 2× = capturas por pedido \| 3 = pasos a mano` | Hasta tres cifras grandes; la primera, en color. |
+| `[barras: Minutos por paso] Anotar = 3 min \| Capturar = 5 min` | Una gráfica. Hay cuatro formas: `barras`, `columnas`, `línea` y `partes`. Ver «Gráficas». |
+| `Fuente: …` | La nota, chica y gris. |
+| `---` | Salta de hoja. Solo cuando lo que sigue debe abrir hoja; lo demás corre solo. |
+
+En un documento legal cada cláusula es un párrafo: `**1. Objeto.** Texto de la cláusula.` Las firmas van en `firmas`, no en el texto; la decisión que se pide, en `decision`.
+
+El PDF queda en la carpeta Documentos, dentro de «Vorta», y se abre solo. Para corregir, se vuelve a armar con `reemplazar: true`.
+
+## Gráficas
+
+Una gráfica va solo cuando enseña algo que el texto o la tabla no dejan ver: una comparación, un cambio en el tiempo o de qué se compone un total. Y solo con datos reales, con su fuente. Tú decides si vale la pena; si dudas, no va.
+
+| Lo que quieres enseñar | Forma | Se escribe | Cuántos datos |
+| --- | --- | --- | --- |
+| Comparar cosas con nombre | `barras` | `[barras: Minutos por paso] Anotar = 3 min \| Capturar = 5 min \| Revisar = 4 min` | 2 a 8 |
+| Lo mismo, periodo por periodo | `columnas` | `[columnas: Pedidos por mes] Jul = 610 \| Ago = 655 \| Sep = 702` | 2 a 12 |
+| Cómo cambia algo en el tiempo | `línea` | `[línea: Pedidos a tiempo] Jul = 82% \| Ago = 84% \| Sep = 96%` | 3 a 24 |
+| De qué se compone un total | `partes` | `[partes: Minutos por pedido] Capturar = 5 min \| Revisar = 4 min \| Anotar = 3 min` | 2 a 6 |
+
+La gráfica va en un solo renglón. El formato ya está puesto: no se eligen colores, tamaños ni letras.
+
+- **El título de la sección dice la conclusión** («Los pedidos crecen cada mes.»). El de la gráfica dice qué se mide («Pedidos por mes»).
+- **Un solo color: el dato que importa.** Los demás van en gris. Se marca con un asterisco al final: `Dic = 896 *`. Sin asterisco, lleva el color el mayor; en columnas, el último. Si la hoja ya tiene su acento, ese dato sale en tinta.
+- **Debajo, siempre la fuente:** `Fuente: …`, con de dónde sale, a qué fecha y si es medida o estimada. Si es un ejemplo, se dice.
+- **Nunca sin unidad ni cantidades.** Cada barra, columna, punto o parte lleva su cifra; la herramienta la pone sola con el valor que escribas. Una gráfica sin cantidades no va.
+- **El valor se escribe como se lee:** `5 min`, `82%`, `$1,240`. Todos los de una gráfica, en la misma unidad. Si el valor va sin unidad (`896`), la unidad la dice el título («Pedidos por mes»).
+- **Una gráfica por idea** y hasta dos por hoja.
+- **Antes y después** son dos barras: `[barras: Minutos por pedido] Hoy = 12 min | Con el sistema = 4 min *`, con datos medidos.
+
+Cuándo no va una gráfica:
+
+- De uno a tres números: van como `[cifras]`.
+- Datos que se consultan uno por uno (entregables, fechas, precios): van en tabla.
+- La frase ya lo dice todo, o no hay datos reales.
+
+Si los datos no se pueden dibujar (texto en lugar de números, negativos, más datos de los que caben), la herramienta los pone sola en una tabla. No hay pastel, 3D, rejilla, dos ejes ni un color por serie.
+
+## Primero, la familia
+
+Cada documento lleva una sola mancha de óleo, que dice de qué familia es.
+
+| Familia | Mancha | Archivo |
+| --- | --- | --- |
+| Para el cliente | La pincelada ancha, arriba, a tres cuartos del ancho | `archivos/pinceladas/pincelada.webp` |
+| Interno | La mancha chica, junto al título. Sin portada aparte | `archivos/pinceladas/chica.webp` |
+| Legal | Una línea fina sobre el título. Nada más en todo el documento | `archivos/pinceladas/linea.webp` |
+| Financiero | La columna, de pie, al margen derecho | `archivos/pinceladas/columna.webp` |
+| Inversionistas | El arco, grande y completo, arriba a la derecha | `archivos/pinceladas/arco.webp` |
+| Personas | El aro, arriba a la izquierda | `archivos/pinceladas/aro.webp` |
+| Producto y técnico | Los tres toques, chicos, arriba | `archivos/pinceladas/toques.webp` |
+| Marca y prensa | La única familia con una escena pintada | `archivos/img/` |
+
+## La hoja
+
+- Carta, con 25 mm de margen en los cuatro lados: del texto y del pie a la orilla de la hoja, igual en todas las hojas. Más de la mitad de la portada queda en blanco.
+- La mancha va grande en la primera hoja. En las demás, un trazo chico de la misma, arriba a la derecha.
+- El logo, abajo a la izquierda, una sola vez. Si es de Consulting, con su apellido.
+- Al pie: la estrella, el nombre del documento y el número de página.
+- Una línea fina y gris para separar. De tinta solo sobre un total.
+- Un solo acento en azul y morado por página: la cifra o el dato de la gráfica que importa.
+- Las hojas van llenas. Una sección sigue a la otra en la misma hoja y un título nunca queda solo al pie. Solo la última hoja puede quedar a medias.
+
+| Texto | Letra |
+| --- | --- |
+| Título del documento | Cormorant · 32 pt |
+| La respuesta, en una frase | Cormorant · 21 pt |
+| Título de página | Geist 600 · 18 pt |
+| Texto corrido | Geist · 10.5 pt |
+| Nota, fuente y pie | Geist · 8 pt |
+
+Letras en `archivos/fonts/`. Sin ellas: Georgia y Arial, nunca otra.
+
+## Cómo se escribe
+
+1. **La respuesta primero.** Lo que recomendamos va en la primera página.
+2. **Una idea por título.** El título la dice completa. La hoja se llena: la idea que sigue va debajo.
+3. **Frases cortas.** Hasta veinte palabras. Párrafos de tres renglones.
+4. **Un número, una fuente.** De dónde sale, a qué fecha y si es medida o estimada.
+5. **Palabras de todos los días.** «Ordenar», no «optimizar».
+6. **Cierra con lo que sigue:** qué, quién y cuándo.
+
+Los riesgos se dicen en calma, en tinta, sin semáforos: qué puede pasar y cómo se cuida. Una decisión por documento, con fecha.
+
+## El orden de un documento para el cliente
+
+1. Portada: logo, título, «Preparado para» y fecha.
+2. Resumen en una página.
+3. Cómo trabajas hoy.
+4. Lo que encontramos, una idea por título.
+5. Los números, en una tabla grande. Con una gráfica si ayuda a verlos.
+6. Riesgos y cómo se cuidan.
+7. Siguientes pasos: qué, quién y cuándo. Cierra con la decisión y la firma.
+
+## Lo que no va
+
+- Cifras, clientes, plazos o ahorros que no se puedan respaldar. Si un dato es ejemplo, se dice.
+- Rojo o amarillo para marcar riesgos o estados.
+- Gráficas pintadas o de adorno: van las cuatro formas de la herramienta, con los números en Geist.
+- Más de una mancha por hoja, o una mancha detrás del texto.
+- Un contrato sin revisión de un abogado presentado como definitivo.
+
+## Lo que se entrega
+
+El PDF armado con `vorta_documento`, la ruta donde quedó y la revisión de `guias/revisar.md` hecha. Si es legal, se dice que lo revise un abogado antes de firmarlo.

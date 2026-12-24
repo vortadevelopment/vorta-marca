@@ -1,0 +1,202 @@
+[
+ {
+  "n": "01",
+  "id": "esencia",
+  "titulo": "Esencia",
+  "resumen": "Lo que no cambia aunque cambie todo lo demás.",
+  "archivo": "reglas/01-esencia.md",
+  "palabras": 334
+ },
+ {
+  "n": "02",
+  "id": "amanecer",
+  "titulo": "Amanecer",
+  "resumen": "Toda la marca sale de una sola imagen: un negocio que abre antes de que salga el sol. De ahí vienen, juntos, lo moderno y lo cercano.",
+  "archivo": "reglas/02-amanecer.md",
+  "palabras": 496
+ },
+ {
+  "n": "03",
+  "id": "logo",
+  "titulo": "Logo",
+  "resumen": "Una estrella grande, un punto oscuro detrás, una estrella chica y la palabra VORTA®. Una sola forma, igual en todos lados.",
+  "archivo": "reglas/03-logo.md",
+  "palabras": 344
+ },
+ {
+  "n": "04",
+  "id": "icono-app",
+  "titulo": "Ícono de la app",
+  "resumen": "Dos íconos: Blanco para el día y Noche para el modo oscuro. El favicon de la web es aparte.",
+  "archivo": "reglas/04-icono-app.md",
+  "palabras": 231
+ },
+ {
+  "n": "05",
+  "id": "temporadas",
+  "titulo": "Temporadas",
+  "resumen": "El logo de siempre con un solo detalle de la fecha: un gorro sobre la punta de la estrella, o una flor en lugar del punto. Nada más cambia.",
+  "archivo": "reglas/05-temporadas.md",
+  "palabras": 766
+ },
+ {
+  "n": "06",
+  "id": "color",
+  "titulo": "Color",
+  "resumen": "El blanco es el día. El azul y el morado son el cielo. Lo cálido es la luz del negocio.",
+  "archivo": "reglas/06-color.md",
+  "palabras": 518
+ },
+ {
+  "n": "07",
+  "id": "tipografia",
+  "titulo": "Tipografía",
+  "resumen": "La serif es la voz de una persona. La sans es para trabajar. Las dos viven en la landing y en el sistema.",
+  "archivo": "reglas/07-tipografia.md",
+  "palabras": 292
+ },
+ {
+  "n": "08",
+  "id": "voz",
+  "titulo": "Voz",
+  "resumen": "Hablamos como el vecino que cree en ti: de frente, con cariño y sin palabras raras.",
+  "archivo": "reglas/08-voz.md",
+  "palabras": 294
+ },
+ {
+  "n": "09",
+  "id": "oleos",
+  "titulo": "Óleos",
+  "resumen": "El óleo de Vorta es, antes que nada, una pincelada: cielo azul y violeta que se vuelve luz cálida. Las escenas completas se guardan para momentos muy contados.",
+  "archivo": "reglas/09-oleos.md",
+  "palabras": 911
+ },
+ {
+  "n": "10",
+  "id": "foto-video",
+  "titulo": "Foto y video",
+  "resumen": "Cuando no es pintura, es documental: como si alguien hubiera estado ahí con una cámara de cine.",
+  "archivo": "reglas/10-foto-video.md",
+  "palabras": 271
+ },
+ {
+  "n": "11",
+  "id": "sofia",
+  "titulo": "Sofía",
+  "resumen": "La asistente de Vorta. No tiene cuerpo ni cara: es la estrella sobre aurora y una luz que acompaña. Se nota por lo que hace.",
+  "archivo": "reglas/11-sofia.md",
+  "palabras": 187
+ },
+ {
+  "n": "12",
+  "id": "ui",
+  "titulo": "Reglas de UI",
+  "resumen": "Cómo se construye una pantalla del sistema: la misma marca, en dosis baja.",
+  "archivo": "reglas/12-ui.md",
+  "palabras": 2556
+ },
+ {
+  "n": "13",
+  "id": "vidrio",
+  "titulo": "Vidrio líquido",
+  "resumen": "El material de lo que se toca. Deja ver lo que hay detrás: el óleo, la foto o el blanco. Aquí es donde lo moderno se pone encima de lo cálido sin taparlo.",
+  "archivo": "reglas/13-vidrio.md",
+  "palabras": 281
+ },
+ {
+  "n": "14",
+  "id": "bordes",
+  "titulo": "Bordes, radios y sombras",
+  "resumen": "Cuatro bordes, cinco radios y cuatro alturas. Con eso se dibuja cualquier pantalla.",
+  "archivo": "reglas/14-bordes.md",
+  "palabras": 301
+ },
+ {
+  "n": "15",
+  "id": "iconos",
+  "titulo": "Iconos",
+  "resumen": "Una sola familia, de línea fina y puntas redondas, dibujada con la misma mano que la estrella.",
+  "archivo": "reglas/15-iconos.md",
+  "palabras": 291
+ },
+ {
+  "n": "16",
+  "id": "banners",
+  "titulo": "Banners",
+  "resumen": "Limpios y grandes: una frase, un botón y siempre un detalle de pincelada. El texto va en limpio; la pintura, a un lado.",
+  "archivo": "reglas/16-banners.md",
+  "palabras": 818
+ },
+ {
+  "n": "17",
+  "id": "ux",
+  "titulo": "Reglas de UX",
+  "resumen": "Nuestro trabajo es pensar por el cliente.",
+  "archivo": "reglas/17-ux.md",
+  "palabras": 1485
+ },
+ {
+  "n": "18",
+  "id": "movimiento",
+  "titulo": "Movimiento",
+  "resumen": "Suave y con intención. Lo que se mueve es la pintura: se pinta cuando algo queda listo y se revuelve mientras algo se piensa.",
+  "archivo": "reglas/18-movimiento.md",
+  "palabras": 310
+ },
+ {
+  "n": "19",
+  "id": "redes",
+  "titulo": "Redes",
+  "resumen": "Un feed con vida: una imagen, un color y un blanco en cada fila. Y la misma estrella en todas las redes.",
+  "archivo": "reglas/19-redes.md",
+  "palabras": 1069
+ },
+ {
+  "n": "20",
+  "id": "merch",
+  "titulo": "Merch",
+  "resumen": "Lo que regala una empresa de software e inteligencia artificial que además pinta al óleo: pocas piezas, originales y bien hechas.",
+  "archivo": "reglas/20-merch.md",
+  "palabras": 868
+ },
+ {
+  "n": "21",
+  "id": "mundo",
+  "titulo": "Vorta en el mundo",
+  "resumen": "Cuando la marca sale de la pantalla, casi todo es blanco. Cada pieza lleva una sola cosa: la pincelada, una frase o la estrella.",
+  "archivo": "reglas/21-mundo.md",
+  "palabras": 713
+ },
+ {
+  "n": "22",
+  "id": "consulting",
+  "titulo": "Vorta Consulting",
+  "resumen": "Una submarca de Vorta, para una empresa más grande. Mismo logo, mismos colores y misma letra, con su apellido. Cambian tres cosas: a quién le hablamos, cuánta pintura ponemos y cómo presentamos un número.",
+  "archivo": "reglas/22-consulting.md",
+  "palabras": 3730
+ },
+ {
+  "n": "23",
+  "id": "documentos",
+  "titulo": "Documentos",
+  "resumen": "Una hoja blanca, una mancha de óleo y pocas palabras. La mancha dice de qué familia es el documento.",
+  "archivo": "reglas/23-documentos.md",
+  "palabras": 1926
+ },
+ {
+  "n": "24",
+  "id": "imagenes-ia",
+  "titulo": "Imágenes con IA",
+  "resumen": "Todo pedido de imagen lleva cuatro partes, en este orden. Así salieron los óleos de este libro.",
+  "archivo": "reglas/24-imagenes-ia.md",
+  "palabras": 1079
+ },
+ {
+  "n": "25",
+  "id": "lista",
+  "titulo": "Lista antes de publicar",
+  "resumen": "Diecisiete preguntas. Si una es «no», todavía no está.",
+  "archivo": "reglas/25-lista.md",
+  "palabras": 341
+ }
+]

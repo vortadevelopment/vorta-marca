@@ -1,0 +1,53 @@
+# Guía · Cualquier cosa con la marca
+
+Para lo que no tiene guía propia: el logo, un color, la letra, un ícono, merch, una temporada, una lona, una tarjeta, una firma de correo.
+
+## Siempre
+
+1. Lee `resumen.md`.
+2. Busca el capítulo en `reglas/INDICE.md` y léelo completo antes de hacer nada.
+3. Toma los archivos de `archivos/`. Nada se redibuja.
+4. Al terminar, revisa con `guias/revisar.md`.
+
+## Qué capítulo, según lo que piden
+
+| Piden | Capítulo |
+| --- | --- |
+| El logo, sus versiones, tamaños y aire | `reglas/03-logo.md` |
+| El ícono de la app o el favicon | `reglas/04-icono-app.md` |
+| Una fecha: Navidad, Día de Muertos, Buen Fin… | `reglas/05-temporadas.md` |
+| Un color o una combinación | `reglas/06-color.md` |
+| Letras y tamaños | `reglas/07-tipografia.md` |
+| Un texto | `guias/texto.md` |
+| Un óleo, una pincelada o una foto | `guias/imagen.md` |
+| Un video | `guias/video.md` |
+| Sofía: cómo se ve y cómo habla | `reglas/11-sofia.md` |
+| Una pantalla o un sistema completo | `guias/ui.md` |
+| Vidrio, bordes, radios, sombras, iconos | `reglas/13-vidrio.md`, `14-bordes.md`, `15-iconos.md` |
+| Movimiento y animaciones | `reglas/18-movimiento.md` |
+| Una publicación, un banner o un anuncio | `guias/redes.md` |
+| El perfil de una red: foto y portada | `guias/redes.md` y `archivos/redes/` |
+| Qué significa el nombre, la estrella o el óleo | `resumen.md` y `reglas/01-esencia.md` |
+| Merch | `reglas/20-merch.md` |
+| Lona, espectacular, tarjeta, gafete, oficina | `reglas/21-mundo.md` |
+| Algo de Consulting | `reglas/22-consulting.md` |
+| Un documento | `guias/documento.md` |
+
+## Los archivos
+
+| Carpeta | Qué hay |
+| --- | --- |
+| `archivos/logo/` | Logo y estrella en color, negro y blanco; logo con apellido: Consulting, Commerce e Internal (este, solo para los sistemas del equipo). SVG y PNG. |
+| `archivos/app-icon/` | Los dos íconos de la app: Blanco y Noche. |
+| `archivos/favicon/` | El favicon de la web. |
+| `archivos/temporadas/` | Logo y avatar de cada temporada. |
+| `archivos/redes/` | La foto de perfil y la portada de cada red, a su medida. |
+| `archivos/pinceladas/` | Las pinceladas, con fondo transparente. |
+| `archivos/iconos/` | Los iconos de la casa, en SVG. |
+| `archivos/img/` | Óleos de amanecer, bodegones chicos, óleos de temporada y productos pintados. |
+| `archivos/fonts/` | Cormorant Garamond y Geist. |
+| `archivos/paleta.json` · `archivos/prompts.md` | Los colores y los prompts. |
+
+## Si la regla no existe
+
+No se inventa. Se resuelve con lo más cercano que sí está en el libro, se dice que es una propuesta y se pregunta a quien lleva la marca.

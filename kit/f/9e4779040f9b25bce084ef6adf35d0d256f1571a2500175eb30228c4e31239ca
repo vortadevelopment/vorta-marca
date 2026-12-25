@@ -1,0 +1,355 @@
+# Guía · Ponle el UI
+
+Para cuando alguien pide «ponle el UI», «ponle el UI y UX de Vorta», «el de Consulting», «el de Commerce», o cuando se crea o se cambia cualquier pantalla de un sistema de Vorta.
+
+**Hay un solo UI.** Es el panel. Se usa igual en un sistema de Consulting, en uno de Commerce y en uno interno del equipo de Vorta. Cambian dos cosas: los módulos del menú y el apellido del logo (`Consulting`, `Commerce` o `Internal`).
+
+## Antes de tocar nada
+
+Lee, completos:
+
+- `resumen.md`
+- `reglas/12-ui.md` (reglas de UI, los seis tipos de módulo, el óleo de cada módulo y dónde va cada detalle)
+- `reglas/17-ux.md` (reglas de UX y el estándar de una vista)
+- `reglas/22-consulting.md` (el panel, pantalla por pantalla, y los tres momentos de pintura)
+- `reglas/14-bordes.md` y `reglas/15-iconos.md`
+
+Abre en un navegador `ui/referencia/app.html`, `ui/referencia/entrar.html` y `ui/referencia/piezas.html`. Eso es lo que hay que lograr, en claro y en oscuro (`?tema=oscuro`), en computadora y en celular.
+
+## Lo que se copia, sin redibujar
+
+El panel no se vuelve a diseñar: se copia. Estos archivos salen del brand book y son idénticos a él.
+
+| Archivo | Qué es |
+| --- | --- |
+| `ui/vorta-ui.css` | Todo el estilo del panel: claro, oscuro y celular. No se edita. |
+| `ui/assets/` | Logo, letras, pinceladas y óleos que el panel usa. Va junto al CSS. |
+| `ui/vorta-ui.js` | El comportamiento mínimo: tema, barra, menú, historial y su buscador, el envío del chat, etapas, ticket, la pincelada de «listo» y el aviso de «Guardado». En HTML sin marco se usa tal cual; con React, Vue u otro, es la referencia. |
+| `ui/referencia/vistas/*.html` | Cada pantalla, lista para pasar al marco del proyecto. Los seis tipos de módulo son `modulo-*.html`. |
+| `ui/referencia/piezas/*.html` | Botones, campos, banners, anuncios, vidrio, bordes, iconos, movimiento, cada tipo de módulo en celular (`celular-*.html`), los tres momentos (`momento-*.html`) y los óleos de módulo. |
+
+## Pasos
+
+1. **Conoce el proyecto.** Qué marco usa (React, Next, Vue, HTML), dónde viven las rutas, el diseño base y los estilos, qué módulos tiene el sistema y con qué datos reales cuenta. Si es un sistema de Consulting, cuál es el logo y el nombre del cliente.
+2. **Copia el estilo.** Pon `vorta-ui.css` y la carpeta `assets/` juntos en la carpeta pública o de estilos del proyecto. Cárgalo una vez, en el diseño base. No lo partas ni lo reescribas en otro sistema de estilos: las clases se usan tal cual.
+3. **Pon el tema.** `<html data-tema="claro">`. El oscuro es `data-tema="oscuro"`. Claro es el de entrada; cada persona lo cambia en Vorta Settings y se recuerda.
+4. **Arma el marco** a partir de `ui/referencia/app.html`: `<div class="vp-win v-app">` con la barra abierta, la barra cerrada y la vista. Conserva las clases y el orden del marcado: la barra y cada vista son hijas directas de `.v-app`. En HTML sin marco, carga también `vorta-ui.js`. Con React, Vue u otro, pásalo a componentes; el estado va en el estado del propio marco, con las mismas clases y llaves (abajo, «Estado y comportamiento»).
+5. **Llena la barra.** Arriba, el logo con su apellido: `Vorta | Consulting`, `Vorta | Commerce` o, si el sistema es del equipo de Vorta, `Vorta | Internal` (ver «Sistema interno», abajo). Luego la empresa. Luego Inicio y Sofía, siempre primero. En medio, los módulos reales de ese sistema, cada uno con su ícono de la casa y su palabra. Abajo, fijos: Vorta Store, Configuración del sistema y Vorta Settings. Al pie, la pincelada (`.vp-oil`) llega hasta el borde de abajo de la pantalla: la barra ocupa todo el alto y no deja margen debajo. Nunca se corta. Estos lugares no se quitan aunque el sistema todavía no los tenga conectados: abren su vista con una frase honesta («Sofía todavía no está conectada a este sistema») y el siguiente paso. Nunca una pantalla de muestra con datos inventados.
+6. **Pasa cada pantalla.** Entrar, Inicio, Sofía, Vorta Store, Configuración del sistema y Vorta Settings salen de `ui/referencia/vistas/`. Cada módulo del cliente se arma con uno de **los seis tipos de módulo** (abajo): se elige el tipo, se copia su vista y se llena con los datos reales. En la referencia todo es dibujo (`<span>` y `<p>`); en el sistema, lo que se toca es un `<button>` y lo que lleva a otro lugar es un `<a>`, con la misma clase. El CSS ya los deja idénticos y les pone el foco del teclado.
+7. **Conecta datos reales.** Los nombres, cifras y textos de la referencia son de muestra: se quitan todos. Donde no hay datos todavía va un estado vacío dibujado (`.v-momento`: el óleo del módulo, una frase en serif y el siguiente paso). Nunca se inventan cifras, clientes, novedades ni respuestas de Sofía. Inicio saluda con el nombre real de la persona y enseña solo lo que el sistema sabe hoy; lo que no existe todavía (novedades, banda de cifras) no se dibuja.
+8. **Revisa** con `guias/revisar.md` antes de entregar.
+
+## Los seis tipos de módulo
+
+Todo módulo, de cualquier sistema, es uno de estos seis. Se elige por lo que la persona viene a hacer. No se inventa un séptimo: si algo no cabe, se parte en dos vistas.
+
+| La persona viene a | Tipo | Módulos | Se copia de | En celular |
+| --- | --- | --- | --- | --- |
+| Encontrar una cosa entre muchas | **Lista** | Clientes, proveedores, productos, inventario, facturas, equipo | `vistas/modulo-lista.html` | `piezas/celular-y-buscador.html` |
+| Ver todo de una sola cosa | **Ficha** | Un cliente, un proveedor, un producto, un pedido | `vistas/modulo-ficha.html` | `piezas/celular-ficha.html` |
+| Mover algo de una etapa a la siguiente | **Tablero** | Prospectos, pedidos, cobranza, producción, agenda | `vistas/modulo-tablero.html` | `piezas/celular-tablero.html` |
+| Saber cómo va el negocio | **Números** | Finanzas, ventas, reportes | `vistas/modulo-numeros.html` | `piezas/celular-numeros.html` |
+| Dar de alta o cambiar algo | **Formulario** | Nuevo cliente, nuevo producto, nueva factura, ajustes | `vistas/modulo-formulario.html` | `piezas/celular-formulario.html` |
+| Cobrarle a quien tiene enfrente | **Cobro** | Punto de venta y caja | `vistas/modulo-cobro.html` | `piezas/celular-cobro.html` |
+
+Un módulo puede usar varios: de la lista se abre la ficha y de la ficha, el formulario.
+
+Cada tipo tiene su orden fijo, su versión de celular, sus detalles de Vorta y sus topes. Están en `reglas/12-ui.md`, tipo por tipo: se leen antes de armar la vista y se respetan tal cual. Lo que más se olvida:
+
+- **Lista:** tres cifras, cinco filtros, seis columnas y una acción por renglón. En celular la tabla se vuelve lista.
+- **Ficha:** arriba quién es y un solo botón principal. A la izquierda lo último que pasó; a la derecha, sus datos.
+- **Tablero:** cinco etapas como máximo, de izquierda a derecha. En celular, una etapa a la vez: las etapas son pestañas y nunca se desliza de lado.
+- **Números:** tres cifras y una sola gráfica, de un color. La cifra que importa y el mes en curso van en azul y morado. Las comparaciones se escriben con palabras.
+- **Una gráfica nunca va sin su unidad ni sus cantidades.** La unidad va junto al título (`<span class="mt-u">miles de pesos</span>`). Cada barra lleva su cifra arriba (`<i style="height:52%"><b>97</b></i>`) y su fecha debajo (`.mt-axis`). En «de dónde sale» (`.mt-split`), cada renglón lleva su cantidad en `<em>`. La gráfica de Inicio va igual: `.vp-bars` con la cifra en cada barra y `.vp-axis` debajo. Si la gráfica viene de una librería, lleva su eje con unidad o la cifra en cada dato. Nunca barras solas: sin cantidades no se ve nada.
+- **Formulario:** una columna, la etiqueta arriba de cada campo. El botón espera y dice qué falta. Sofía lo llena con una foto.
+- **Cobro:** teclas de 56 px o más y el total es lo más grande de la pantalla. Mientras se cobra no hay banners, notas ni óleo de adorno. En celular el ticket sube desde abajo. La tecla que ya está en el ticket lleva el contorno azul y morado y su cuenta (`.mt-tecla.on` con su `<i>`); al vaciar el ticket, se quitan.
+
+En las seis: el nombre del módulo, «Tengo una idea» arriba a la derecha y una sola nota de Sofía, al final.
+
+## El óleo de cada módulo
+
+Cada módulo lleva su óleo: un objeto del oficio, el mismo en todos los sistemas. Va **al final de la franja de cifras** (150 px en computadora, 86 px de alto en celular) y al centro cuando el módulo está vacío. Nunca detrás de una cifra, dentro de una tabla, en un formulario ni en el cobro.
+
+Los diez que existen están en `ui/assets/img/modulo/` y se ven juntos en `piezas/oleos-de-modulo.html`: productos, inventario, clientes, proveedores, pedidos, prospectos, ventas, finanzas, agenda y equipo. Un módulo que no está en la lista usa el más cercano.
+
+**Solo óleos del kit.** Todo óleo de un sistema sale de esta carpeta y se copia tal cual, con `vorta_copiar`: los de módulo en `ui/assets/img/modulo/`, los de Entrar e Inicio en `ui/assets/img/`, los de noche en `ui/assets/img/oscuro/`, las pinceladas en `ui/assets/pinceladas/` y el resto de los aprobados en `archivos/img/`. No se trae uno de fuera (banco de imágenes, otro autor, otro estilo, una foto con filtro de óleo) ni se genera uno para el proyecto. Si la persona pide uno nuevo para su sistema, dile la regla: va el más cercano, y el nuevo se pinta una sola vez, entra al kit y llega a todos los sistemas. Lo único que se pinta al momento es el producto sin foto. El revisor avisa de un óleo que no es del kit.
+
+En el cobro y en las listas, **el producto que no tiene foto se pinta al óleo** sobre blanco (los de muestra están en `ui/assets/img/prod-*.webp`). En oscuro va sobre un lienzo claro y redondeado, como ya lo hace el CSS.
+
+Los nueve detalles que hacen que un módulo se vea hecho por Vorta (óleo, pincelada, aro, estrella, azul y morado, cristal, lino, serif y la línea que se pinta) tienen cada uno su lugar y su «nunca»: la tabla está en `reglas/12-ui.md`, «Dónde va cada detalle Vorta».
+
+## Los tres momentos de pintura, sí o sí
+
+Van en todo sistema, del punto de venta a finanzas. Sin ellos el sistema no está terminado. Están dibujados en `piezas/momento-listo.html`, `momento-pensando.html` y `momento-cargando.html`; los tiempos, en `reglas/18-movimiento.md`.
+
+| Momento | Qué pasa | Sí o sí | Nunca |
+| --- | --- | --- | --- |
+| **Listo** | Una pincelada cruza una vez bajo la palabra y se queda. | Al cobrar una venta, al publicar, al cerrar el día y al llevar una tarjeta a la última etapa. | Detener a la persona. Cuadros verdes. |
+| **Pensando** | El aro se pinta, se desvanece y se vuelve a pintar, junto a una frase que dice qué hace Sofía. | En la nota de Sofía, en «Tengo una idea», en su conversación y cuando llena un formulario. | Girando, con algo en medio, o cuando no hay espera. |
+| **Cargando** | Una línea se pinta bajo el nombre de la vista; lo que viene se dibuja en bloques de lino, quietos. | Al abrir un módulo o una ficha, al cambiar de periodo y al buscar. | Brillo que corre sobre los bloques. Nada rebota ni parpadea. |
+
+Lo de todos los días (guardar un campo, un ajuste, dar de alta un proveedor) solo dice «Guardado», en gris: la pincelada es para lo que cuenta. Si la persona pidió reducir movimiento, todo aparece ya pintado y quieto.
+
+Cómo se arman, para que no queden a medias:
+
+- **Listo.** La pincelada es `.mo-line` dentro de `.mt-done` (o `.mt-meta` bajo la última etapa del tablero). Se pinta al ponerle `.play` a su contenedor: `Vorta.pintar(el)` lo hace. El CSS trae la animación.
+- **Pensando.** Solo donde Sofía trabaja de verdad y hay espera. Un sistema que todavía no tiene a Sofía conectada no lo finge: el lugar de Sofía lo dice con palabras, y en el archivo de esa vista se deja `<!-- vorta-revisar: ok momento-pensando — Sofía todavía no está conectada -->`.
+- **Cargando.** Se dibuja en todas las vistas, y se enseña cuando la espera pasa de un segundo: antes no se muestra nada. De uno a tres segundos, la línea y los bloques de lino; a los tres, una frase; a los diez, cuánto falta y cómo cancelar (`reglas/17-ux.md`).
+
+## Piezas para un sistema de verdad
+
+La referencia es un dibujo: no tiene estados vacíos ni cosas que se mueven. Estas piezas ya vienen en `vorta-ui.css` para que nadie las invente distinto en cada sistema.
+
+| Hace falta | Se usa | Cómo |
+| --- | --- | --- |
+| Un módulo vacío, sin conectar o «no se encontró» | `.v-momento` | `<div class="v-momento"><img src="…/img/modulo/proveedores.webp" alt=""><b>Aún no hay proveedores.</b><span>Agrega el primero y aquí aparece.</span><button class="btn-aurora">Agregar proveedor</button></div>` |
+| Decir «Guardado» | `.v-aviso` | `Vorta.aviso('Guardado')`. Con deshacer: `Vorta.aviso('Proveedor borrado', deshacer)`. Gris, pasa solo y nunca detiene. |
+| Tabla en computadora, lista en celular | `.v-compu` · `.v-celular` | Se escriben las dos marcas: `<table class="uv-table v-compu">` y `<ul class="uv-list v-celular">`. Se ve la que toca. |
+| Mover una tarjeta del tablero | `.v-mover` | `<button class="v-mover">Mover a Cotizado</button>`, al final de `.mt-card`. Con ratón aparece al pasar por la tarjeta; con el dedo está siempre. Con más de una etapa posible, abre un menú con las etapas. |
+| Las columnas del tablero | `--etapas` | `<div class="mt-board" style="--etapas: 3">`. De dos a cinco. |
+| Una etapa o una lista sin nada | `.v-nada` | `<p class="v-nada">Nada por aquí.</p>`, en gris. |
+| Un producto sin óleo todavía, en el cobro | `.v-inicial` | `<span class="v-inicial">C</span>` en lugar de la imagen, mientras el óleo se pinta. |
+| El botón del cobro, mientras espera | `.btn-wait.mt-pay` | Ocupa el lugar del de cobrar, para que nada brinque. |
+| El apellido del logo | `.vcl` | La palabra dentro de `<b class="serif">`: `Consulting`, `Commerce` o `Internal`. Va igual en la tarjeta de entrada (`.vcl.cp-vcl`) y arriba del menú (`.vcl.vp-vcl`). |
+| El color del cliente (Consulting) | `--cliente` | `<html style="--cliente: #1F4D3A">`. Pinta su inicial al entrar, en la barra y en Inicio. Sin él, tinta. |
+| El folio de un pedido o una factura | JetBrains Mono, 13 px | En gris, junto al nombre: `VTA-001042`. Es lo único que va en esa letra, junto con las cifras técnicas. |
+
+Lo que estas piezas no cubren se dibuja con las mismas: línea fina, radios 6 · 10 · 16 · 20, Geist y tinta.
+
+## Estado y comportamiento
+
+Con un marco (React, Vue, Next), el estado vive en el marco. Se conservan estas clases y llaves, que son las que el CSS lee:
+
+| Qué | Dónde | Cómo |
+| --- | --- | --- |
+| Tema | `<html data-tema="claro">` u `"oscuro"` | Se recuerda en `localStorage`, llave `vorta-tema`. |
+| Barra cerrada | `.v-app.cerrada` | Se recuerda en `vorta-barra` (`abierta` o `cerrada`). |
+| Menú del celular abierto | `.v-app.menu` | Se cierra al elegir un lugar y al tocar el velo (`.v-velo`). |
+| Lugar activo | `.vp-i.on` y `aria-current="page"` | Uno solo por barra. |
+| Historial de Sofía | `.vp-sofia.historial` | Cerrado de entrada. Se abre con la lupa y se cierra con ella o con Esc. |
+| Buscador sin resultados | `.vp-hist.vacio` | Deja ver el renglón `.vp-hv`. |
+| El último turno del chat | `.vp-a.v-resto` | Lleva el alto mínimo que deja subir el mensaje nuevo. Lo pone `Vorta.enviar`. |
+| Etapa a la vista (celular) | `.mt-col.ver` | Una sola; la primera de entrada. |
+| Ticket abierto (celular) | `.mt-ticket.abierto` | Se abre y se cierra al tocar el total. |
+| La pincelada de «listo» | `.play` en `.mt-done` | Se quita y se vuelve a poner para repetirla. |
+| Lo que no se ve | el atributo `hidden` | El CSS lo respeta en todo el panel. |
+
+El celular se acomoda solo por lo que la vista trae dentro: `.mt-pos` baja el ticket y `.mt-end` deja el botón del formulario fijo abajo. No hace falta ningún atributo extra.
+
+## El chat de Sofía
+
+Se comporta como los chats que la gente ya conoce (Claude, ChatGPT). Tres reglas, sí o sí:
+
+1. **La lupa.** Arriba a la izquierda del chat (`.vp-ctop`), siempre a la vista; a su lado, el lápiz de conversación nueva. Abre el historial (`.vp-hist`): un campo para buscar y las conversaciones por fecha. Se busca al escribir y, al tocar una, se abre donde se quedó. Un chat sin lupa no está terminado.
+2. **Al enviar, el mensaje sube.** El mensaje nuevo queda en el borde de arriba de la conversación y la respuesta de Sofía se escribe debajo, con el aro de «pensando» mientras llega. Lo anterior queda arriba, a un gesto.
+3. **La página no se desliza.** La vista mide lo que la pantalla. Solo se desliza la caja de mensajes (`.vp-msgs`). La lupa y la barra de escribir (`.vp-comp`) no se mueven nunca, ni con una conversación larga.
+
+El orden de la vista (completa en `ui/referencia/vistas/sofia.html`):
+
+```html
+<div class="vp-main vp-sofia">
+  <p class="vp-ctop">…la lupa y el lápiz…</p>
+  <div class="vp-hist">…buscar, y las conversaciones por fecha…</div>
+  <div class="vp-chat">
+    <div class="vp-msgs">…los mensajes: .vp-u (la persona) y .vp-a (Sofía)…</div>
+    <p class="vp-chips">…sugerencias…</p>
+    <form class="vp-comp" data-enviar>…la barra de escribir…</form>
+  </div>
+</div>
+```
+
+| Qué | Cómo |
+| --- | --- |
+| La página quieta | `.vp-sofia` mide el alto de la pantalla (`100dvh`; en computadora, menos el marco) y `.vp-chat` es una columna. Ya viene en `vorta-ui.css`. |
+| Solo la conversación se desliza | `.vp-msgs` lleva `flex: 1`, `min-height: 0` y `overflow-y: auto`. Las sugerencias y la barra van fuera de ella. Una sola barra de scroll. |
+| El mensaje sube | `Vorta.enviar(texto)` agrega el mensaje, lo sube al borde de arriba y devuelve el lugar donde se escribe la respuesta. El formulario `data-enviar` lo llama solo y avisa con el evento `vorta:mensaje` (`detail.texto` y `detail.respuesta`). |
+| Con React, Vue u otro | Lo mismo en el estado del marco: el último turno (`.vp-a.v-resto`) lleva de alto mínimo lo que mide la caja menos el mensaje, y la caja se desliza hasta el mensaje nuevo. Sin ese alto mínimo, el mensaje no alcanza a subir. |
+| Buscar | `Vorta.buscarChat(texto)` filtra la muestra. En un sistema real se busca en las conversaciones guardadas de esa persona. Si no hay nada: «No hay conversaciones con esas palabras.» |
+| En celular | Igual: la barra abajo, sobre el área segura, y la conversación se desliza sola. La letra del campo mide 16 px para que el aparato no haga zoom. |
+
+Nunca: la barra de escribir que se va con el scroll, el mensaje nuevo que se queda abajo pegado a la barra, dos barras de scroll, ni un chat sin buscador.
+
+## Estándares de todo sistema
+
+Diez cosas que todo sistema cumple **desde la demo** y mantiene en cada módulo y pantalla que se agregue. Están en `reglas/22-consulting.md` («Estándares de todo sistema»), `reglas/12-ui.md` («En cualquier pantalla») y `reglas/17-ux.md` («Lo que falla se dice en palabras de la persona»).
+
+**Antes de empezar:** revisa la arquitectura del proyecto y anota qué ya está hecho, qué está incompleto y qué falta. Corrige respetando lo que hay; no dupliques componentes ni funciones.
+
+| # | Estándar | Cómo se cumple |
+| --- | --- | --- |
+| 1 | **Se siente como una app.** Computadora, laptop, tableta y celular; de pie y acostado. | El panel ya se acomoda solo y respeta las áreas seguras. Falta lo del proyecto: el manifiesto de la app (hay uno de ejemplo en `ui/referencia/manifest.webmanifest`: nombre del sistema, `display: standalone`, fondo blanco e iconos de `archivos/app-icon/`) y `<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">`. |
+| 2 | **Solo se mueve lo que debe.** | Ya viene en `vorta-ui.css`: nada se desliza de lado, la barra y el botón principal quedan fijos y un jalón no recarga la app. No pongas `overflow-x: auto` en una vista ni anchos fijos mayores que la pantalla. Lo que se desliza es el contenido de la vista. |
+| 3 | **Usa toda la pantalla.** | El marco llena la pantalla y el contenido crece al cerrar la barra. No encierres una tabla o un tablero en un contenedor más chico ni dejes márgenes de más. |
+| 4 | **Sin zoom por accidente.** | Ya viene: campos de 16 px en celular, sin doble toque y, en la app instalada, sin pellizco. No uses `user-scalable=no` ni `maximum-scale=1`: bloquean también el zoom de accesibilidad. |
+| 5 | **Los errores, en palabras de la persona.** | Ningún código llega a la pantalla. Abajo. |
+| 6 | **Seguro desde la demo.** | Abajo. |
+| 7 | **Entrar, completo.** | Las doce pantallas, abajo. |
+| 8 | **Usuarios.** | El módulo, abajo. |
+| 9 | **Se instala desde Entrar.** | `Vorta.instalar()` y `.v-instalar`, abajo. |
+| 10 | **Todo es de la misma casa.** | Las piezas del panel se reutilizan. Ningún botón sin función, ninguna pantalla a medias ni camino sin salida. Lo vacío lleva su estado (`.v-momento`). Todo está conectado al backend. |
+
+### 5 · Los errores, en palabras de la persona
+
+Cada error del servidor se traduce en un solo lugar del proyecto (un mapa de código a frase). La frase dice qué pasó y cómo se arregla. Se dice en calma: en tinta, sin rojo ni amarillo y sin culpas.
+
+| Así no | Así sí |
+| --- | --- |
+| `hay_renglones_por_aceptar` | Hay productos pendientes de aceptar. |
+| `product_not_found` | Este producto no existe en el catálogo. |
+| `invalid_credentials` | El correo o la contraseña son incorrectos. |
+| `permission_denied` | No tienes permisos para realizar esta acción. |
+| `network_error` | Revisa tu conexión a internet e inténtalo nuevamente. |
+
+- Un código que no está en el mapa nunca se enseña tal cual: sale una frase general («No se pudo. Inténtalo otra vez.») y el detalle va a la bitácora.
+- Cuatro avisos en todo módulo: **cargando** (el momento de pintura), **se logró** («Guardado», o la pincelada si cuenta), **no se pudo** (la frase, junto a lo que falló) y **confirmar** (lo que no tiene regreso o toca dinero).
+- Si algo falla y tiene arreglo, lo que la persona ya escribió se conserva.
+
+### 6 · Seguro desde la demo
+
+- Autenticación segura.
+- Rutas privadas protegidas.
+- Acceso por roles y permisos.
+- Cada empresa y cada sucursal ve solo su información.
+- Los permisos se validan en el backend, no solo en la pantalla.
+- Datos sensibles protegidos.
+- Sesiones manejadas de forma segura.
+- Políticas de seguridad en la base de datos, con RLS cuando corresponda.
+- Bitácora de las acciones importantes: quién, qué y cuándo.
+- Las operaciones críticas se confirman.
+
+Ninguna función nueva debilita una regla de seguridad que ya existe.
+
+### 7 · Entrar, completo
+
+Doce pantallas, todas funcionando. Todas usan la tarjeta de Entrar (`ui/referencia/vistas/entrar.html`) sobre el mismo óleo: cambian el título en serif, una línea, los campos y el botón. Los títulos son una sugerencia en la voz de Vorta; se ajustan al sistema.
+
+| Pantalla | Título | Lleva | Botón |
+| --- | --- | --- | --- |
+| Iniciar sesión | «Buenos días.» | Correo, contraseña, «Olvidé mi contraseña» e «Instalar aplicación» | Entrar |
+| Registro, cuando aplica | «Crea tu cuenta.» | Nombre, correo y contraseña | Crear cuenta |
+| Olvidé mi contraseña | «Recupera tu contraseña.» | Correo | Enviar correo |
+| El correo para recuperarla | Asunto claro | Una línea y un botón. El enlace vence. | Cambiar contraseña |
+| Correo enviado | «Te mandamos un correo.» | A qué correo, y qué hacer si no llega | Volver a entrar |
+| Nueva contraseña | «Elige una contraseña nueva.» | Contraseña y confirmación | Guardar contraseña |
+| Contraseña actualizada | «Tu contraseña quedó cambiada.» | Nada más | Entrar |
+| Verificar el correo | «Confirma tu correo.» | A qué correo se mandó | Reenviar correo |
+| Enlace vencido o inválido | «Este enlace ya no sirve.» | Por qué, en una línea | Pedir uno nuevo |
+| Sesión vencida | «Tu sesión se cerró.» | Por seguridad, después de un tiempo sin uso | Entrar otra vez |
+| Sin acceso | «Esta parte no es para tu cuenta.» | A quién pedírselo | Volver a Inicio |
+| Cerrar sesión | «Hasta luego.» | Nada más | Entrar |
+
+### 8 · Usuarios
+
+Todo sistema trae su módulo de usuarios, armado con los mismos tipos de vista.
+
+| Vista | Tipo |
+| --- | --- |
+| Usuarios, con su estado | Lista |
+| Añadir usuario · Invitar usuario · Editar usuario | Formulario |
+| Un usuario: sus datos, su rol y lo último que hizo | Ficha |
+| Roles y permisos | Lista y formulario |
+| Invitaciones pendientes: reenviar o cancelar | Lista |
+| Aceptar invitación · Primera contraseña | Tarjeta de Entrar |
+| Desactivar y reactivar | Una acción en la ficha; se confirma |
+
+Al añadir se pide: nombre completo, correo, teléfono si hace falta, rol, sucursales asignadas, permisos específicos y estado de la cuenta.
+
+1. Quien administra toca «Añadir usuario».
+2. Escribe los datos del colaborador.
+3. Le asigna rol, permisos y sucursales.
+4. El sistema manda una invitación segura.
+5. El colaborador la acepta y pone su contraseña.
+6. Entra solo a la información y las funciones que le tocan.
+
+Las invitaciones vencen, y se pueden reenviar o cancelar.
+
+### 9 · Instalar la app
+
+En Entrar hay un botón «Instalar aplicación», visible antes de iniciar sesión, y otro en Configuración.
+
+```html
+<button type="button" class="v-instalar" data-instalar>Instalar aplicación</button>
+<ol class="v-pasos" data-instalar-pasos hidden></ol>
+```
+
+`vorta-ui.js` ya lo conecta: si el navegador permite instalar, instala al tocar; si no, enseña los tres pasos de ese aparato (iPhone, Android o computadora). Cuando la app ya está instalada, el botón no aparece. Con un marco, usa `Vorta.instalar()`: devuelve `instalada`, `despues` o `pasos` (con el aparato y sus pasos).
+
+## Lo que no se cambia
+
+- El orden de la barra, sus medidas (240 abierta, 64 cerrada) y que se colapse y se acuerde.
+- Un solo botón principal por pantalla, de tinta. Arriba a la derecha en computadora; abajo y fijo en celular.
+- En celular se entra al chat con Sofía, con la caja para escribir abajo. Lo demás está en el menú. No hay barra de lugares abajo.
+- Los seis tipos de módulo, con su orden y sus topes, y los tres momentos de pintura.
+- Los diez estándares de todo sistema, desde la demo.
+- La tabla se vuelve lista en celular: nombre, un dato y una cifra. Nunca se desliza de lado.
+- Un detalle de óleo por zona; en un módulo, el suyo, al final de la franja de cifras. El óleo de Entrar es uno solo y no se elige.
+- Todos los óleos son del kit, tal cual: ninguno de fuera ni generado para el proyecto. La excepción es el producto sin foto.
+- El cristal solo en lo que flota: la tarjeta de entrada, la barra de Sofía y la barra de selección.
+- Sin rojo ni amarillo, sin emojis como iconos, sin otra letra que Cormorant y Geist.
+
+## Si el proyecto ya tiene su propio sistema de estilos
+
+Se conserva lo que funciona del proyecto (rutas, datos, permisos, lógica) y se cambia la capa visual. Si usa Tailwind u otro, las clases del panel conviven con él: no se traducen a utilidades. Los colores, radios y letras del proyecto se alinean con `ui/tokens.css`. Lo que el panel no cubre (una gráfica especial, un calendario) se dibuja con las mismas piezas: línea fina, radios 6 · 10 · 16 · 20, Geist, tinta, y aurora solo para lo seleccionado.
+
+## Medidas que más se preguntan
+
+| Qué | Medida |
+| --- | --- |
+| Fila del menú | 40 px (44 en celular) |
+| Fila de tabla | 56 px |
+| Pestañas de un módulo | 48 px |
+| Botón y campo | 36 px en computadora, 44 en celular |
+| Barra flotante de cristal | 52 px |
+| Radios | 6 etiquetas · 10 campos · 16 tarjetas · 20 paneles · píldora en botones |
+| Iconos | Dibujados en cuadrícula de 24 × 24, trazo 1.5, sin relleno. En la barra del panel se ven a 17 px. |
+| Texto | 16 px en celular y en lo que se lee de corrido; nada menor a 13 px. |
+
+Las medidas del panel en computadora (texto de 13.5 px en la barra, botones de 34 a 36 px) ya están en el CSS y son las aprobadas: no se agrandan a mano. La regla de 44 px es para lo que se toca con el dedo, y el CSS la aplica sola en celular. La serif se usa de 20 px en adelante en todo lo que se arme nuevo.
+
+**Iconos.** Los de la casa están en `archivos/iconos/` (inicio, clientes, productos, inventario, pedidos, ventas, dinero, calendario, mensajes, avisos, ajustes, buscar, agregar, listo, tienda y Sofía). Se pegan como SVG en línea, con `stroke="currentColor"`. El que falte (proveedores, equipo, reportes) se toma de Lucide con trazo 1.5 y sin relleno. Nunca un emoji ni otra familia de iconos.
+
+**Buscar en una lista.** La búsqueda aparece cuando la lista pasa de 20 renglones; con menos, la cabecera lleva solo el nombre y el botón.
+
+## Sistema interno: Vorta | Internal
+
+Los sistemas que usa el equipo de Vorta para trabajar (el panel de Customer Success, el de ventas, administración, herramientas del equipo) llevan el apellido **Internal**. Es el mismo logo y el mismo panel: no cambia ningún color, letra ni medida. El apellido dice de un vistazo que ese sistema es de casa.
+
+- **Dónde va:** en la tarjeta de entrada y arriba del menú, igual que «Consulting». Con el menú cerrado queda la estrella.
+
+  ```html
+  <span class="vcl vp-vcl"><img src="assets/logo/vorta-logo-color.svg" alt="Vorta"><i></i><b class="serif">Internal</b></span>
+  ```
+
+- **En el lugar del cliente** (al entrar, en el selector de la barra y junto al saludo) va la estrella de Vorta y el nombre del área: `<i class="cl-mark"><img src="assets/logo/vorta-estrella-color.svg" alt=""></i>` y «Customer Success», «Ventas», «Equipo Vorta». No se define `--cliente`.
+- **Solo adentro.** «Internal» nunca sale en algo que ve un cliente: ni en documentos, ni en redes, ni en una propuesta, ni en una pantalla del cliente. Hacia afuera firma Vorta.
+- **Los archivos:** `archivos/logo/vorta-internal-color.png`, `-negro.png` y `-blanco.png`, para cuando el logo va como imagen. En pantalla se arma con `.vcl`, como arriba.
+- Todo lo demás es igual que en cualquier sistema: los seis tipos de módulo, los tres momentos de pintura, los diez estándares y `vorta_revisar` antes de entregar. No lleva «Powered by Vorta».
+
+## Glosario de clases
+
+| Clase | Qué es |
+| --- | --- |
+| `.vp-win.v-app` | El marco: barra y vista |
+| `.vp-side` · `.vp-side.mini` | La barra abierta y la cerrada |
+| `.vcl` | El logo con su apellido |
+| `.vp-i` · `.vp-i.on` | Un lugar del menú y el lugar activo |
+| `.vp-main` | La superficie de una vista |
+| `.vp-head` · `.cl-hello` · `.vp-search` | Cabecera de Inicio: saludo y búsqueda |
+| `.vp-news` | La novedad de Inicio |
+| `.vp-band` | La banda de cifras |
+| `.vp-sofia` · `.vp-chat` · `.vp-msgs` · `.vp-act` · `.vp-comp` | Sofía: conversación, caja de mensajes (la única que se desliza), tarjeta de acción y barra de escribir |
+| `.vwm` · `.vh` · `.vw` | Vorta Store: el principal y los widgets |
+| `.vp-cfg` · `.vp-mod` · `.vp-sw` | Configuración: temas, renglones e interruptor |
+| `.vp-settings` · `.vp-set` · `.vp-row` | Vorta Settings |
+| `.uv-main` · `.uv-head` · `.uv-nums` · `.uv-table` · `.uv-note` | La vista de un módulo: cabecera, cifras, tabla y la nota de Sofía |
+| `.mt-band` · `.mt-oil` · `.mt-key` | La franja de cifras con el óleo del módulo; la cifra que importa |
+| `.mt-back` · `.mt-id` · `.mt-cols` · `.mt-hist` · `.mt-data` | Ficha: de dónde vienes, quién es, lo último y sus datos |
+| `.mt-board` · `.mt-col` · `.mt-st` · `.mt-card` · `.mt-col.fin` | Tablero: etapas, tarjetas y la última etapa, con su pincelada |
+| `.mt-two` · `.mt-chart` · `.mt-u` · `.mt-axis` · `.mt-split` · `.mt-say` | Números: la gráfica con su unidad (`.mt-u`) y la cifra de cada barra (`<i><b>97</b></i>`), de dónde sale con sus cantidades y la comparación con palabras |
+| `.mt-form` · `.mt-fields` · `.mt-group` · `.mt-opts` · `.btn-wait` | Formulario: grupos, opciones y el botón que espera |
+| `.mt-pos` · `.mt-teclas` · `.mt-tecla` · `.mt-ticket` · `.mt-total` · `.mt-pay` | Cobro: teclas, ticket, total y el botón de cobrar |
+| `.mt-done` · `.mo-line` · `.ax-think` · `.sr-ring` · `.mo-bar` · `.sk` | Los tres momentos: listo, pensando y cargando |
+| `.v-momento` · `.v-aviso` · `.v-nada` | Módulo vacío o sin conectar; el aviso de «Guardado»; una etapa sin nada |
+| `.v-compu` · `.v-celular` · `.v-mover` · `.v-inicial` | Lo que solo se ve en computadora o en celular; mover una tarjeta; el producto sin óleo |
+| `.btn-aurora` | El botón principal (de tinta; el nombre es antiguo) |
+| `.cp-login` | La pantalla de entrar |

@@ -1,0 +1,153 @@
+/* Vorta UI — comportamiento mínimo del panel. Sin dependencias.
+   Tema (claro u oscuro), barra que se colapsa, menú en celular, historial de Sofía y su buscador, el envío del chat (el mensaje sube, la barra de escribir no se mueve), etapas del tablero y ticket del cobro en celular,
+   la pincelada de «listo», el aviso de «Guardado», «Instalar aplicación» y cambio de vista por #ancla.
+   En un proyecto de HTML sin marco, este archivo se usa tal cual. Con React, Vue u otro, esto se pasa al estado del propio marco
+   y aquí queda como referencia: las clases y las llaves que hay que conservar están en guias/ui.md, «Estado y comportamiento». */
+(function () {
+  var doc = document.documentElement;
+  var get = function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } };
+  var set = function (k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} };
+  var q = new URLSearchParams(window.location.search);
+
+  function tema(t) {
+    t = t === 'oscuro' ? 'oscuro' : 'claro';
+    doc.setAttribute('data-tema', t); set('vorta-tema', t);
+    document.querySelectorAll('[data-tema-elige]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-tema-elige') === t)); });
+    return t;
+  }
+  tema(q.get('tema') || get('vorta-tema') || 'claro');
+
+  var app = document.querySelector('.v-app');
+  function barra(cerrada) { if (!app) return; app.classList.toggle('cerrada', !!cerrada); set('vorta-barra', cerrada ? 'cerrada' : 'abierta'); }
+  function ir(vista) {
+    if (!app) return;
+    var destino = app.querySelector(':scope > [data-vista="' + vista + '"]'); if (!destino) return;
+    app.querySelectorAll(':scope > [data-vista]').forEach(function (v) { v.hidden = v !== destino; });
+    app.setAttribute('data-vista', vista); app.classList.remove('menu');
+    var puesto = {};
+    app.querySelectorAll('.vp-side .vp-i').forEach(function (i) {
+      var lado = i.closest('.mini') ? 'mini' : 'abierta', va = i.getAttribute('data-ir') === vista && !puesto[lado];
+      i.classList.toggle('on', va); if (va) { puesto[lado] = true; i.setAttribute('aria-current', 'page'); } else i.removeAttribute('aria-current');
+    });
+    window.scrollTo(0, 0);
+  }
+  // el historial de Sofía: cerrado de entrada
+  function historial(abierto) {
+    var s = app && app.querySelector('.vp-sofia'), b = s && s.querySelector('[data-historial]'); if (!s) return;
+    s.classList.toggle('historial', !!abierto);
+    if (b) { b.classList.toggle('on', !!abierto); b.setAttribute('aria-expanded', String(!!abierto)); }
+    var c = s.querySelector('[data-buscar-chat]'); if (c) { if (abierto) c.focus(); else { c.value = ''; buscarChat(''); } }
+  }
+  // la lupa busca entre las conversaciones anteriores
+  function buscarChat(q) {
+    var h = app && app.querySelector('.vp-sofia .vp-hist'); if (!h) return;
+    var norma = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }, n = norma(q).trim(), hay = 0, grupo = null, vivos = 0;
+    var cierra = function () { if (grupo) grupo.hidden = !vivos; };
+    Array.prototype.forEach.call(h.children, function (el) {
+      if (el.classList.contains('vp-hg')) { cierra(); grupo = el; vivos = 0; }
+      else if (el.classList.contains('vp-hr')) { var va = !n || norma(el.textContent).indexOf(n) > -1; el.hidden = !va; if (va) { vivos++; hay++; } }
+    });
+    cierra(); h.classList.toggle('vacio', !hay);
+  }
+  // el chat de Sofía: el mensaje nuevo sube al borde de arriba de la conversación y la respuesta se escribe debajo.
+  // La barra de escribir no se mueve y la página no se desliza: solo se desliza la caja de mensajes (.vp-msgs).
+  // Devuelve el lugar donde el sistema escribe la respuesta de Sofía.
+  function resto(caja) {
+    var a = caja.querySelector(':scope > .v-resto'), u = a && a.previousElementSibling; if (!a || !u) return;
+    var e = window.getComputedStyle(caja);
+    a.style.minHeight = Math.max(0, caja.clientHeight - u.offsetHeight - (parseFloat(e.rowGap) || 0) - (parseFloat(e.paddingTop) || 0) - (parseFloat(e.paddingBottom) || 0)) + 'px';
+  }
+  function enviar(texto) {
+    var caja = app && app.querySelector('.vp-sofia .vp-msgs'); texto = String(texto == null ? '' : texto).trim(); if (!caja || !texto) return null;
+    var antes = caja.querySelector(':scope > .v-resto'); if (antes) { antes.classList.remove('v-resto'); antes.style.minHeight = ''; }
+    var u = document.createElement('p'); u.className = 'vp-u'; u.textContent = texto;
+    var a = document.createElement('div'), estrella = caja.querySelector('.vp-a > img'), donde = document.createElement('div'); a.className = 'vp-a v-resto';
+    if (estrella) a.appendChild(estrella.cloneNode(false)); donde.setAttribute('aria-live', 'polite'); a.appendChild(donde);
+    caja.appendChild(u); caja.appendChild(a); resto(caja);
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    caja.scrollTo({ top: u.offsetTop - (parseFloat(window.getComputedStyle(caja).paddingTop) || 0), behavior: quieto ? 'auto' : 'smooth' });
+    return donde;
+  }
+  window.addEventListener('resize', function () { var c = app && app.querySelector('.vp-sofia .vp-msgs'); if (c) resto(c); });
+  // el tablero en celular: una etapa a la vez
+  function etapa(st) {
+    var col = st.closest('.mt-col'), tablero = st.closest('.mt-board'); if (!col || !tablero) return;
+    tablero.querySelectorAll(':scope > .mt-col').forEach(function (c) { var va = c === col, t = c.querySelector('.mt-st'); c.classList.toggle('ver', va); if (t) t.setAttribute('aria-selected', String(va)); });
+  }
+  // el cobro en celular: el ticket sube y baja al tocar el total
+  function ticket(tk) { tk.classList.toggle('abierto'); }
+  // «listo»: la pincelada se pinta una vez
+  function pintar(el) { if (!el) return; el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
+  // lo de todos los días: «Guardado», en gris. Se quita solo y nunca detiene a la persona.
+  // deshacer (opcional) es una función: el aviso ofrece «Deshacer» y dura un poco más.
+  var avisoEl = null, avisoT = 0;
+  function aviso(texto, deshacer) {
+    if (!avisoEl) { avisoEl = document.createElement('p'); avisoEl.className = 'v-aviso'; avisoEl.setAttribute('role', 'status'); avisoEl.setAttribute('aria-live', 'polite'); avisoEl.hidden = true; document.body.appendChild(avisoEl); }
+    window.clearTimeout(avisoT); avisoEl.textContent = texto || 'Guardado';
+    if (typeof deshacer === 'function') {
+      var b = document.createElement('button'); b.type = 'button'; b.textContent = 'Deshacer';
+      b.addEventListener('click', function () { avisoEl.hidden = true; deshacer(); }); avisoEl.appendChild(b);
+    }
+    avisoEl.hidden = false;
+    avisoT = window.setTimeout(function () { avisoEl.hidden = true; }, typeof deshacer === 'function' ? 6000 : 2400);
+  }
+
+  if (app) {
+    barra(get('vorta-barra') === 'cerrada');
+    // en celular se entra al chat con Sofía
+    var entrada = (window.location.hash || '').slice(1) || (window.matchMedia('(max-width: 860px)').matches ? 'sofia' : 'inicio');
+    ir(entrada);
+    window.addEventListener('hashchange', function () { ir(window.location.hash.slice(1) || 'inicio'); });
+  }
+  function actuar(e) {
+    var t = e.target.closest('[data-barra], [data-ir], [data-tema-elige], [data-menu], [data-historial], [data-envia], [data-etapa], [data-ticket]'); if (!t) return;
+    if (e.type === 'keydown') { if (e.key !== 'Enter' && e.key !== ' ') return; e.preventDefault(); }
+    if (t.hasAttribute('data-barra')) barra(!app.classList.contains('cerrada'));
+    else if (t.hasAttribute('data-menu')) app.classList.toggle('menu');
+    else if (t.hasAttribute('data-historial')) historial(!t.classList.contains('on'));
+    else if (t.hasAttribute('data-envia')) { var f = t.closest('form'); if (f) { if (f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true })); } }
+    else if (t.hasAttribute('data-tema-elige')) tema(t.getAttribute('data-tema-elige'));
+    else if (t.hasAttribute('data-etapa')) etapa(t);
+    else if (t.hasAttribute('data-ticket')) ticket(t.closest('.mt-ticket'));
+    else { var v = t.getAttribute('data-ir'); if (window.location.hash.slice(1) === v) ir(v); else window.location.hash = v; }
+  }
+  document.addEventListener('click', actuar); document.addEventListener('keydown', actuar);
+  document.addEventListener('input', function (e) { if (e.target.matches && e.target.matches('[data-buscar-chat]')) buscarChat(e.target.value); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && app && app.querySelector('.vp-sofia.historial')) historial(false); });
+  // la barra de escribir: avisa con «vorta:mensaje» (texto y dónde va la respuesta). Si el sistema no lo atiende, se ve el momento «pensando».
+  document.addEventListener('submit', function (e) {
+    var f = e.target.closest && e.target.closest('[data-enviar]'); if (!f) return; e.preventDefault();
+    var c = f.querySelector('input, textarea'), texto = c ? c.value : '', donde = enviar(texto); if (!donde) return; c.value = '';
+    var sigue = f.dispatchEvent(new CustomEvent('vorta:mensaje', { bubbles: true, cancelable: true, detail: { texto: texto.trim(), respuesta: donde } }));
+    var p = sigue && f.parentNode.querySelector('[data-pensando]'); if (p) { var k = p.cloneNode(true); k.removeAttribute('data-pensando'); donde.appendChild(k); }
+  });
+  document.querySelectorAll('[data-anim]').forEach(pintar);
+  tema(doc.getAttribute('data-tema'));
+  // «Instalar aplicación»: en Entrar y en Configuración. Si el navegador lo permite, instala al tocar; si no, da los pasos del aparato.
+  var oferta = null;   // lo que el navegador ofrece para instalar (Chrome, Edge, Android)
+  function instalada() { return window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches || window.navigator.standalone === true; }
+  function aparato() { var ua = navigator.userAgent || ''; if (/iphone|ipad|ipod/i.test(ua) || (/macintosh/i.test(ua) && navigator.maxTouchPoints > 1)) return 'ios'; return /android/i.test(ua) ? 'android' : 'compu'; }
+  var PASOS = {
+    ios: ['Toca Compartir: el cuadro con la flecha hacia arriba.', 'Elige «Agregar a inicio».', 'Toca «Agregar».'],
+    android: ['Abre el menú del navegador: los tres puntos.', 'Elige «Instalar aplicación».', 'Toca «Instalar».'],
+    compu: ['En la barra de direcciones, toca el ícono de instalar.', 'Si no lo ves, abre el menú del navegador y elige «Instalar».', 'Confirma con «Instalar».']
+  };
+  function pintaInstalar() { document.querySelectorAll('[data-instalar]').forEach(function (b) { b.hidden = instalada(); }); }
+  function instalar() {
+    if (instalada()) return Promise.resolve({ estado: 'instalada' });
+    if (oferta) { var o = oferta; oferta = null; o.prompt(); return o.userChoice.then(function (r) { pintaInstalar(); return { estado: r && r.outcome === 'accepted' ? 'instalada' : 'despues' }; }); }
+    return Promise.resolve({ estado: 'pasos', aparato: aparato(), pasos: PASOS[aparato()] });
+  }
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); oferta = e; });
+  window.addEventListener('appinstalled', function () { oferta = null; pintaInstalar(); });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-instalar]'); if (!b) return;
+    instalar().then(function (r) {
+      var l = (b.parentNode || document).querySelector('[data-instalar-pasos]'); if (!l) return;
+      if (r.estado !== 'pasos') { l.hidden = true; return; }
+      l.textContent = ''; r.pasos.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; l.appendChild(li); }); l.hidden = !l.hidden;
+    });
+  });
+  pintaInstalar();
+  window.Vorta = { tema: tema, barra: barra, ir: ir, historial: historial, enviar: enviar, buscarChat: buscarChat, etapa: etapa, ticket: ticket, pintar: pintar, aviso: aviso, instalar: instalar, instalada: instalada };
+})();

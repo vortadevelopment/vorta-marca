@@ -1,0 +1,28 @@
+---
+name: ui
+description: Usar cuando alguien pide «ponle el UI», «ponle el UI y UX de Vorta», «el de Consulting», «el de Commerce», o cuando se crea, cambia o revisa cualquier pantalla, página, módulo (clientes, proveedores, inventario, pedidos, prospectos, finanzas, punto de venta), tabla, formulario, componente, estilo, barra lateral, login o panel de un sistema de Vorta o de un cliente de Vorta Consulting. Copia el panel oficial de Vorta al proyecto, idéntico al brand book, con los seis tipos de módulo, en claro, oscuro y celular. Usar ANTES de escribir cualquier .tsx, .jsx, .vue, .html o .css de interfaz.
+---
+
+# Ponle el UI de Vorta
+
+Hay un solo UI: el panel. Es el mismo en Consulting, en Commerce y en los sistemas internos del equipo (`Vorta | Internal`); cambian los módulos y el apellido del logo. El panel no se diseña de nuevo: se copia del kit.
+
+Guía de esta tarea: `${CLAUDE_PLUGIN_ROOT}/guias/ui.md`
+
+Lo que se copia al proyecto, sin editar: `${CLAUDE_PLUGIN_ROOT}/ui/vorta-ui.css` y la carpeta `${CLAUDE_PLUGIN_ROOT}/ui/assets/` (van juntos). En un proyecto de HTML sin marco, también `${CLAUDE_PLUGIN_ROOT}/ui/vorta-ui.js`. Las pantallas de referencia están en `${CLAUDE_PLUGIN_ROOT}/ui/referencia/`: ábrelas y compáralas con lo que hagas.
+
+Lo que la referencia no dibuja (un módulo vacío, el aviso de «Guardado», mover una tarjeta, un producto sin óleo) ya viene en el CSS: está en la guía, en «Piezas para un sistema de verdad». No se inventa una versión propia.
+
+El chat de Sofía lleva tres reglas fijas (guía, «El chat de Sofía»): la lupa para buscar conversaciones anteriores, el mensaje que sube al enviarlo con la barra de escribir fija abajo, y la página que no se desliza (solo la conversación).
+
+## Cómo se trabaja
+
+1. Lee completo `${CLAUDE_PLUGIN_ROOT}/resumen.md`: son las reglas que no se negocian.
+2. Lee completa la guía de esta tarea y síguela en orden. Lee también los capítulos de `${CLAUDE_PLUGIN_ROOT}/reglas/` que la guía pide.
+3. Las rutas que la guía nombra (`reglas/`, `ui/`, `archivos/`, `guias/`) están dentro de `${CLAUDE_PLUGIN_ROOT}/`.
+4. El logo y el panel salen de los archivos del kit. Nunca se redibujan ni se generan.
+5. Antes de entregar, la revisión es obligatoria: corre `node ${CLAUDE_PLUGIN_ROOT}/servidor/revisar.js <carpeta o archivo>` y contesta las diecisiete preguntas de `${CLAUDE_PLUGIN_ROOT}/guias/revisar.md`. Reporta qué marcó y cómo se arregló.
+
+Esta habilidad y el conector de Vorta dan lo mismo: si ya estás aquí, no llames a `vorta_empezar` ni a `vorta_guia`. Lo que mide el revisor está en la guía de revisar; no hace falta leer su código.
+
+Si falta un dato que solo la persona tiene, pregúntalo en un solo mensaje. Lo que no existe no se inventa: sin precios, clientes, cifras ni funciones de ejemplo presentadas como reales.
